@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Morning Masala Chai and Mewari Brass Tray</title>
+  <desc>Morning tea tray with hammered brass kettle, clay kulhad cups, marigold blossoms, and sunlit carved sandstone sill.</desc>
+  <defs>
+    <linearGradient id="morningWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF3E5"/>
+      <stop offset="100%" stop-color="#E6D2B2"/>
+    </linearGradient>
+    <linearGradient id="brassTray" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E3BD6B"/>
+      <stop offset="55%" stop-color="#B98A3A"/>
+      <stop offset="100%" stop-color="#8A6121"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#morningWall)"/>
+  <!-- Carved sandstone sill -->
+  <polygon points="0,560 1200,560 1200,900 0,900" fill="#D5B890"/>
+  <rect x="0" y="545" width="1200" height="24" fill="#BD9B6F"/>
+  <!-- Soft morning sun ray -->
+  <polygon points="220,0 780,0 1050,900 80,900" fill="#FFF8E2" opacity="0.34"/>
+
+  <!-- Hand-block-printed indigo cotton napkin -->
+  <polygon points="230,625 510,625 460,795 160,795" fill="#1F4E79"/>
+  <polygon points="255,645 485,645 445,775 190,775" fill="none" stroke="#FAF2E4" stroke-width="2" stroke-dasharray="10 6"/>
+
+  <!-- Round hammered brass serving tray -->
+  <ellipse cx="640" cy="690" rx="280" ry="125" fill="url(#brassTray)" stroke="#704D18" stroke-width="5"/>
+  <ellipse cx="640" cy="686" rx="252" ry="105" fill="#C99945" stroke="#EAD08E" stroke-width="2"/>
+
+  <!-- Brass teapot / kettle -->
+  <ellipse cx="550" cy="655" rx="68" ry="52" fill="#D9AE5B" stroke="#78521A" stroke-width="3"/>
+  <path d="M482 645 Q435 615 440 595" fill="none" stroke="#8C6223" stroke-width="14" stroke-linecap="round"/>
+  <path d="M618 625 Q675 615 660 675 Q648 695 615 685" fill="none" stroke="#8C6223" stroke-width="10" stroke-linecap="round"/>
+  <ellipse cx="550" cy="605" rx="34" ry="12" fill="#E8C678" stroke="#78521A" stroke-width="2"/>
+  <circle cx="550" cy="588" r="9" fill="#8C6223"/>
+
+  <!-- Two terracotta kulhad cups filled with spiced chai -->
+  <g>
+    <polygon points="710,625 776,625 764,705 722,705" fill="#B8623D" stroke="#803D22" stroke-width="2"/>
+    <ellipse cx="743" cy="625" rx="33" ry="10" fill="#D49562"/>
+    <polygon points="620,690 686,690 674,768 632,768" fill="#B8623D" stroke="#803D22" stroke-width="2"/>
+    <ellipse cx="653" cy="690" rx="33" ry="10" fill="#D49562"/>
+  </g>
+
+  <!-- Brass bowl with marigold petals & cardamom -->
+  <ellipse cx="810" cy="725" rx="44" ry="22" fill="#E3BD6B" stroke="#78521A" stroke-width="2"/>
+  <circle cx="798" cy="718" r="8" fill="#E68A1E"/>
+  <circle cx="816" cy="720" r="8" fill="#F2AE30"/>
+  <circle cx="826" cy="712" r="7" fill="#B83B2B"/>
+</svg>

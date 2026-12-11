@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Pichola Twilight Rooftop Verandah Dining</title>
+  <desc>Traditional sandstone rooftop verandah overlooking Lake Pichola at dusk with brass thali dinner setting and glowing terracotta diyas.</desc>
+  <defs>
+    <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#172A45"/>
+      <stop offset="48%" stop-color="#294D73"/>
+      <stop offset="82%" stop-color="#C87556"/>
+      <stop offset="100%" stop-color="#E6A55D"/>
+    </linearGradient>
+    <linearGradient id="duskLake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#375B82"/>
+      <stop offset="100%" stop-color="#172C44"/>
+    </linearGradient>
+    <radialGradient id="diyaGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE699" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#E89335" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#E89335" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Twilight sky and Lake Pichola -->
+  <rect width="1200" height="470" fill="url(#duskSky)"/>
+  <rect y="470" width="1200" height="220" fill="url(#duskLake)"/>
+
+  <!-- Lake palace lit silhouette -->
+  <path d="M0 440 Q210 385 430 435 Q690 390 950 432 Q1080 405 1200 435 V470 H0 Z" fill="#1D3149"/>
+  <rect x="490" y="425" width="190" height="45" fill="#E8C998" opacity="0.85"/>
+  <path d="M530 425 Q555 396 580 425 Z" fill="#E8C998" opacity="0.85"/>
+  <path d="M605 425 Q628 400 650 425 Z" fill="#E8C998" opacity="0.85"/>
+  <!-- Shimmering palace reflections -->
+  <rect x="505" y="486" width="160" height="4" fill="#F2BE66" opacity="0.45"/>
+  <rect x="520" y="505" width="130" height="3" fill="#F2BE66" opacity="0.35"/>
+
+  <!-- Sandstone rooftop parapet & arches -->
+  <path d="M0 0 H1200 V680 H1080 V240 C1080 165 980 120 900 100 C820 120 720 165 720 240 V680 H480 V240 C480 165 380 120 300 100 C220 120 120 165 120 240 V680 H0 Z" fill="#9E7B52"/>
+  <!-- Sandstone railing -->
+  <rect x="0" y="545" width="1200" height="125" fill="#82613E"/>
+  <rect x="0" y="545" width="1200" height="16" fill="#B58E5E"/>
+
+  <!-- Verandah terrace stone floor -->
+  <polygon points="0,660 1200,660 1200,900 0,900" fill="#3B2B20"/>
+
+  <!-- Teakwood intimate dining table with indigo runner -->
+  <polygon points="270,695 930,695 1010,850 190,850" fill="#5B3922" stroke="#3D2414" stroke-width="4"/>
+  <polygon points="480,695 720,695 755,850 445,850" fill="#1F4E79"/>
+
+  <!-- Two traditional Indian brass thali platters -->
+  <g>
+    <ellipse cx="400" cy="765" rx="68" ry="38" fill="#D4A656" stroke="#8C6423" stroke-width="3"/>
+    <circle cx="380" cy="755" r="10" fill="#F2E4C8"/>
+    <circle cx="408" cy="750" r="10" fill="#B83B2B"/>
+    <circle cx="430" cy="768" r="10" fill="#E59A1A"/>
+    <ellipse cx="395" cy="780" rx="22" ry="12" fill="#FAF2E4"/>
+
+    <ellipse cx="800" cy="765" rx="68" ry="38" fill="#D4A656" stroke="#8C6423" stroke-width="3"/>
+    <circle cx="780" cy="755" r="10" fill="#F2E4C8"/>
+    <circle cx="808" cy="750" r="10" fill="#B83B2B"/>
+    <circle cx="830" cy="768" r="10" fill="#E59A1A"/>
+    <ellipse cx="795" cy="780" rx="22" ry="12" fill="#FAF2E4"/>
+  </g>
+
+  <!-- Glowing diyas and brass lantern on table -->
+  <circle cx="600" cy="740" r="78" fill="url(#diyaGlow)"/>
+  <ellipse cx="600" cy="762" rx="18" ry="8" fill="#B85D3B"/>
+  <path d="M600 732 Q608 748 600 758 Q592 748 600 732 Z" fill="#FFE699"/>
+
+  <circle cx="300" cy="240" r="72" fill="url(#diyaGlow)"/>
+  <line x1="300" y1="100" x2="300" y2="210" stroke="#362417" stroke-width="2"/>
+  <polygon points="286,210 314,210 320,244 300,260 280,244" fill="#A67B38"/>
+  <polygon points="291,216 309,216 312,240 300,252 288,240" fill="#FFE699"/>
+
+  <circle cx="900" cy="240" r="72" fill="url(#diyaGlow)"/>
+  <line x1="900" y1="100" x2="900" y2="210" stroke="#362417" stroke-width="2"/>
+  <polygon points="886,210 914,210 920,244 900,260 880,244" fill="#A67B38"/>
+  <polygon points="891,216 909,216 912,240 900,252 888,240" fill="#FFE699"/>
+</svg>

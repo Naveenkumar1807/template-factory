@@ -1,0 +1,32 @@
+{
+  "product_id": "P009",
+  "product_name": "Real Estate Agent",
+  "category": "Business & Services",
+  "technology": "Next.js + TypeScript + Tailwind CSS",
+  "design_style": "Dark",
+  "target_market": "India",
+  "features": [
+    "Property listing cards with filters",
+    "EMI calculator",
+    "enquiry form"
+  ],
+  "always_include": [
+    "Dark and light mode",
+    "WhatsApp button",
+    "Single config file (site.config.ts) for all text, images, colours and contact details",
+    "Google Maps embed",
+    "SEO tags, fast loading, mobile-first layout"
+  ],
+  "slug": "real-estate-agent-dark",
+  "design_dna": {
+    "layout": "bento grid",
+    "typography": "Bricolage Grotesque + Public Sans + Fira Mono",
+    "palette": "Worli Sea-Face Basalt, Smoked Concrete & Anodized Copper (Dark Default: deep Worli basalt #0A0D12, architectural concrete #11161F, smoked steel glass #18202C, hairline slate #263142, coastal mist chalk #EDF2F7, harbour slate #94A3B8, anodized architectural copper #E07A48, Arabian Sea verdigris #5CA4A9; Light Mode Blueprint: coastal concrete #F3F5F7, gallery plaster #FFFFFF, cool stone #E8ECF1, blueprint ink #0E1520, graphite slate #526175, deep copper #C55B2B, deep sea-glass #236B73)",
+    "signature_interaction": "cursor-follow",
+    "reason": [
+      "Architectural bento grid framing organizes property mandates, live micro-market carpet rates, interactive EMI calculators, and enquiry desks without generic 50/50 split hero cards or uniform card grids.",
+      "Bricolage Grotesque display headlines paired with crisp Public Sans body copy and Fira Mono tabular INR Cr/Lakh figures and MahaRERA codes evoke a contemporary Mumbai architectural advisory.",
+      "Worli Sea-Face Basalt, Smoked Concrete & Anodized Copper delivers a moody dark-first coastal skyline palette with a crisp architectural-blueprint light mode, completely avoiding dark-green-and-gold clichés."
+    ]
+  }
+}

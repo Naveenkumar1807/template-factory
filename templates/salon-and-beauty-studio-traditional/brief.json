@@ -1,0 +1,33 @@
+{
+  "product_id": "P001",
+  "product_name": "Salon & Beauty Studio",
+  "category": "Beauty & Wellness",
+  "technology": "Next.js + TypeScript + Tailwind CSS",
+  "design_style": "Traditional",
+  "target_market": "India",
+  "features": [
+    "Service menu with prices",
+    "before/after gallery",
+    "stylist profiles",
+    "WhatsApp / online booking button"
+  ],
+  "always_include": [
+    "Dark and light mode",
+    "WhatsApp button",
+    "Single config file (site.config.ts) for all text, images, colours and contact details",
+    "Google Maps embed",
+    "SEO tags, fast loading, mobile-first layout"
+  ],
+  "slug": "salon-and-beauty-studio-traditional",
+  "design_dna": {
+    "layout": "editorial magazine",
+    "typography": "Playfair Display + Plus Jakarta Sans + JetBrains Mono",
+    "palette": "Kesar Saffron, Raw Tussar Silk & Kumkum Terracotta (Morning Silk Light Default: raw tussar silk #FBF7F1, handloom khadi #F3ECE1, cotton paper #FFFFFF, kohl espresso #211816, roasted clove #695954, woven linen rule #E0D3C3, kumkum terracotta #A63A2B, kesar saffron #C67D24, paithani mulberry #5B2333, henna leaf #4E5D4E; Evening Attar Dark Mode: velvet kohl #151011, smoked rosewood #1F1719, attar velvet #281E21, ivory muslin #F6EFE6, sandalwood dust #B8A79E, copper rule #3E2F33, luminous kumkum #E06B58, lamp saffron #E6A84C, rich mulberry #8C3B52, soft henna #7D937B)",
+    "signature_interaction": "scroll-linked reveal",
+    "reason": [
+      "An editorial magazine layout elevates traditional Indian beauty rituals—Ayurvedic hair spas, Kansa facials, and bridal draping—into a curated print-inspired monograph with 8/4 asymmetric spreads, fine hairline rules, and varied section rhythms.",
+      "Playfair Display delivers classical high-contrast editorial elegance for display headlines, paired with Plus Jakarta Sans for clean service readability and JetBrains Mono for tabular INR prices, durations, and issue indices.",
+      "Kesar Saffron, Raw Tussar Silk & Kumkum Terracotta draws from traditional Rajasthani textiles and ceremonial botanicals across Morning Silk light mode and Evening Attar dark mode while avoiding dark-green-and-gold clichés."
+    ]
+  }
+}

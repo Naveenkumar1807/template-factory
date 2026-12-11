@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+/* Signature Interaction: Culinary Marquee */
+@keyframes rasoi-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-rasoi-marquee {
+  display: flex;
+  width: max-content;
+  animation: rasoi-marquee 34s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-rasoi-marquee,
+.marquee-wrapper:focus-within .animate-rasoi-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rasoi-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

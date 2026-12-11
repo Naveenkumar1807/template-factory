@@ -1,0 +1,12 @@
+{
+  "product_id": "P012",
+  "name": "Coaching / Tuition Centre — Minimal",
+  "slug": "coaching-tuition-centre-minimal",
+  "category": "Education",
+  "design_style": "Minimal",
+  "target_market": "India",
+  "version": "1.0.0",
+  "suggested_price_inr": 1299,
+  "suggested_price_usd": 15,
+  "status": "FAILED"
+}

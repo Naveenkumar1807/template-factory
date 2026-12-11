@@ -1,0 +1,119 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Fira+Mono:wght@400;500;700&family=Public+Sans:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #f3f5f7;
+  --bg-surface: #ffffff;
+  --bg-elevated: #e8ecf1;
+  --border-color: #d0d8e2;
+  --text-primary: #0e1520;
+  --text-muted: #526175;
+  --accent-primary: #c55b2b;
+  --accent-secondary: #236b73;
+  --spot-color: rgba(197, 91, 43, 0.11);
+  --spot-border: rgba(35, 107, 115, 0.3);
+}
+
+html.dark {
+  --bg-canvas: #0a0d12;
+  --bg-surface: #11161f;
+  --bg-elevated: #18202c;
+  --border-color: #263142;
+  --text-primary: #edf2f7;
+  --text-muted: #94a3b8;
+  --accent-primary: #e07a48;
+  --accent-secondary: #5ca4a9;
+  --spot-color: rgba(224, 122, 72, 0.14);
+  --spot-border: rgba(92, 164, 169, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-feature-settings: "kern" 1, "liga" 1;
+  overflow-x: hidden;
+}
+
+/* Signature cursor-follow spotlight surface on bento cells */
+.bento-tile {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.bento-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    460px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--spot-color),
+    transparent 68%
+  );
+  transition: opacity 0.28s ease;
+  z-index: 1;
+}
+
+.bento-tile:hover::before,
+.bento-tile:focus-within::before {
+  opacity: 1;
+}
+
+.bento-tile:hover {
+  border-color: var(--spot-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bento-tile::before {
+    display: none;
+  }
+}
+
+/* Architectural range slider styling */
+input[type="range"].arch-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-color);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].arch-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  background: var(--accent-primary);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].arch-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].arch-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  background: var(--accent-primary);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}

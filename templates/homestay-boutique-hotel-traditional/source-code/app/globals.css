@@ -1,0 +1,59 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #FAF5EB;
+  --bg-surface: #F2E9D8;
+  --bg-card: #FFFFFF;
+  --text-primary: #231A14;
+  --text-muted: #6E5D51;
+  --border-color: #DDD0BA;
+  --accent-indigo: #1F4E79;
+  --accent-sindoor: #B83B2B;
+  --accent-brass: #A67B38;
+  --accent-teak: #5A3923;
+}
+
+html.dark {
+  --bg-canvas: #14100D;
+  --bg-surface: #1D1713;
+  --bg-card: #271F19;
+  --text-primary: #F5EFE4;
+  --text-muted: #B5A598;
+  --border-color: #3A2F27;
+  --accent-indigo: #6899C8;
+  --accent-sindoor: #D96B5A;
+  --accent-brass: #D99B4E;
+  --accent-teak: #C9A57C;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle traditional hand-plastered paper grain overlay */
+.chuna-grain {
+  background-image: radial-gradient(rgba(166, 123, 56, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Architectural hairline divider */
+.rule-brass {
+  border-color: var(--border-color);
+}
+
+/* Accessible focus outlines */
+*:focus-visible {
+  outline: 2px solid var(--accent-indigo);
+  outline-offset: 3px;
+}

@@ -1,0 +1,33 @@
+{
+  "product_id": "P003",
+  "product_name": "Restaurant / Fine Dining",
+  "category": "Food & Drink",
+  "technology": "Next.js + TypeScript + Tailwind CSS",
+  "design_style": "Colourful",
+  "target_market": "India",
+  "features": [
+    "Hero video",
+    "menu tabs (veg / non-veg)",
+    "table reservation form",
+    "chef's specials"
+  ],
+  "always_include": [
+    "Dark and light mode",
+    "WhatsApp button",
+    "Single config file (site.config.ts) for all text, images, colours and contact details",
+    "Google Maps embed",
+    "SEO tags, fast loading, mobile-first layout"
+  ],
+  "slug": "restaurant-fine-dining-colourful",
+  "design_dna": {
+    "layout": "asymmetric Swiss grid",
+    "typography": "Fraunces + DM Sans + JetBrains Mono",
+    "palette": "Chettinad Terracotta & Malabar Saffron (Light Courtyard Default: sunlit limestone #FBF7F0, baked clay linen #F3ECE0, porcelain #FFFFFF, tamarind espresso #1F1512, cardamom taupe #6B5850, Kashmiri terracotta #D9482B, Malabar saffron #E59A1A, Goan kokum plum #8B2252, ceramic cobalt #1E5B8C, curry-leaf jade #1B7A56; Candlelit Dark Mode: Malabar peppercorn #120D0B, smoked clay #1C1411, charred teak #261B17, coconut cream #FAF4EB, toasted almond #B8A69C)",
+    "signature_interaction": "parallax",
+    "reason": [
+      "Asymmetric Swiss grid proportions give vibrant Indian fine-dining photography bold architectural framing without generic 50/50 split hero cards or repetitive uniform card grids.",
+      "Fraunces optical display serif paired with crisp DM Sans copy and JetBrains Mono tabular INR pricing creates warmth and culinary precision.",
+      "Chettinad Terracotta & Malabar Saffron brings authentic sunlit spice-market colour across limestone and peppercorn surfaces, completely avoiding dark-green-and-gold clichés."
+    ]
+  }
+}

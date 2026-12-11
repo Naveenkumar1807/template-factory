@@ -1,0 +1,18 @@
+{
+  "name": "Kiran Smile Studio — Dental / Clinic",
+  "slug": "dental-clinic-colourful",
+  "product_id": "P008",
+  "category": "Health & Fitness",
+  "design_style": "Colourful",
+  "target_market": "India",
+  "version": "1.0.0",
+  "price_suggestion_usd": 29,
+  "price_suggestion_inr": 1499,
+  "status": "READY_FOR_REVIEW",
+  "tech_stack": [
+    "Next.js 15 (App Router)",
+    "TypeScript",
+    "Tailwind CSS",
+    "Lucide React"
+  ]
+}

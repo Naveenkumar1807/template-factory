@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <rect width="800" height="560" fill="#FBF4EA"/>
+  <rect x="24" y="24" width="752" height="512" stroke="#C67D24" stroke-width="1.5"/>
+  <!-- Saffron radial glow -->
+  <circle cx="400" cy="285" r="195" fill="#E6A84C" fill-opacity="0.22"/>
+  <ellipse cx="400" cy="285" rx="116" ry="152" fill="#F1C9AE"/>
+  <!-- Rosy dew cheek & marma lift arrows -->
+  <ellipse cx="348" cy="306" rx="24" ry="14" fill="#A63A2B" fill-opacity="0.16"/>
+  <ellipse cx="452" cy="306" rx="24" ry="14" fill="#A63A2B" fill-opacity="0.16"/>
+  <!-- Kansa bronze wand illustration beside cheek -->
+  <path d="M498 395L546 320" stroke="#C67D24" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="492" cy="404" r="22" fill="#C67D24" stroke="#5B2333" stroke-width="2"/>
+  <!-- Subtle upward marma flow lines -->
+  <path d="M324 330C328 292 342 260 364 236" stroke="#C67D24" stroke-width="2" stroke-linecap="round"/>
+  <path d="M476 330C472 292 458 260 436 236" stroke="#C67D24" stroke-width="2" stroke-linecap="round"/>
+  <text x="400" y="64" text-anchor="middle" font-family="monospace" font-size="14" letter-spacing="3" fill="#A63A2B">AFTER · KANSA &amp; KUMKUMADI GLOW</text>
+</svg>

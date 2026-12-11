@@ -1,0 +1,18 @@
+{
+  "name": "Kesar & Silk — Salon & Beauty Studio",
+  "slug": "salon-and-beauty-studio-traditional",
+  "product_id": "P001",
+  "category": "Beauty & Wellness",
+  "design_style": "Traditional",
+  "target_market": "India",
+  "version": "1.0.0",
+  "price_suggestion_usd": 29,
+  "price_suggestion_inr": 1499,
+  "status": "FAILED",
+  "tech_stack": [
+    "Next.js 15 (App Router)",
+    "TypeScript",
+    "Tailwind CSS",
+    "Lucide React"
+  ]
+}

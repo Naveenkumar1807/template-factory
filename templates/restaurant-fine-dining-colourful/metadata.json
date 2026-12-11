@@ -1,0 +1,12 @@
+{
+  "product_id": "P003",
+  "name": "Restaurant / Fine Dining — Colourful",
+  "slug": "restaurant-fine-dining-colourful",
+  "category": "Food & Drink",
+  "design_style": "Colourful",
+  "target_market": "India",
+  "version": "1.0.0",
+  "suggested_price_inr": 1499,
+  "suggested_price_usd": 19,
+  "status": "READY_FOR_REVIEW"
+}

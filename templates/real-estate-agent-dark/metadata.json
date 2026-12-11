@@ -1,0 +1,12 @@
+{
+  "product_id": "P009",
+  "name": "Real Estate Agent — Dark",
+  "slug": "real-estate-agent-dark",
+  "category": "Business & Services",
+  "design_style": "Dark",
+  "target_market": "India",
+  "version": "1.0.0",
+  "suggested_price_inr": 1699,
+  "suggested_price_usd": 21,
+  "status": "READY_FOR_REVIEW"
+}

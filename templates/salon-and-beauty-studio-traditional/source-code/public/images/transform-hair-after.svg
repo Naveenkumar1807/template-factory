@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <rect width="800" height="560" fill="#F8F1E7"/>
+  <rect x="24" y="24" width="752" height="512" stroke="#C67D24" stroke-width="1.5"/>
+  <!-- Glossy cinnamon-chestnut layered waves -->
+  <path d="M308 190C282 268 278 368 314 452C344 480 374 494 400 494C426 494 456 480 486 452C522 368 518 268 492 190C470 130 436 108 400 108C364 108 330 130 308 190Z" fill="#3C221A"/>
+  <!-- Cinnamon & chestnut hand-painted ribbons -->
+  <path d="M336 160C322 250 326 360 356 462" stroke="#B65B2D" stroke-width="14" stroke-linecap="round"/>
+  <path d="M464 160C478 250 474 360 444 462" stroke="#B65B2D" stroke-width="14" stroke-linecap="round"/>
+  <path d="M372 150C364 250 368 360 384 474" stroke="#D18A47" stroke-width="9" stroke-linecap="round"/>
+  <path d="M428 150C436 250 432 360 416 474" stroke="#D18A47" stroke-width="9" stroke-linecap="round"/>
+  <!-- Mirror silk sheen highlight wave -->
+  <path d="M320 264C358 282 442 282 480 264" stroke="#FFF6EA" stroke-width="5" stroke-opacity="0.65" stroke-linecap="round"/>
+  <path d="M324 352C362 370 438 370 476 352" stroke="#FFF6EA" stroke-width="4" stroke-opacity="0.5" stroke-linecap="round"/>
+  <text x="400" y="64" text-anchor="middle" font-family="monospace" font-size="14" letter-spacing="3" fill="#A63A2B">AFTER · CINNAMON BALAYAGE &amp; SILK GLOSS</text>
+</svg>

@@ -1,0 +1,33 @@
+{
+  "product_id": "P007",
+  "product_name": "Yoga / Meditation Studio",
+  "category": "Health & Fitness",
+  "technology": "Next.js + TypeScript + Tailwind CSS",
+  "design_style": "Colourful",
+  "target_market": "India",
+  "features": [
+    "Class schedule",
+    "instructor bios",
+    "retreat packages",
+    "testimonials"
+  ],
+  "always_include": [
+    "Dark and light mode",
+    "WhatsApp button",
+    "Single config file (site.config.ts) for all text, images, colours and contact details",
+    "Google Maps embed",
+    "SEO tags, fast loading, mobile-first layout"
+  ],
+  "slug": "yoga-meditation-studio-colourful",
+  "design_dna": {
+    "layout": "split-screen storytelling",
+    "typography": "Fraunces + Plus Jakarta Sans + JetBrains Mono",
+    "palette": "Pondicherry Terracotta, Marigold Saffron, Bougainvillea Magenta & Nilgiri Indigo (Morning Shala Light Default: sunlit chunam cream #FDF8F2, raw cotton #F6ECE0, limestone white #FFFFFF, deep aubergine indigo #1E1633, tamarind slate #5C516E, marigold saffron #EA580C, bougainvillea magenta #C0267E, Malabar peacock blue #0284C7, turmeric amber #CA8A04; Sandhya Dhyana Dark Mode: deep dhyana indigo #120E1F, temple slate #1B152D, dusk clay #241C3B, warm ivory silk #FAF4EC, lavender mist #B6ABC9, luminous saffron #FB923C, hibiscus rose #F472B6, cerulean sky #38BDF8, marigold gold #FACC15)",
+    "signature_interaction": "sticky storytelling",
+    "reason": [
+      "Split-screen storytelling pairs a pinned narrative & lineage rail on the left with richly textured, colourful practice chapters, interactive daily schedules, and retreat itineraries scrolling on the right—avoiding generic 50/50 split hero cards and repetitive uniform grids.",
+      "Fraunces optical-size display typography evokes soulful meditative warmth, paired with Plus Jakarta Sans for joyful scannable bios and schedules, and JetBrains Mono for tabular class timings, breath counts, and INR pricing.",
+      "Pondicherry Terracotta, Marigold Saffron, Bougainvillea Magenta & Nilgiri Indigo celebrates authentic Indian studio craft and colour in both sunlit Morning Shala and twilight Sandhya Dhyana dark modes without touching dark-green-and-gold clichés."
+    ]
+  }
+}

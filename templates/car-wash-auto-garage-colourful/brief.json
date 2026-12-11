@@ -1,0 +1,33 @@
+{
+  "product_id": "P015",
+  "product_name": "Car Wash / Auto Garage",
+  "category": "Business & Services",
+  "technology": "Next.js + TypeScript + Tailwind CSS",
+  "design_style": "Colourful",
+  "target_market": "India",
+  "features": [
+    "Service packages",
+    "price list",
+    "slot booking",
+    "before/after photos"
+  ],
+  "always_include": [
+    "Dark and light mode",
+    "WhatsApp button",
+    "Single config file (site.config.ts) for all text, images, colours and contact details",
+    "Google Maps embed",
+    "SEO tags, fast loading, mobile-first layout"
+  ],
+  "slug": "car-wash-auto-garage-colourful",
+  "design_dna": {
+    "layout": "split-screen storytelling",
+    "typography": "Outfit + Manrope + IBM Plex Mono",
+    "palette": "Studio Alabaster & Pit-Lane Colour (Studio Daylight: alabaster #FAF9F6, warm pearl #F2F0EB, pure white #FFFFFF, deep graphite #12151C, corsa coral #F04E23, cobalt blue #1D4ED8, aqua foam #0EA5E9, caliper amber #D97706; Garage After-Hours dark mode: deep asphalt #0B0E14, bay slate #131822, charcoal card #1A202E, headlamp white #F5F7FA)",
+    "signature_interaction": "marquee",
+    "reason": [
+      "Asymmetric 5/7 full-bleed split-screen hero and split comparison bays let crisp automotive photography lead while keeping booking and pricing effortlessly readable.",
+      "Outfit display headings paired with Manrope body copy and IBM Plex Mono tabular INR rates deliver clean, human studio clarity without blocky wireframe clutter.",
+      "Studio Alabaster & Pit-Lane Colour balances vibrant corsa coral, cobalt blue, aqua foam, and caliper amber accents across calm surfaces in both light and dark modes."
+    ]
+  }
+}

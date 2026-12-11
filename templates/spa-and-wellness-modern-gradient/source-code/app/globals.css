@@ -1,0 +1,176 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-instrument: "Instrument Serif", Georgia, serif;
+  --font-manrope: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-plex-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-bg: #F6F1EA;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #EDE3D6;
+  --color-surface-cream: #FAF6F0;
+  --color-footer-bg: #EAE0D3;
+  --color-text: #1D1714;
+  --color-muted: #524841;
+  --color-primary: #9B3D23;
+  --color-secondary: #C68360;
+  --color-accent: #7C2E19;
+  --color-btn-from: #9B3D23;
+  --color-btn-to: #C66B49;
+  --color-btn-text: #FFFDF9;
+  --color-orb-one: #F6D5C3;
+  --color-orb-two: #ECDAD3;
+  --color-orb-three: #F4E6CE;
+}
+
+html.dark {
+  --color-bg: #130F0E;
+  --color-surface: #1C1614;
+  --color-surface-alt: #221A18;
+  --color-surface-cream: #251D1A;
+  --color-footer-bg: #0D0A09;
+  --color-text: #F7F0E8;
+  --color-muted: #C7BBB2;
+  --color-primary: #EE9879;
+  --color-secondary: #E2B093;
+  --color-accent: #F5B89E;
+  --color-btn-from: #EC9B7B;
+  --color-btn-to: #C86747;
+  --color-btn-text: #140E0C;
+  --color-orb-one: #4E261B;
+  --color-orb-two: #341D25;
+  --color-orb-three: #3B281B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-manrope);
+    font-feature-settings: "kern" 1, "liga" 1;
+    transition: background-color 300ms ease, color 300ms ease;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+  }
+}
+
+.aurora-canvas {
+  background-image:
+    radial-gradient(65% 55% at 82% 14%, var(--color-orb-one) 0%, transparent 70%),
+    radial-gradient(55% 50% at 15% 22%, var(--color-orb-two) 0%, transparent 72%),
+    radial-gradient(50% 45% at 55% 88%, var(--color-orb-three) 0%, transparent 75%);
+}
+
+.glass-card {
+  background-color: color-mix(in srgb, var(--color-surface) 84%, transparent);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid color-mix(in srgb, var(--color-text) 13%, transparent);
+}
+
+.glass-nav {
+  background-color: color-mix(in srgb, var(--color-bg) 86%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-pill-muted {
+  background-color: color-mix(in srgb, var(--color-surface) 65%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+}
+
+.badge-soft-primary {
+  background-color: color-mix(in srgb, var(--color-primary) 16%, transparent);
+  color: var(--color-primary);
+}
+
+.editorial-input {
+  background-color: color-mix(in srgb, var(--color-bg) 78%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--color-text) 18%, transparent);
+  color: var(--color-text);
+  transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+
+.editorial-input::placeholder {
+  color: var(--color-muted);
+  opacity: 0.78;
+}
+
+.editorial-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 28%, transparent);
+}
+
+.hero-stage {
+  background-color: var(--color-surface);
+}
+
+.hero-scrim {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-bg) 92%, transparent) 0%,
+    color-mix(in srgb, var(--color-bg) 82%, transparent) 48%,
+    color-mix(in srgb, var(--color-bg) 95%, transparent) 100%
+  );
+}
+
+@media (min-width: 1024px) {
+  .hero-photo-mask {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.25) 14%, rgba(0, 0, 0, 0.9) 34%, #000 52%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.25) 14%, rgba(0, 0, 0, 0.9) 34%, #000 52%);
+  }
+
+  .hero-scrim {
+    background: linear-gradient(
+      90deg,
+      var(--color-bg) 0%,
+      var(--color-bg) 35%,
+      color-mix(in srgb, var(--color-bg) 88%, transparent) 52%,
+      color-mix(in srgb, var(--color-bg) 42%, transparent) 72%,
+      color-mix(in srgb, var(--color-bg) 10%, transparent) 100%
+    );
+  }
+}
+
+.btn-terracotta {
+  background-image: linear-gradient(125deg, var(--color-btn-from), var(--color-btn-to));
+  color: var(--color-btn-text);
+}
+
+.hairline {
+  border-color: color-mix(in srgb, var(--color-text) 13%, transparent);
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

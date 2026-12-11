@@ -1,0 +1,33 @@
+{
+  "product_id": "P012",
+  "product_name": "Coaching / Tuition Centre",
+  "category": "Education",
+  "technology": "Next.js + TypeScript + Tailwind CSS",
+  "design_style": "Minimal",
+  "target_market": "India",
+  "features": [
+    "Course cards",
+    "batch timings",
+    "results and toppers",
+    "demo-class sign-up"
+  ],
+  "always_include": [
+    "Dark and light mode",
+    "WhatsApp button",
+    "Single config file (site.config.ts) for all text, images, colours and contact details",
+    "Google Maps embed",
+    "SEO tags, fast loading, mobile-first layout"
+  ],
+  "slug": "coaching-tuition-centre-minimal",
+  "design_dna": {
+    "layout": "bento grid",
+    "typography": "Fraunces + DM Sans + Space Mono",
+    "palette": "Chalkboard Slate & Shantiniketan Paper (warm cotton paper #FAF8F4, linen surface #F2EFE8, fountain-pen ink #16191D, cobalt ink #1E40AF, ochre chalk #B45309; dark mode: slate blackboard #101316, graphite desk #171B20, chalk off-white #F1EFE9, sky cobalt #60A5FA, amber chalk #F59E0B)",
+    "signature_interaction": "scroll-linked reveal",
+    "reason": [
+      "Architectural 1px hairline bento grid delivers quiet academic clarity for course tracks and campus announcements while alternating with a tabular batch timetable and split booking bench.",
+      "Fraunces optical serif paired with DM Sans and Space Mono balances scholarly authority with crisp tabular readability for batch timings, percentiles, and INR fee schedules.",
+      "Chalkboard Slate & Shantiniketan Paper avoids dark-green/gold clichés and ensures effortless reading contrast in both daylight study mode and late-night revision mode."
+    ]
+  }
+}

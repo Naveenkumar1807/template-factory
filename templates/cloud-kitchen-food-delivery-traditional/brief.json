@@ -1,0 +1,33 @@
+{
+  "product_id": "P005",
+  "product_name": "Cloud Kitchen / Food Delivery",
+  "category": "Food & Drink",
+  "technology": "Next.js + TypeScript + Tailwind CSS",
+  "design_style": "Traditional",
+  "target_market": "India",
+  "features": [
+    "Dish grid",
+    "cart to WhatsApp order",
+    "Swiggy / Zomato links",
+    "offers banner"
+  ],
+  "always_include": [
+    "Dark and light mode",
+    "WhatsApp button",
+    "Single config file (site.config.ts) for all text, images, colours and contact details",
+    "Google Maps embed",
+    "SEO tags, fast loading, mobile-first layout"
+  ],
+  "slug": "cloud-kitchen-food-delivery-traditional",
+  "design_dna": {
+    "layout": "editorial magazine",
+    "typography": "Playfair Display + DM Sans + Space Mono",
+    "palette": "Kansa Brass, Kashmiri Kumkum Crimson & Roasted Clay (Sunlit Rasoi Light Default: warm ivory parchment #FBF7F0, raw khadi cream #F4ECE0, crisp limestone #FFFFFF, roasted clove espresso #1F1612, smoked cardamom #66564C, Kashmiri kumkum crimson #B92B27, kansa brass ochre #C57B14, tamarind leaf green #2E6F40, warm border #E3D7C7; Tandoor Ember Dark Mode: cast-iron tawa charcoal #130F0D, roasted clay #1D1714, copper shadow #261E1A, warm basmati cream #F7F1E8, ash cardamom #B2A398, ember vermilion #E85D4A, hammered brass gold #E5A93B, mint leaf #4ADE80, dark border #352A24)",
+    "signature_interaction": "marquee",
+    "reason": [
+      "Editorial magazine layout structures the cloud kitchen like an authentic Indian culinary broadsheet—pairing an oversized serif masthead, asymmetric feature spreads, and an interactive category-filtered dish grid with a persistent WhatsApp cart drawer.",
+      "Playfair Display brings heritage woodblock-press gravitas to dish titles and kitchen stories, paired with DM Sans for effortless mobile ordering and Space Mono for tabular INR prices, prep times, and promo codes.",
+      "Kansa Brass, Kashmiri Kumkum Crimson & Roasted Clay evokes slow-cooked copper handis, freshly ground masalas, and sunlit dining rooms in both Light ('Sunlit Rasoi') and Dark ('Tandoor Ember') modes without any dark-green-and-gold clichés."
+    ]
+  }
+}

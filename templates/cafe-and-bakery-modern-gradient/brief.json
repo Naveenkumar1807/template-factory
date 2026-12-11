@@ -1,0 +1,33 @@
+{
+  "product_id": "P004",
+  "product_name": "Cafe & Bakery",
+  "category": "Food & Drink",
+  "technology": "Next.js + TypeScript + Tailwind CSS",
+  "design_style": "Modern Gradient",
+  "target_market": "India",
+  "features": [
+    "Menu with photos",
+    "today's fresh bakes",
+    "order on WhatsApp",
+    "Instagram feed"
+  ],
+  "always_include": [
+    "Dark and light mode",
+    "WhatsApp button",
+    "Single config file (site.config.ts) for all text, images, colours and contact details",
+    "Google Maps embed",
+    "SEO tags, fast loading, mobile-first layout"
+  ],
+  "slug": "cafe-and-bakery-modern-gradient",
+  "design_dna": {
+    "layout": "bento grid",
+    "typography": "Playfair Display + Karla + JetBrains Mono",
+    "palette": "Chikmagalur Espresso, Caramelised Jaggery & Rose-Cardamom Glaze (Morning Oven Daylight: oat milk #FBF8F3, steamed milk #FFFFFF, toasted almond #F4EDE2, dark roast espresso #1E1410, hazelnut #65534A, jaggery amber #D97724, cinnamon terracotta #C84B31, rosewater berry #B83B5E; Late-Night Roastery Dark Mode: espresso bean #120C09, french press #1B130F, cocoa glaze #251A14, whipped cream #FAF3EB, steamed oat #BFAEA2, apricot caramel #F59E42, hibiscus coral #F26B5B, berry rose #E85D88)",
+    "signature_interaction": "marquee",
+    "reason": [
+      "An asymmetric architectural bento grid frames bakery photography, live oven-pull timings, and single-origin roast highlights in the hero without falling back to a generic 50/50 split card or repetitive uniform card grids.",
+      "Playfair Display brings warm patisserie editorial presence, paired with Karla for friendly menu readability and JetBrains Mono for tabular oven schedules, gram weights, and INR pricing.",
+      "Chikmagalur Espresso, Caramelised Jaggery & Rose-Cardamom Glaze pairs warm oat-milk light surfaces and espresso-bean dark mode with sunlit caramel-to-rose modern gradients, avoiding dark-green-and-gold cliches."
+    ]
+  }
+}

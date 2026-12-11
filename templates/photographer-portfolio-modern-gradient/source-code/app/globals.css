@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #f7f5f2;
+  --color-surface: #efece7;
+  --color-elevated: #ffffff;
+  --color-text: #111214;
+  --color-muted: #535760;
+  --color-border: #dcd7ce;
+  --color-primary: #3b4cca;
+  --color-secondary: #d96b27;
+  --color-accent: #7c3aed;
+  --cursor-x: 50vw;
+  --cursor-y: 30vh;
+}
+
+.dark {
+  --color-bg: #0a0b0e;
+  --color-surface: #12141a;
+  --color-elevated: #181b23;
+  --color-text: #f4f2ee;
+  --color-muted: #9fa5b2;
+  --color-border: #252935;
+  --color-primary: #6474f5;
+  --color-secondary: #f0843c;
+  --color-accent: #a78bfa;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: hidden;
+  }
+}
+
+/* Signature Modern Gradient utilities (Darkroom Safelight + Malabar Indigo) */
+.gradient-prism-text {
+  background-image: linear-gradient(
+    115deg,
+    var(--color-primary) 0%,
+    var(--color-accent) 48%,
+    var(--color-secondary) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-prism-border {
+  position: relative;
+}
+
+.gradient-prism-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    130deg,
+    var(--color-primary),
+    var(--color-accent) 50%,
+    var(--color-secondary)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Ambient darkroom mesh backdrop */
+.darkroom-mesh {
+  background-image: radial-gradient(
+      680px circle at var(--cursor-x) var(--cursor-y),
+      color-mix(in srgb, var(--color-primary) 16%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      520px circle at 82% 18%,
+      color-mix(in srgb, var(--color-secondary) 14%, transparent),
+      transparent 60%
+    );
+}
+
+/* Skip to content accessibility */
+.skip-to-content {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.65rem 1.1rem;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-family: var(--font-jetbrains), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: top 160ms ease;
+}
+
+.skip-to-content:focus {
+  top: 1rem;
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cursor-ring-indicator {
+    display: none !important;
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "product_id": "P011",
+  "product_name": "Jewellery Store",
+  "category": "Retail",
+  "technology": "Next.js + TypeScript + Tailwind CSS",
+  "design_style": "Dark",
+  "target_market": "India",
+  "features": [
+    "Collection showcase",
+    "lookbook",
+    "enquire-on-WhatsApp",
+    "festive offers"
+  ],
+  "always_include": [
+    "Dark and light mode",
+    "WhatsApp button",
+    "Single config file (site.config.ts) for all text, images, colours and contact details",
+    "Google Maps embed",
+    "SEO tags, fast loading, mobile-first layout"
+  ],
+  "slug": "jewellery-store-dark",
+  "design_dna": {
+    "layout": "editorial magazine",
+    "typography": "Bodoni Moda + Plus Jakarta Sans + Space Mono",
+    "palette": "Kala Ghoda Obsidian & Makrana Marble (Dark Default: deep basalt obsidian #0D0B0C, smoked onyx #161214, espresso atelier #1E181B, warm ivory silk #F5EFEA, ash taupe #A89C96, brushed 22K antique brass #D4A373, Jaipur garnet #A63A3A; Light Mode: Makrana warm marble #F9F6F2, raw linen #F1ECE4, gallery white #FFFFFF, charcoal ink #1A1617, burnished brass #9E6B38, deep garnet #992B2B)",
+    "signature_interaction": "scroll-linked reveal",
+    "reason": [
+      "Editorial magazine spreads with asymmetric multi-column framing showcase fine Indian jewellery photography without generic 50/50 split cards or repetitive card grids.",
+      "Bodoni Moda high-contrast serif headlines paired with Plus Jakarta Sans body copy and Space Mono tabular weights/INR rates evoke a luxury print lookbook.",
+      "Kala Ghoda Obsidian & Brushed Brass delivers a moody dark-first fine-jewellery aesthetic paired with a calm Makrana Marble light mode, avoiding green-and-gold gradient clichés."
+    ]
+  }
+}

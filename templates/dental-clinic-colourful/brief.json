@@ -1,0 +1,33 @@
+{
+  "product_id": "P008",
+  "product_name": "Dental / Clinic",
+  "category": "Health & Fitness",
+  "technology": "Next.js + TypeScript + Tailwind CSS",
+  "design_style": "Colourful",
+  "target_market": "India",
+  "features": [
+    "Doctor profiles",
+    "services",
+    "appointment form",
+    "clinic timings and map"
+  ],
+  "always_include": [
+    "Dark and light mode",
+    "WhatsApp button",
+    "Single config file (site.config.ts) for all text, images, colours and contact details",
+    "Google Maps embed",
+    "SEO tags, fast loading, mobile-first layout"
+  ],
+  "slug": "dental-clinic-colourful",
+  "design_dna": {
+    "layout": "editorial magazine",
+    "typography": "DM Serif Display + Figtree + IBM Plex Mono",
+    "palette": "Jaipur Ceramic Glaze, Malabar Sea-Glass & Turmeric Citrus (Morning Clinic Light Default: porcelain cream #FBF9F5, warm chalk #F2EFE8, enamel white #FFFFFF, deep indigo ink #141B2D, slate charcoal #4A5568, Malabar teal #0D9488, Jaipur coral #E85D4A, citrus amber #D97706, ceramic cobalt #3B5BDB; Evening Clinic Dark Mode: ceramic midnight #0D131F, slate surface #151E2E, porcelain night #1C273B, enamel mist #F4F6FA, cool mist #9FB0C7, sea-glass mint #2DD4BF, coral rose #FB7185, citrus gold #FBBF24, cobalt sky #60A5FA)",
+    "signature_interaction": "scroll-linked reveal",
+    "reason": [
+      "An editorial magazine layout pairs wide architectural clinical spreads with a numbered INR tariff ledger and asymmetric doctor spotlights, avoiding generic 50/50 split cards and repetitive equal-card grids.",
+      "DM Serif Display brings warm clinical authority while Figtree keeps treatment specs and patient guidance effortlessly readable, complemented by IBM Plex Mono for INR fee ranges, DCI codes, and session slots.",
+      "Jaipur Ceramic Glaze, Malabar Sea-Glass & Turmeric Citrus delivers a joyful, hygienic, high-contrast colourful clinic aesthetic in both Morning (light) and Evening (dark) modes."
+    ]
+  }
+}

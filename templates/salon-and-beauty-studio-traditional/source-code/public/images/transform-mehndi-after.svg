@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <rect width="800" height="560" fill="#FBF5EC"/>
+  <rect x="24" y="24" width="752" height="512" stroke="#C67D24" stroke-width="1.5"/>
+  <!-- Henna-adorned palm & terracotta gel nails -->
+  <path d="M334 500V356L302 278C297 265 314 256 324 268L352 318V194C352 180 372 180 372 194V300H388V172C388 158 410 158 410 172V300H426V188C426 174 446 174 446 188V308H462V232C462 218 482 218 482 232V382C482 440 448 482 448 500H334Z" fill="#E8C6AE" stroke="#A63A2B" stroke-width="2"/>
+  <!-- Central lotus mandala -->
+  <circle cx="408" cy="390" r="38" stroke="#6E241C" stroke-width="2.5"/>
+  <circle cx="408" cy="390" r="22" stroke="#6E241C" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="408" cy="390" r="8" fill="#6E241C"/>
+  <!-- Wrist jaali cuff -->
+  <path d="M340 462H452M340 478H452" stroke="#6E241C" stroke-width="2.2"/>
+  <path d="M352 462L368 478L384 462L400 478L416 462L432 478L448 462" stroke="#6E241C" stroke-width="1.8"/>
+  <!-- Henna tips & sheer terracotta nails -->
+  <path d="M353 206V194C353 184 371 184 371 194V206H353Z" fill="#A63A2B"/>
+  <path d="M389 184V172C389 162 409 162 409 172V184H389Z" fill="#A63A2B"/>
+  <path d="M427 200V188C427 178 445 178 445 188V200H427Z" fill="#A63A2B"/>
+  <path d="M463 244V232C463 222 481 222 481 232V244H463Z" fill="#A63A2B"/>
+  <text x="400" y="64" text-anchor="middle" font-family="monospace" font-size="14" letter-spacing="3" fill="#A63A2B">AFTER · SOJAT BRIDAL MANDALA</text>
+</svg>

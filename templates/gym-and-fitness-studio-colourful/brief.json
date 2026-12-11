@@ -1,0 +1,33 @@
+{
+  "product_id": "P006",
+  "product_name": "Gym & Fitness Studio",
+  "category": "Health & Fitness",
+  "technology": "Next.js + TypeScript + Tailwind CSS",
+  "design_style": "Colourful",
+  "target_market": "India",
+  "features": [
+    "Class timetable",
+    "trainer cards",
+    "membership pricing",
+    "BMI calculator"
+  ],
+  "always_include": [
+    "Dark and light mode",
+    "WhatsApp button",
+    "Single config file (site.config.ts) for all text, images, colours and contact details",
+    "Google Maps embed",
+    "SEO tags, fast loading, mobile-first layout"
+  ],
+  "slug": "gym-and-fitness-studio-colourful",
+  "design_dna": {
+    "layout": "asymmetric Swiss grid",
+    "typography": "Syne + DM Sans + Space Mono",
+    "palette": "Bandra Chalk, Bombay Track Tartan, Neem Volt & Monsoon Cobalt (Morning Track Light Default: warm gym chalk #FAF8F4, concrete cream #F1EDE4, pure chalk #FFFFFF, rubber obsidian #141619, slate charcoal #4E545C, track vermilion #FF4D1C, neem volt #A3E635, monsoon cobalt #2563EB, bougainvillea violet #7C3AED, turmeric amber #F59E0B; Floodlit Night Session Dark Mode: midnight track #0D0F14, slate locker #151821, rubber mat #1C202B, chalk white #F7F5F0, cool mist #9CA3AF, luminous coral #FF6B42, electric volt #B4F73E, sky cobalt #60A5FA, vivid violet #A78BFA, amber #FBBF24)",
+    "signature_interaction": "parallax",
+    "reason": [
+      "An asymmetric Swiss grid pairs crisp 1px architectural rules, rotated section indices, and 7/5 hero column proportions with bold colour-blocked discipline bands—eliminating generic 50/50 split cards and repetitive equal-card grids.",
+      "Syne brings kinetic athletic poster presence to display headings, paired with DM Sans for effortless schedule and program legibility and Space Mono for tabular class timings, heart-rate zones, BMI readouts, and INR pricing.",
+      "Bandra Chalk, Bombay Track Tartan, Neem Volt & Monsoon Cobalt delivers an authentic, joyful, high-contrast colourful Indian studio aesthetic across Morning Track light mode and Floodlit Night dark mode without touching dark-green-and-gold clichés."
+    ]
+  }
+}

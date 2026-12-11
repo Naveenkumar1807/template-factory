@@ -1,0 +1,33 @@
+{
+  "product_id": "P014",
+  "product_name": "Homestay / Boutique Hotel",
+  "category": "Travel & Stay",
+  "technology": "Next.js + TypeScript + Tailwind CSS",
+  "design_style": "Traditional",
+  "target_market": "India",
+  "features": [
+    "Room cards",
+    "amenities",
+    "gallery",
+    "availability enquiry"
+  ],
+  "always_include": [
+    "Dark and light mode",
+    "WhatsApp button",
+    "Single config file (site.config.ts) for all text, images, colours and contact details",
+    "Google Maps embed",
+    "SEO tags, fast loading, mobile-first layout"
+  ],
+  "slug": "homestay-boutique-hotel-traditional",
+  "design_dna": {
+    "layout": "split-screen storytelling",
+    "typography": "Newsreader + Manrope + IBM Plex Mono",
+    "palette": "Mewar Lime Plaster, Jodhpur Indigo & Aged Burma Teak (Light Courtyard Default: warm chuna lime-plaster #FAF5EB, sand travertine #F2E9D8, limestone #FFFFFF, roasted walnut ink #231A14, muted sandstone #6E5D51, royal Jodhpur indigo #1F4E79, sindoor vermilion #B83B2B, antique brass #A67B38; Dark Lantern Mode: teakwood charcoal #14100D, carved slate #1D1713, courtyard shadow #271F19, warm chuna cream #F5EFE4, dusty sand #B5A598, luminous indigo #6899C8, lantern amber #D99B4E, terracotta rose #D96B5A)",
+    "signature_interaction": "sticky storytelling",
+    "reason": [
+      "Split-screen storytelling pairs an editorial chuna-plaster narrative rail with edge-to-edge architectural photography, avoiding generic 50/50 rounded-card heroes and repetitive uniform card grids.",
+      "Newsreader optical serif paired with Manrope geometric sans and IBM Plex Mono tabular INR rates evokes a handcrafted Indian heritage travel monograph.",
+      "Mewar Lime Plaster, Jodhpur Indigo & Aged Burma Teak brings authentic Rajasthani haveli warmth and indigo block-print depth without dark-green-and-gold clichés."
+    ]
+  }
+}

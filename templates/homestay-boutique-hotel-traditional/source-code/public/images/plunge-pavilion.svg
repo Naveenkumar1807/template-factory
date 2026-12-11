@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Neem Courtyard Sandstone Plunge Pool</title>
+  <desc>Tranquil heritage plunge courtyard with hand-cut sandstone pool, clear teal water, bougainvillea walls, and teakwood daybeds.</desc>
+  <defs>
+    <linearGradient id="poolSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D7E6F4"/>
+      <stop offset="100%" stop-color="#F5E7CE"/>
+    </linearGradient>
+    <linearGradient id="plungeWater" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3C8D96"/>
+      <stop offset="50%" stop-color="#276B78"/>
+      <stop offset="100%" stop-color="#194B5A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#poolSky)"/>
+  <!-- Warm lime-plaster courtyard backdrop -->
+  <rect x="0" y="140" width="1200" height="440" fill="#EAD7BA"/>
+  <!-- Recessed colonnade arches -->
+  <g fill="#7A5A3A" opacity="0.25">
+    <path d="M140 580 V320 Q200 265 260 320 V580 Z"/>
+    <path d="M360 580 V320 Q420 265 480 320 V580 Z"/>
+    <path d="M580 580 V320 Q640 265 700 320 V580 Z"/>
+    <path d="M800 580 V320 Q860 265 920 320 V580 Z"/>
+  </g>
+  <rect x="0" y="210" width="1200" height="24" fill="#BA9364"/>
+
+  <!-- Cascading bougainvillea -->
+  <g>
+    <ellipse cx="180" cy="210" rx="140" ry="60" fill="#4C6D42"/>
+    <circle cx="115" cy="190" r="14" fill="#B83B5E"/>
+    <circle cx="155" cy="215" r="12" fill="#D45075"/>
+    <circle cx="215" cy="195" r="15" fill="#B83B5E"/>
+    <circle cx="255" cy="222" r="11" fill="#D45075"/>
+    <ellipse cx="1010" cy="220" rx="150" ry="65" fill="#4C6D42"/>
+    <circle cx="930" cy="200" r="14" fill="#B83B5E"/>
+    <circle cx="990" cy="224" r="15" fill="#D45075"/>
+    <circle cx="1060" cy="198" r="13" fill="#B83B5E"/>
+  </g>
+
+  <!-- Sandstone deck -->
+  <polygon points="0,580 1200,580 1200,900 0,900" fill="#DEC49E"/>
+  <!-- Hand-cut sandstone plunge pool -->
+  <polygon points="220,645 980,645 1060,840 140,840" fill="#B59063" stroke="#8C673D" stroke-width="4"/>
+  <polygon points="250,665 950,665 1018,820 182,820" fill="url(#plungeWater)"/>
+  <!-- Water reflection & steps -->
+  <polygon points="250,665 360,665 340,715 230,715" fill="#5BA5AD" opacity="0.55"/>
+  <line x1="410" y1="720" x2="790" y2="720" stroke="#A7DDE0" stroke-width="2" opacity="0.45"/>
+  <line x1="350" y1="770" x2="860" y2="770" stroke="#A7DDE0" stroke-width="2" opacity="0.35"/>
+
+  <!-- Teakwood daybeds beside the pool -->
+  <g transform="translate(880,490)">
+    <rect x="0" y="38" width="230" height="32" rx="6" fill="#FAF2E4" stroke="#D1BA97" stroke-width="2"/>
+    <rect x="0" y="70" width="230" height="16" fill="#5A3923"/>
+    <rect x="14" y="86" width="14" height="34" fill="#4A2E1B"/>
+    <rect x="202" y="86" width="14" height="34" fill="#4A2E1B"/>
+    <rect x="165" y="18" width="58" height="24" rx="8" fill="#1F4E79"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" fill="none">
+  <rect width="480" height="560" fill="#F3ECE1"/>
+  <rect x="18" y="18" width="444" height="524" stroke="#E0D3C3" stroke-width="1.2"/>
+  <path d="M84 486V208C84 128 152 80 240 80C328 80 396 128 396 208V486H84Z" fill="#A63A2B"/>
+  <path d="M142 486C154 396 190 356 240 356C290 356 326 396 338 486H142Z" fill="#FBF7F1"/>
+  <ellipse cx="240" cy="242" rx="54" ry="68" fill="#E6BEA4"/>
+  <path d="M184 246C182 178 210 150 240 150C270 150 298 178 296 246C282 208 262 192 240 192C218 192 198 208 184 246Z" fill="#211816"/>
+  <!-- Henna mandala emblem -->
+  <circle cx="240" cy="414" r="24" stroke="#A63A2B" stroke-width="2"/>
+  <circle cx="240" cy="414" r="12" stroke="#C67D24" stroke-width="1.8" stroke-dasharray="3 3"/>
+  <circle cx="240" cy="414" r="4" fill="#5B2333"/>
+  <text x="240" y="522" text-anchor="middle" font-family="monospace" font-size="13" letter-spacing="3" fill="#695954">PLATE D · MEHNDI &amp; DRAPING</text>
+</svg>

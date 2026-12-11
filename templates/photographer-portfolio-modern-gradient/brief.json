@@ -1,0 +1,33 @@
+{
+  "product_id": "P010",
+  "product_name": "Photographer Portfolio",
+  "category": "Portfolio & Creative",
+  "technology": "Next.js + TypeScript + Tailwind CSS",
+  "design_style": "Modern Gradient",
+  "target_market": "India",
+  "features": [
+    "Masonry gallery",
+    "package pricing",
+    "booking enquiry",
+    "dark and light themes"
+  ],
+  "always_include": [
+    "Dark and light mode",
+    "WhatsApp button",
+    "Single config file (site.config.ts) for all text, images, colours and contact details",
+    "Google Maps embed",
+    "SEO tags, fast loading, mobile-first layout"
+  ],
+  "slug": "photographer-portfolio-modern-gradient",
+  "design_dna": {
+    "layout": "asymmetric Swiss grid",
+    "typography": "Syne + Plus Jakarta Sans + JetBrains Mono",
+    "palette": "Darkroom Silver & Malabar Indigo (archival gallery paper #F7F5F2, darkroom obsidian #0A0B0E, Malabar indigo #3B4CCA, safelight amber #D96B27, twilight violet mist #8B5CF6)",
+    "signature_interaction": "cursor-follow",
+    "reason": [
+      "Asymmetric Swiss grid layout organizes photography frames, EXIF metadata, and editorial typography with gallery-grade tension instead of repetitive card grids.",
+      "Syne display typography paired with Plus Jakarta Sans and JetBrains Mono creates high-contrast editorial authority suited to fine-art, wedding, and architectural photography.",
+      "Darkroom Silver & Malabar Indigo palette uses safelight-amber and twilight-indigo mesh gradients for an unmistakable Modern Gradient look without dark-green/gold clichés."
+    ]
+  }
+}

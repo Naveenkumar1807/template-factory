@@ -1,0 +1,12 @@
+{
+  "product_id": "P002",
+  "name": "Spa & Wellness — Modern Gradient",
+  "slug": "spa-and-wellness-modern-gradient",
+  "category": "Beauty & Wellness",
+  "design_style": "Modern Gradient",
+  "target_market": "India",
+  "version": "1.0.0",
+  "suggested_price_inr": 1499,
+  "suggested_price_usd": 19,
+  "status": "FAILED"
+}

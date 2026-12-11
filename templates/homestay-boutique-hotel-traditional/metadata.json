@@ -1,0 +1,18 @@
+{
+  "product_id": "P014",
+  "name": "Aangan Haveli — Homestay / Boutique Hotel (Traditional)",
+  "slug": "homestay-boutique-hotel-traditional",
+  "category": "Travel & Stay",
+  "design_style": "Traditional",
+  "target_market": "India",
+  "version": "1.0.0",
+  "price_suggestion_usd": 39,
+  "price_suggestion_inr": 2499,
+  "status": "READY_FOR_REVIEW",
+  "tech_stack": [
+    "Next.js 15 (App Router)",
+    "React 19",
+    "TypeScript",
+    "Tailwind CSS"
+  ]
+}

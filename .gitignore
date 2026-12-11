@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.env
+.env.*
+*.pem
+*.key
+dist/*
+!dist/.gitkeep
+.DS_Store
