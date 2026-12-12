@@ -28,7 +28,6 @@ export default function RootLayout({
     :root {
       --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
       --font-sans: 'Public Sans', system-ui, -apple-system, sans-serif;
-      --font-mono: 'Fira Mono', ui-monospace, SFMono-Regular, monospace;
       --bg-canvas: ${light.canvas};
       --bg-surface: ${light.surface};
       --bg-elevated: ${light.elevated};
@@ -36,7 +35,6 @@ export default function RootLayout({
       --text-primary: ${light.textPrimary};
       --text-muted: ${light.textMuted};
       --accent-primary: ${light.accentPrimary};
-      --accent-secondary: ${light.accentSecondary};
     }
     html.dark {
       --bg-canvas: ${dark.canvas};
@@ -46,7 +44,6 @@ export default function RootLayout({
       --text-primary: ${dark.textPrimary};
       --text-muted: ${dark.textMuted};
       --accent-primary: ${dark.accentPrimary};
-      --accent-secondary: ${dark.accentSecondary};
     }
   `;
 
@@ -74,10 +71,10 @@ export default function RootLayout({
         <style dangerouslySetInnerHTML={{ __html: themeVarsCss }} />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen bg-canvas font-sans text-ink antialiased selection:bg-copper/30 selection:text-ink">
+      <body className="min-h-screen bg-canvas font-sans text-base text-ink antialiased selection:bg-copper/30 selection:text-ink">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-copper focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-copper focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to main content
         </a>

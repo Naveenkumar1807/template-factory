@@ -55,6 +55,54 @@ export interface EditorialSpecial {
   isVeg: boolean;
 }
 
+export interface ProcessStep {
+  number: string;
+  title: string;
+  body: string;
+}
+
+export interface GalleryItem {
+  id: string;
+  title: string;
+  category: string;
+  caption: string;
+  image: string;
+  imageAlt: string;
+  dishId?: string;
+}
+
+export interface TestimonialItem {
+  id: string;
+  quote: string;
+  name: string;
+  neighbourhood: string;
+  dishOrdered: string;
+  channel: string;
+  rating: number;
+}
+
+export interface PricingPlan {
+  id: string;
+  name: string;
+  subtitle: string;
+  badge?: string;
+  featured?: boolean;
+  singlePrice: number;
+  weeklyPrice: number;
+  singleUnitLabel: string;
+  weeklyUnitLabel: string;
+  weeklySavingsNote: string;
+  description: string;
+  features: string[];
+  ctaLabel: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export const siteConfig = {
   brand: {
     name: "Virasat Rasoi",
@@ -96,7 +144,8 @@ export const siteConfig = {
   },
 
   seo: {
-    title: "Virasat Rasoi — Traditional Indian Cloud Kitchen & Food Delivery | New Delhi",
+    title:
+      "Virasat Rasoi — Traditional Indian Cloud Kitchen & Food Delivery | New Delhi",
     description:
       "Order slow-cooked copper handi curries, royal kansa thalis, earthen matka dum biryani, and fresh tandoori breads delivered hot across South Delhi. Order directly on WhatsApp or via Swiggy & Zomato.",
     keywords: [
@@ -106,6 +155,7 @@ export const siteConfig = {
       "copper handi dal makhani",
       "awadhi dum biryani",
       "WhatsApp food order",
+      "corporate tiffin New Delhi",
     ],
     siteUrl: "https://virasatrasoi.example.in",
     locale: "en_IN",
@@ -114,20 +164,27 @@ export const siteConfig = {
   },
 
   navigation: [
-    { label: "Today's Spread", href: "#specials" },
-    { label: "The Menu", href: "#menu" },
-    { label: "Swiggy & Zomato", href: "#order-partners" },
-    { label: "Our Craft", href: "#story" },
-    { label: "Kitchen & Map", href: "#location" },
+    { label: "Specials", href: "#specials" },
+    { label: "Menu", href: "#menu" },
+    { label: "Our Craft", href: "#process" },
+    { label: "Feast Plans", href: "#pricing" },
+    { label: "Catering & Map", href: "#enquiry" },
   ],
+
+  navCta: {
+    label: "Party & Tiffin",
+    href: "#enquiry",
+  },
 
   offersBanner: {
     enabled: true,
     items: [
       {
         id: "offer-1",
-        headline: "Direct Kitchen Feast: Flat ₹120 OFF on WhatsApp orders above ₹799",
-        subtext: "0% aggregator markup · Packed in earthen kulhads & tin-lined handi boxes",
+        headline:
+          "Direct Kitchen Feast: Flat ₹120 OFF on WhatsApp orders above ₹799",
+        subtext:
+          "0% aggregator markup · Packed in earthen kulhads & tin-lined handi boxes",
         code: "RASOI120",
       },
       {
@@ -156,18 +213,36 @@ export const siteConfig = {
   ] as PromoCode[],
 
   hero: {
-    issueLabel: "VOL. VII · DAILY DISPATCH EDITION",
     headline: "Heirloom Flavours, Simmered Over Slow Charcoal.",
     subheadline:
-      "Every copper handi is sealed with whole wheat dough and slow-cooked for hours in our Hauz Khas cloud kitchen. Zero preservatives, hand-pounded spices, delivered piping hot to your table.",
-    primaryCta: "Explore Full Menu",
-    secondaryCta: "Quick WhatsApp Order",
-    featuredDishId: "maharaja-shahi-thali",
-    featuredCaption: "Today's Masthead Feature — The Maharaja Kansa Thali (₹495)",
+      "Every copper handi is sealed with whole wheat dough and slow-cooked in our Hauz Khas rasoi—delivered piping hot across South Delhi with zero preservatives.",
+    primaryCta: "Explore the Menu",
+    secondaryCta: "Order on WhatsApp",
     image: "/images/hero-thali.jpg",
     imageAlt:
-      "Overhead editorial view of Virasat Rasoi Maharaja Thali served on a traditional hammered kansa brass platter with dal, paneer curry, saffron pulao, tandoori roti, raita, and gulab jamun",
-    dispatchNote: "Fresh batch leaves the tandoor every 20 minutes · South Delhi delivery",
+      "Overhead view of Virasat Rasoi Maharaja Thali served on a traditional hammered kansa brass platter with dal, paneer curry, saffron pulao, tandoori roti, raita, and gulab jamun",
+  },
+
+  trustStrip: {
+    highlights: [
+      { label: "FSSAI Certified Kitchen", value: "Reg. 13324009001842" },
+      { label: "Hot Dispatch Window", value: "35–45 Mins South Delhi" },
+      { label: "Direct Ordering Perk", value: "Zero Aggregator Markup" },
+    ],
+    partners: [
+      {
+        name: "Swiggy",
+        rating: "4.6 ★",
+        reviews: "1,800+ ratings",
+        url: "https://www.swiggy.com/",
+      },
+      {
+        name: "Zomato",
+        rating: "4.7 ★",
+        reviews: "Hygiene audited",
+        url: "https://www.zomato.com/",
+      },
+    ],
   },
 
   marqueeItems: [
@@ -181,9 +256,9 @@ export const siteConfig = {
 
   specialsSection: {
     kicker: "Chef's Editorial Spread",
-    title: "Slow-Cooked Signatures & Combo Feasts",
+    title: "Signature Thalis & Slow-Cooked Feasts",
     description:
-      "Curated daily by Master Chef Harbans Lal. Add directly to your WhatsApp basket or jump straight to Swiggy and Zomato.",
+      "Curated daily by Master Chef Harbans Lal. Add directly to your WhatsApp basket or order through Swiggy and Zomato.",
     items: [
       {
         id: "special-thali",
@@ -196,7 +271,8 @@ export const siteConfig = {
         price: 495,
         originalPrice: 580,
         image: "/images/hero-thali.jpg",
-        imageAlt: "Maharaja Kansa Thali spread with curries, saffron rice, rotis, and gulab jamun",
+        imageAlt:
+          "Maharaja Kansa Thali spread with curries, saffron rice, rotis, and gulab jamun",
         isVeg: true,
       },
       {
@@ -210,10 +286,33 @@ export const siteConfig = {
         price: 440,
         originalPrice: 490,
         image: "/images/dum-biryani.jpg",
-        imageAlt: "Awadhi Dum Biryani served in a rustic earthen clay matka with raita",
+        imageAlt:
+          "Awadhi Dum Biryani served in a rustic earthen clay matka with raita",
+        isVeg: false,
+      },
+      {
+        id: "special-butter-chicken",
+        dishId: "purani-dilli-butter-chicken",
+        editionTag: "Old Delhi Charcoal Recipe",
+        title: "Purani Dilli Murgh Makhani",
+        subtitle: "Tandoor-charred tikka simmered in heirloom tomato velvet",
+        story:
+          "Marinated overnight in hung curd and Kashmiri chilli, roasted over live coals, and finished with hand-churned bilona white butter and toasted kasuri methi.",
+        price: 445,
+        originalPrice: 495,
+        image: "/images/butter-chicken.jpg",
+        imageAlt:
+          "Old Delhi Butter Chicken served in a hammered copper kadai with flaky lachha paratha",
         isVeg: false,
       },
     ] as EditorialSpecial[],
+  },
+
+  menuSection: {
+    kicker: "Daily Kitchen Menu",
+    title: "Craft Your Feast & Order via WhatsApp",
+    subtitle:
+      "Every dish is cooked fresh to order. Filter by category, pure vegetarian, or kitchen bestsellers.",
   },
 
   categories: [
@@ -367,7 +466,8 @@ export const siteConfig = {
       description:
         "Thick slabs of paneer marinated in hung curd, Kashmiri chilli, and roasted ajwain, skewered beside malai broccoli with mint-coriander chutney.",
       image: "/images/tandoor-platter.jpg",
-      imageAlt: "Smoky char-grilled paneer tikka and malai broccoli on cast iron platter",
+      imageAlt:
+        "Smoky char-grilled paneer tikka and malai broccoli on cast iron platter",
       isVeg: true,
       isChefSpecial: true,
       spiceLevel: "Medium",
@@ -452,15 +552,6 @@ export const siteConfig = {
   },
 
   partners: {
-    kicker: "Multi-Channel Ordering",
-    title: "Order Direct or via Your Preferred Food App",
-    description:
-      "Save up to 15% with zero platform markups when ordering directly through our WhatsApp basket, or tap into live rider tracking on Swiggy and Zomato.",
-    directPerks: [
-      "Zero aggregator commission markup on dish prices",
-      "Complimentary earthen kulhad & spill-proof copper-foil sealing",
-      "Priority WhatsApp support for spice & Jain-friendly customisations",
-    ],
     swiggy: {
       name: "Swiggy",
       badge: "4.6 ★ · 1,800+ Ratings",
@@ -479,40 +570,309 @@ export const siteConfig = {
     },
   },
 
-  story: {
-    kicker: "Kitchen Almanac & Lineage",
-    title: "Built Like a Family Rasoi, Engineered for Hot Home Delivery.",
-    lead:
-      "Most cloud kitchens optimise for microwave speed. Virasat Rasoi begins every morning at 5:30 AM when fresh whole spices are sun-dried, stone-pounded, and tempered in heavy kalai-coated copper vessels.",
-    pillars: [
+  processSection: {
+    kicker: "Kitchen Craft & Lineage",
+    title: "Built Like a Family Rasoi, Engineered for Hot Delivery.",
+    lead: "Every morning at 5:30 AM, whole spices are sun-dried, stone-pounded, and tempered in heavy kalai-coated copper vessels before our tandoor fires are lit.",
+    steps: [
       {
         number: "01",
-        title: "Tin-Lined Copper & Clay Pots",
-        body: "Acidic heirloom tomatoes and slow-simmered lentils react gently with traditional tin-lined copper handis and unglazed clay matkas, preserving aroma during transit.",
+        title: "Stone-Ground Spices",
+        body: "Whole Kashmiri chillies, green cardamom, and roasted cumin are milled fresh every morning in small stone batches for vibrant aroma.",
       },
       {
         number: "02",
-        title: "60-Minute Fresh Batch Rule",
-        body: "Breads are slapped onto glowing tandoor walls only after your order locks in. Curries are held at natural simmering temperatures—never frozen.",
+        title: "Slow Copper Handi",
+        body: "Urad lentils and heirloom tomato gravies simmer overnight in tin-lined copper handis over dying charcoal—never rushed in pressure cookers.",
       },
       {
         number: "03",
-        title: "Plastic-Minimal Earthen Packaging",
-        body: "Biryanis arrive in sealed clay matkas, chaas in baked kulhads, and gravies in leak-proof food-grade kraft tubs lined for clean microwave reheating.",
+        title: "Tamper-Proof Eco Pack",
+        body: "Biryanis seal in earthen clay matkas, chaas travels in baked kulhads, and curries arrive in spill-proof, tamper-evident kraft boxes.",
       },
-    ],
+      {
+        number: "04",
+        title: "35-Min Dispatch",
+        body: "Tandoori breads hit glowing clay walls only when your order locks in, dispatched via thermal bags straight to your door across South Delhi.",
+      },
+    ] as ProcessStep[],
     chefQuote:
       "“A great delivery meal should smell like your grandmother opened the kitchen door just as the rider rang your bell.”",
     chefName: "Master Chef Harbans Lal · Culinary Director",
     image: "/images/copper-handi.jpg",
-    imageAlt: "Traditional copper handi pots simmering with Dal Makhani and fresh herbs",
+    imageAlt:
+      "Traditional hammered copper handi pots simmering with Dal Makhani and fresh herbs",
   },
 
-  location: {
-    kicker: "Cloud Kitchen Hub & Takeaway Counter",
-    title: "Delivering Across South Delhi Within 40 Minutes",
+  gallerySection: {
+    kicker: "From the Pass",
+    title: "Inside the Kitchen & On Your Table",
     description:
-      "Prefer a quick self-pickup on your drive home? Drop by our Hauz Khas dispatch counter—orders placed on WhatsApp are ready for kerbside pickup in 20 minutes.",
+      "Explore our signature dishes and traditional earthen serviceware. Select any plate to inspect it up close or add it straight to your basket.",
+    items: [
+      {
+        id: "gal-thali",
+        title: "The Maharaja Kansa Thali",
+        category: "Royal Thalis",
+        caption:
+          "Eight slow-cooked accompaniments plated on traditional hammered kansa bronze.",
+        image: "/images/hero-thali.jpg",
+        imageAlt:
+          "Maharaja Kansa Thali with dal, paneer, saffron rice, tandoori roti, and gulab jamun",
+        dishId: "maharaja-shahi-thali",
+      },
+      {
+        id: "gal-handi",
+        title: "24-Hour Charcoal Dal Virasat",
+        category: "Copper Handi",
+        caption:
+          "Simmered overnight in tin-lined copper handis with hand-churned bilona butter.",
+        image: "/images/copper-handi.jpg",
+        imageAlt: "Simmering Dal Makhani and Paneer Lababdar in copper handis",
+        dishId: "dal-virasat-handi",
+      },
+      {
+        id: "gal-biryani",
+        title: "Atta-Sealed Matka Dum Biryani",
+        category: "Dum Biryani",
+        caption:
+          "Aged basmati steamed with Kashmiri saffron, crispy birista, and rose water inside clay pots.",
+        image: "/images/dum-biryani.jpg",
+        imageAlt: "Awadhi Dum Biryani in an earthen clay matka with raita",
+        dishId: "awadhi-dum-biryani-matka",
+      },
+      {
+        id: "gal-tandoor",
+        title: "Bhatti Tandoor Skewers",
+        category: "Tandoor & Breads",
+        caption:
+          "Charred cottage cheese and malai broccoli pulled fresh from glowing clay coals.",
+        image: "/images/tandoor-platter.jpg",
+        imageAlt: "Char-grilled paneer tikka and broccoli platter",
+        dishId: "bhatti-paneer-tikka-platter",
+      },
+      {
+        id: "gal-makhani",
+        name: "Purani Dilli Murgh Makhani",
+        title: "Purani Dilli Murgh Makhani",
+        category: "Copper Handi",
+        caption:
+          "Smoky tandoori chicken folded into tangy heirloom tomato reduction and flaky lachha paratha.",
+        image: "/images/butter-chicken.jpg",
+        imageAlt: "Old Delhi Butter Chicken with lachha paratha",
+        dishId: "purani-dilli-butter-chicken",
+      },
+      {
+        id: "gal-chole",
+        title: "Rawalpindi Chole & Amritsari Kulcha",
+        category: "Regional Classics",
+        caption:
+          "Tea-infused dark chickpeas paired with crisp ghee-brushed stuffed potato kulchas.",
+        image: "/images/chole-kulcha.jpg",
+        imageAlt: "Pindi Chole served with crisp Amritsari kulchas",
+        dishId: "pindi-chole-amritsari-kulcha",
+      },
+      {
+        id: "gal-rasmalai",
+        title: "Shahi Kesar Pista Rasmalai",
+        category: "Mithai",
+        caption:
+          "Chhena dumplings steeped overnight in saffron-kissed reduced milk and roasted pistachios.",
+        image: "/images/kesar-rasmalai.jpg",
+        imageAlt: "Chilled Kesar Pista Rasmalai in antique brass katori",
+        dishId: "kesar-pista-rasmalai",
+      },
+      {
+        id: "gal-mithai",
+        title: "Warm Gulab Jamun & Kulhad Chaas",
+        category: "Mithai & Chaas",
+        caption:
+          "Cardamom-scented khoya dumplings alongside roasted jeera-mint earthen kulhad buttermilk.",
+        image: "/images/mithai-chaas.jpg",
+        imageAlt: "Warm Gulab Jamun and spiced masala chaas in earthen kulhads",
+        dishId: "kulhad-gulab-jamun",
+      },
+    ] as GalleryItem[],
+  },
+
+  testimonialsSection: {
+    kicker: "Diner Notes",
+    title: "Loved Across South Delhi Dining Tables",
+    description:
+      "Real feedback from families, hostesses, and late-night teams who order from our Hauz Khas kitchen every week.",
+    items: [
+      {
+        id: "rev-1",
+        quote:
+          "The atta-sealed matka biryani still puffed out saffron steam when we cracked the crust in GK-II. Easily the closest thing to home-cooked Awadhi dastarkhwan delivery in Delhi.",
+        name: "Meera & Kabir Sethi",
+        neighbourhood: "Greater Kailash II",
+        dishOrdered: "Awadhi Murgh Dum Matka Biryani",
+        channel: "Direct WhatsApp Order",
+        rating: 5,
+      },
+      {
+        id: "rev-2",
+        quote:
+          "We switched our studio lunches to Virasat Rasoi's Weekly Corporate Tiffin plan. Zero plastic grease, rotis stay soft, and the 24-hour Dal Virasat has genuine charcoal depth.",
+        name: "Rohan Malhotra",
+        neighbourhood: "Hauz Khas Enclave",
+        dishOrdered: "Corporate Executive Tiffin",
+        channel: "Weekly Tiffin Subscriber",
+        rating: 5,
+      },
+      {
+        id: "rev-3",
+        quote:
+          "Hosted 18 guests for Diwali dinner with zero stress. Chef Harbans customised two Jain-friendly paneer handis and the Family Feast boxes arrived piping hot 10 minutes early.",
+        name: "Ananya Deshmukh",
+        neighbourhood: "Panchsheel Park",
+        dishOrdered: "Royal Family Feast Box",
+        channel: "Party Catering Order",
+        rating: 5,
+      },
+      {
+        id: "rev-4",
+        quote:
+          "Their Pindi Chole and Amritsari Kulcha actually stay crisp inside the kraft box, and the kulhad chaas arrives chilled with real roasted jeera. Better value ordering directly on WhatsApp.",
+        name: "Vikramaditya Nair",
+        neighbourhood: "Vasant Vihar",
+        dishOrdered: "Pindi Chole & Kulcha Combo",
+        channel: "Direct WhatsApp Order",
+        rating: 5,
+      },
+    ] as TestimonialItem[],
+  },
+
+  pricingSection: {
+    kicker: "Feast Boxes & Tiffin Subscriptions",
+    title: "Family Feast Boxes & Corporate Tiffin Plans",
+    description:
+      "Switch between one-time celebrations and recurring weekday meal plans. Every plan can be tailored for Veg, Non-Veg, or Jain preferences.",
+    singleToggleLabel: "Single Meal / Party Box",
+    weeklyToggleLabel: "Weekly Tiffin (5 Days)",
+    weeklyBadgeNote: "Save up to 18%",
+    plans: [
+      {
+        id: "plan-executive",
+        name: "Solo Ghar-Ka-Khana Tiffin",
+        subtitle: "Balanced homestyle thali for 1 person",
+        singlePrice: 360,
+        weeklyPrice: 1550,
+        singleUnitLabel: "per meal box",
+        weeklyUnitLabel: "for 5 weekday lunches",
+        weeklySavingsNote: "Saves ₹250 vs daily single boxes",
+        description:
+          "Ideal for busy professionals and students seeking slow-simmered lentils, seasonal sabzi, and fresh phulkas without restaurant heaviness.",
+        features: [
+          "1 Copper Handi Dal + 1 Seasonal Curry",
+          "3 Ghee Phulkas or 2 Tandoori Rotis + Jeera Rice",
+          "House Boondi Raita & Pickled Onion",
+          "Free South Delhi weekday lunch slot",
+        ],
+        ctaLabel: "Reserve Solo Plan",
+      },
+      {
+        id: "plan-family-feast",
+        name: "Royal Family Feast Box",
+        subtitle: "Generous 4-person celebratory spread",
+        badge: "Most Popular",
+        featured: true,
+        singlePrice: 1690,
+        weeklyPrice: 7200,
+        singleUnitLabel: "per family box (serves 4)",
+        weeklyUnitLabel: "for 5 family dinners",
+        weeklySavingsNote: "Saves ₹1,250 on weekly family dinners",
+        description:
+          "Our signature weekend and weeknight table spread—complete with starters, slow-cooked handi mains, biryani pot, artisanal breads, and mithai.",
+        features: [
+          "2 Handi Mains (Veg or Mix) + 24-Hr Dal Virasat",
+          "1 Sealed Clay Matka Dum Biryani + Burhani Raita",
+          "8 Artisanal Naans & Lachha Parathas",
+          "4 Warm Gulab Jamuns & Complimentary Kulhad Chaas",
+        ],
+        ctaLabel: "Book Family Feast",
+      },
+      {
+        id: "plan-corporate",
+        name: "Studio & Corporate Tiffin Desk",
+        subtitle: "Team lunch dispatch for 8–25 members",
+        singlePrice: 2850,
+        weeklyPrice: 12400,
+        singleUnitLabel: "per 8-person team box",
+        weeklyUnitLabel: "per week (Mon–Fri for 8)",
+        weeklySavingsNote: "Includes dedicated GST invoicing",
+        description:
+          "Individually labelled, tamper-proof executive boxes or buffet-style handi warmers delivered reliably before 1:00 PM for design studios and offices.",
+        features: [
+          "Custom Veg / Non-Veg / Jain split per team member",
+          "Guaranteed 12:30 PM – 1:00 PM dispatch window",
+          "Eco-compostable cutlery & spill-proof kraft trays",
+          "Priority WhatsApp coordinator & GST invoice",
+        ],
+        ctaLabel: "Enquire for Team",
+      },
+    ] as PricingPlan[],
+  },
+
+  faqSection: {
+    kicker: "Kitchen Policies & Answers",
+    title: "Frequently Asked Questions",
+    description:
+      "Everything you need to know about our spice levels, Jain customisations, packaging, and South Delhi delivery slots.",
+    items: [
+      {
+        id: "faq-1",
+        question:
+          "How is ordering directly on WhatsApp different from Swiggy or Zomato?",
+        answer:
+          "Our menu prices on WhatsApp carry zero aggregator markup, and you can apply direct codes like RASOI120 or FIRST15. You also get direct kitchen notes for Jain preparations, spice tweaks, or exact delivery timings. Of course, you can still order anytime on Swiggy and Zomato if you prefer live rider GPS tracking.",
+      },
+      {
+        id: "faq-2",
+        question: "Do you offer Jain (no onion, no garlic) or low-oil meals?",
+        answer:
+          "Yes. Because we finish each handi portion fresh to order rather than serving pre-mixed frozen bases, our chefs prepare dedicated Jain gravies for Paneer Lababdar, Dal Virasat (on prior request), and Subz Pulao. Just mention 'Jain preparation' in the WhatsApp basket notes or enquiry form.",
+      },
+      {
+        id: "faq-3",
+        question: "Which areas of New Delhi do you deliver to directly?",
+        answer:
+          "Direct express riders cover Hauz Khas, Green Park, Safdarjung Enclave, Malviya Nagar, Panchsheel Park, Greater Kailash I & II, Vasant Vihar, and Saket within 35–45 minutes. For bulk party catering or corporate tiffins across Gurugram, Noida, or Central Delhi, we arrange dedicated temperature-controlled van dispatch.",
+      },
+      {
+        id: "faq-4",
+        question: "Are the clay matkas and kraft containers microwave safe?",
+        answer:
+          "Yes. Our curries arrive in food-grade, BPA-free kraft containers lined for clean microwave reheating (remove the foil seal first). Our biryanis arrive in kiln-fired unglazed earthen matkas—you can reheat them gently in an oven or scoop directly onto plates.",
+      },
+      {
+        id: "faq-5",
+        question:
+          "How much notice do you need for house parties or corporate tiffin plans?",
+        answer:
+          "For Family Feast Boxes (up to 12 guests), 2 hours notice on the same day is sufficient. For house parties of 15–80 guests or recurring Corporate Tiffin subscriptions, please submit the enquiry form at least 24 hours in advance so we can lock in fresh spice milling and tandoor scheduling.",
+      },
+      {
+        id: "faq-6",
+        question: "Can I adjust the spice level of signature dishes?",
+        answer:
+          "Absolutely. Every dish lists its default spice profile (Mild, Medium, or Fiery). You can request mild children-friendly butter chicken or extra green-chilli tadka in your WhatsApp order notes at no extra charge.",
+      },
+    ] as FaqItem[],
+  },
+
+  enquirySection: {
+    kicker: "Party Catering, Corporate Tiffins & Kitchen Hub",
+    title: "Plan a Feast or Visit Our Dispatch Counter",
+    description:
+      "Hosting a family celebration, housewarming, or office lunch? Send your requirements below for a custom tasting menu and instant quote—or check our Hauz Khas kitchen map for express pickup.",
+    eventTypes: [
+      "Family House Party (10–40 Guests)",
+      "Corporate Tiffin Subscription",
+      "Festive / Puja Thali Bulk Order",
+      "Weekend Family Feast Box",
+    ],
     serviceableAreas: [
       "Hauz Khas",
       "Green Park",
@@ -541,16 +901,23 @@ export const siteConfig = {
       "Hauz Khas, New Delhi — 110016",
     ],
     hours: [
-      { days: "Monday – Friday", time: "11:30 AM – 3:30 PM & 6:30 PM – 11:30 PM" },
-      { days: "Saturday – Sunday", time: "11:00 AM – 11:45 PM (All-Day Kitchen)" },
+      {
+        days: "Monday – Friday",
+        time: "11:30 AM – 3:30 PM & 6:30 PM – 11:30 PM",
+      },
+      {
+        days: "Saturday – Sunday",
+        time: "11:00 AM – 11:45 PM (All-Day Kitchen)",
+      },
     ],
     instagramHandle: "@virasatrasoi.kitchen",
     instagramUrl: "https://instagram.com/",
   },
 
   footer: {
-    note: "All dishes prepared in a certified kitchen. Jain & low-oil preparations available on WhatsApp request.",
-    copyright: "© 2026 Virasat Rasoi Cloud Kitchen. Crafted for Indian Culinary Hospitality.",
+    note: "All dishes prepared fresh in a certified cloud kitchen. Jain & low-oil preparations available on WhatsApp request.",
+    copyright:
+      "© 2026 Virasat Rasoi Cloud Kitchen. Crafted for Indian Culinary Hospitality.",
   },
 };
 

@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,16 +10,20 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ["var(--font-fraunces)", "Georgia", "serif"],
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       colors: {
-        obsidian: "#0C0A09",
-        charcoal: "#14110F",
-        cream: "#F5EFE6",
-        ash: "#A89F95",
-        ember: "#E85D2A",
-        gold: "#C9A227",
+        canvas: "var(--bg-canvas)",
+        surface: "var(--bg-surface)",
+        card: "var(--bg-card)",
+        ink: "var(--text-primary)",
+        muted: "var(--text-muted)",
+        line: "var(--border-color)",
+        ember: "var(--accent)",
+        "ember-hover": "var(--accent-hover)",
+        "ember-ink": "var(--accent-text)",
+        "ember-contrast": "var(--accent-contrast)",
       },
     },
   },

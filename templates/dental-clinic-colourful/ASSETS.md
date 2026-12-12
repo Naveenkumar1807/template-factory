@@ -3,21 +3,19 @@
 All fonts, icons, libraries, and visual assets included in **Kiran Smile Studio (`dental-clinic-colourful`)** permit commercial use and template resale.
 
 ## Fonts (Google Fonts — SIL Open Font License 1.1)
-- **DM Serif Display** — Editorial display headlines ([SIL OFL 1.1](https://scripts.sil.org/OFL))
-- **Figtree** — Body copy and interface typography ([SIL OFL 1.1](https://scripts.sil.org/OFL))
-- **IBM Plex Mono** — INR pricing, DCI codes, and clinic timings ([SIL OFL 1.1](https://scripts.sil.org/OFL))
+- **DM Serif Display** (`400`, `400 italic`) — Editorial display headlines ([SIL OFL 1.1](https://fonts.google.com/specimen/DM+Serif+Display))
+- **Figtree** (`400`, `500`, `600`, `700`) — Body copy, pricing, and interface typography ([SIL OFL 1.1](https://fonts.google.com/specimen/Figtree))
 
-## Icons & Code Libraries
-- **Next.js** (`^15.3.3`) — MIT License
-- **React / React DOM** (`^19.0.0`) — MIT License
-- **Tailwind CSS** (`^3.4.17`) — MIT License
-- **Lucide React** (`^0.475.0`) — ISC License
-- **Custom Dental Brand Mark SVG** (`components/Navbar.tsx`) — Original SVG created for this template (commercial resale permitted)
+## Libraries & Icons
+- **Next.js** (`^15.3.3`, installed `15.5.29`) — MIT License ([nextjs.org](https://nextjs.org))
+- **React / React DOM** (`^19.0.0`) — MIT License ([react.dev](https://react.dev))
+- **Tailwind CSS** (`^3.4.17`) — MIT License ([tailwindcss.com](https://tailwindcss.com))
+- **Lenis** (`^1.3.30`) — MIT License ([github.com/darkroomengineering/lenis](https://github.com/darkroomengineering/lenis))
+- **Lucide React** (`^0.475.0`) — ISC License ([lucide.dev](https://lucide.dev))
+- **Custom Dental Brand Mark SVG** (`components/Navbar.tsx`) — Original minimal geometric SVG created for this template (commercial resale permitted)
 
-## Images (`source-code/public/images/`)
-- `hero-clinic.jpg` — Original AI-generated architectural dental operatory visual created for this template (no real people, logos, or trademarks; commercial use permitted).
-- `tech-scanner.jpg` — Original AI-generated 3D intraoral scanner & clear aligner studio visual created for this template (commercial use permitted).
-- `sterile-lab.jpg` — Original AI-generated Class-B sterilization alcove visual created for this template (commercial use permitted).
-- `paediatric-bay.jpg` — Original AI-generated kids dental studio bay visual created for this template (commercial use permitted).
-- `smile-craft.svg` — Original scalable vector illustration created for this template (commercial resale permitted).
-- `doctor-ananya.svg`, `doctor-karthik.svg`, `doctor-meera.svg`, `doctor-rohan.svg` — Original geometric editorial portrait illustrations created for this template (no real people's photographs; commercial resale permitted).
+## Clinical Photography (`source-code/public/images/`)
+- `hero-clinic.jpg` (`1344x756`) — Original AI-generated architectural dental operatory visual created for this template (no real people, logos, or trademarks; commercial use permitted).
+- `tech-scanner.jpg` (`1344x756`) — Original AI-generated 3D intraoral scanner & clear aligner studio visual created for this template (commercial use permitted).
+- `sterile-lab.jpg` (`1344x756`) — Original AI-generated Class-B sterilisation alcove visual created for this template (commercial use permitted).
+- `paediatric-bay.jpg` (`1344x756`) — Original AI-generated kids dental studio bay visual created for this template (commercial use permitted).

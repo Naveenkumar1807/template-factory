@@ -18,8 +18,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: siteConfig.seo.ogImage,
-        width: 1280,
-        height: 720,
+        width: 1344,
+        height: 756,
         alt: siteConfig.hero.imageAlt,
       },
     ],
@@ -43,17 +43,16 @@ export default function RootLayout({
     :root {
       --font-display: 'DM Serif Display', Georgia, serif;
       --font-sans: 'Figtree', system-ui, -apple-system, sans-serif;
-      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
       --color-canvas: ${light.canvas};
       --color-surface: ${light.surface};
       --color-card: ${light.card};
       --color-ink: ${light.ink};
       --color-muted: ${light.muted};
       --color-border: ${light.border};
-      --color-teal: ${light.teal};
-      --color-coral: ${light.coral};
-      --color-amber: ${light.amber};
-      --color-cobalt: ${light.cobalt};
+      --color-accent: ${light.accent};
+      --color-accent-hover: ${light.accentHover};
+      --color-accent-ink: ${light.accentInk};
+      --color-accent-soft: ${light.accentSoft};
     }
     html.dark {
       --color-canvas: ${dark.canvas};
@@ -62,10 +61,10 @@ export default function RootLayout({
       --color-ink: ${dark.ink};
       --color-muted: ${dark.muted};
       --color-border: ${dark.border};
-      --color-teal: ${dark.teal};
-      --color-coral: ${dark.coral};
-      --color-amber: ${dark.amber};
-      --color-cobalt: ${dark.cobalt};
+      --color-accent: ${dark.accent};
+      --color-accent-hover: ${dark.accentHover};
+      --color-accent-ink: ${dark.accentInk};
+      --color-accent-soft: ${dark.accentSoft};
     }
   `;
 

@@ -2,30 +2,34 @@
 
 import { useEffect, type ReactNode } from "react";
 import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced) {
+      return;
+    }
+
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.1,
       smoothWheel: true,
-      touchMultiplier: 1.4,
+      touchMultiplier: 1.25,
     });
 
-    lenis.on("scroll", ScrollTrigger.update);
+    let rafId = 0;
 
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = window.requestAnimationFrame(raf);
     };
 
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+    rafId = window.requestAnimationFrame(raf);
 
     return () => {
-      gsap.ticker.remove(tick);
+      window.cancelAnimationFrame(rafId);
       lenis.destroy();
     };
   }, []);

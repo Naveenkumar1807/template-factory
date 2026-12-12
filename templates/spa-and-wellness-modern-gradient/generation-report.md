@@ -3,34 +3,43 @@
 **Product ID:** P002  
 **Slug:** `spa-and-wellness-modern-gradient`  
 **Category:** Beauty & Wellness  
-**Design Style:** Modern Gradient (Editorial Magazine + Luminous Aurora Glass)  
+**Design Style:** Modern Gradient (Editorial Magazine + Calm Atmospheric Gradient)  
 **Target Market:** India (INR pricing, Indian wellness context)  
 
 ---
 
 ## 1. Design DNA (`brief.json`)
 - **Layout:** `editorial magazine`
-- **Typography:** `Instrument Serif` (display) + `Manrope` (body) + `IBM Plex Mono` (durations, INR pricing, chapter indices)
-- **Palette:** **Deccan Travertine & Terracotta Clay** (`#F6F1EA` limestone travertine, `#FFFFFF` pure linen, `#EDE3D6` warm sandstone, `#FAF6F0` warm cream, `#9B3D23` terracotta clay; Dark mode: `#130F0E` obsidian basalt, `#1C1614` / `#221A18` / `#251D1A` warm layered surfaces, `#EE9879` luminous terracotta)
-- **Signature Interaction:** `sticky storytelling` (pinned editorial left column in Philosophy + sticky spotlight dossier alongside the interactive Package Ledger)
+- **Typography:** `Instrument Serif` (display) + `Manrope` (body & UI, 2 fonts max; all `font-mono` / `IBM Plex Mono` references removed)
+- **Palette:** **Deccan Travertine & Terracotta Clay** (`#F6F1EA` limestone travertine, `#FFFFFF` pure linen, `#EDE3D6` sandstone, `#FAF6F0` warm cream, `#B4533C` terracotta clay accent; Dark mode: `#130F0E` volcanic basalt, `#1C1614` / `#221A18` / `#251D1A` warm layered surfaces, `#D97B64` luminous terracotta clay)
+- **Signature Interaction:** `sticky storytelling` (pinned left editorial column with active step progression in `ProcessSection` + sticky spotlight dossier in `PricingAndVouchers`)
 
 ---
 
-## 2. Refinement Fixes Applied
-
-1. **Gift Voucher Dark Inputs (`GiftVoucherSection.tsx`, `globals.css`):** Replaced broken Tailwind `var(--color-surface)/70` opacity modifier (which fell back to white input backgrounds) with `.editorial-input` using `color-mix()` dark/light surface tinting, subtle hairline border, light text in dark mode, and terracotta focus ring.
-2. **Hero Smooth Gradient Fade (`Hero.tsx`, `globals.css`):** Added `.hero-photo-mask` CSS `mask-image` fade and `.hero-scrim` multi-stop `color-mix()` gradient so the sanctuary photograph dissolves seamlessly into the left background canvas with zero hard vertical edge and high headline contrast.
-3. **Skip to Content Link (`app/layout.tsx`):** Verified `sr-only focus:not-sr-only` with high-contrast focus pill styling so it stays visually hidden until keyboard focus.
-4. **WCAG AA Contrast (`globals.css`, `site.config.ts`, components):** Deepened light-mode `--color-muted` (`#524841`) and `--color-primary` (`#9B3D23`), lifted dark-mode `--color-muted` (`#C7BBB2`) and `--color-primary` (`#EE9879`), and upgraded tiny `10px`/`11px` mono labels, strikethrough prices, and footnotes to `text-xs` (`12px`) at full opacity (>= 4.5:1).
-5. **Visual Rhythm Across Sections:** Alternated section background tones (`--color-bg`, `--color-surface`, `--color-surface-alt` warm sandstone, `--color-surface-cream` warm cream, `--color-footer-bg`) so adjacent sections are clearly separated.
-6. **Light & Dark Mode Parity:** Removed all Tailwind v3 `var(--color-...)/opacity` modifiers across `Navbar`, `Hero`, `TreatmentSlider`, `PackageCards`, `GiftVoucherSection`, `TestimonialsSection`, `LocationSection`, and `Footer`, replacing them with `.glass-card`, `.glass-nav`, `.glass-pill-muted`, and `.badge-soft-primary`.
-7. **Mobile `390px` Safety:** Added `overflow-x: hidden` on `body`, `min-w-0` on grid/flex columns, responsive typography scaling, and single-column stacking for location `<dl>` rows and package spotlight on mobile.
+## 2. 11-Section Blueprint & Architecture (`source-code/`)
+1. **Navbar (`components/Navbar.tsx`):** Sticky blurred header with bespoke geometric SVG sanctuary arch emblem, 5 navigation links, `ThemeToggle`, primary reservation CTA, and Escape-accessible mobile drawer.
+2. **HeroSection (`components/HeroSection.tsx`):** Full-width atmospheric stage featuring `hero-sanctuary.jpg` with smooth directional scrim/mask fade, one large Instrument Serif headline, one sub-line, and two CTAs (removed all 4 hero stat dock cards and eyebrow pill).
+3. **TrustStrip (`components/TrustStrip.tsx`):** Single-row sanctuary accolades and botanical standards directly beneath the hero.
+4. **TreatmentSlider (`components/TreatmentSlider.tsx`):** 6 curated rituals with large rounded `.jpg` images, category filter tabs, smooth mobile horizontal slider with prev/next/dots controls, desktop editorial grid, and keyboard-accessible Ritual Detail Modal with prefill & WhatsApp booking.
+5. **ProcessSection (`components/ProcessSection.tsx`):** Sticky storytelling left column with `botanical-ritual.jpg` and 4 numbered steps (`01 Dosha Consultation`, `02 Warm Oil Prep`, `03 90-Min Sanctuary Ritual`, `04 Herbal Tea Rest`) tracked on scroll via `IntersectionObserver`.
+6. **GalleryLightbox (`components/GalleryLightbox.tsx`):** Asymmetric editorial rounded photo gallery with a full-screen keyboard-accessible lightbox (`Escape`, `ArrowLeft`, `ArrowRight`, focus restoration).
+7. **TestimonialsSlider (`components/TestimonialsSlider.tsx`):** Interactive guest testimonials slider with prev/next controls, indicator dots, and keyboard arrow support.
+8. **PricingAndVouchers (`components/PricingAndVouchers.tsx`):** Day-ritual packages with Solo / Couple pricing toggle and sticky dossier, paired with an interactive Gift Voucher builder (Solo / Couple toggle, INR denominations, occasion selector, recipient & blessing live preview, and enquiry prefill).
+9. **FaqAccordion (`components/FaqAccordion.tsx`):** Accessible accordion covering arrival buffer, pregnancy-safe rituals, sanctuary etiquette, gift voucher delivery/validity, and rescheduling.
+10. **LocationAndEnquiry (`components/LocationAndEnquiry.tsx`):** Validated sanctuary reservation / gift voucher enquiry form with prefill banner (`EnquiryProvider`), custom toast notifications (`ToastProvider`), WhatsApp handoff, sanctuary address/hours/valet details, and Google Maps embed.
+11. **Footer (`components/Footer.tsx`) + Supporting Utilities:** `#site-footer` paired with footer-aware `WhatsAppButton.tsx` (hides cleanly when `#site-footer` enters the viewport), `SmoothScroll.tsx` (Lenis with `prefers-reduced-motion` guard), and `Reveal.tsx` (`IntersectionObserver` reveal with `prefers-reduced-motion` guard).
 
 ---
 
 ## 3. Quality Checks & Verification Status
 
-- **`npm run lint`:** Passed after final edits (0 warnings/errors).
-- **`npx tsc --noEmit`:** Passed after final edits (0 TypeScript errors).
-- **`npm run build`:** Not re-run after this final edit pass so the active `npm run dev` `.next/` cache on `localhost:3000` would not be overwritten (run `npm run build` when ready for production verification / `scripts/check.sh`).
-- **Playwright MCP screenshot loop:** Blocked by permission denial (`user denied permission for mcp(playwright/browser_navigate)`), so screenshots (`hero`, `packages`, `gift voucher`, `mobile hero`, `light-mode hero`) could not be captured automatically.
+- **`npm run lint`:** Passed (`✔ No ESLint warnings or errors`).
+- **`npx tsc --noEmit`:** Passed (exit code 0, 0 TypeScript errors).
+- **`npm run build`:** Passed (Next.js 15.5.29 production build compiled cleanly and generated static routes `/` and `/_not-found`).
+- **Lighthouse / Automated Screenshots:** Not tested / not captured in this upgrade pass; visual verification in headless browser should be run separately if screenshots in `preview/` need regeneration.
+
+---
+
+## 4. Known Limitations
+- Sample concierge phone (`+91 00000 00000`), WhatsApp number (`910000000000`), and email (`concierge@pranaandmist.example`) in `source-code/site.config.ts` are placeholders that buyers must replace before publishing.
+- Enquiry form submission validates client-side and hands off to WhatsApp / local confirmation state (no server database backend by design for static-friendly deployment).

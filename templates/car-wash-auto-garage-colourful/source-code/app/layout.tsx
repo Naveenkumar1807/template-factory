@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { siteConfig } from "@/site.config";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 export const metadata: Metadata = {
   title: siteConfig.seo.title,
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     description: siteConfig.seo.description,
     type: "website",
     locale: "en_IN",
-    images: [{ url: siteConfig.seo.ogImage, width: 1280, height: 720 }],
+    images: [{ url: siteConfig.seo.ogImage, width: 1152, height: 864 }],
   },
 };
 
@@ -28,7 +29,6 @@ export default function RootLayout({
     :root {
       --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
       --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
-      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
       --bg-canvas: ${light.canvas};
       --bg-surface: ${light.surface};
       --bg-card: ${light.card};
@@ -36,9 +36,6 @@ export default function RootLayout({
       --text-muted: ${light.textMuted};
       --border-color: ${light.border};
       --accent-primary: ${light.accentPrimary};
-      --accent-secondary: ${light.accentSecondary};
-      --accent-amber: ${light.accentAmber};
-      --accent-cyan: ${light.accentCyan};
     }
     html.dark {
       --bg-canvas: ${dark.canvas};
@@ -48,9 +45,6 @@ export default function RootLayout({
       --text-muted: ${dark.textMuted};
       --border-color: ${dark.border};
       --accent-primary: ${dark.accentPrimary};
-      --accent-secondary: ${dark.accentSecondary};
-      --accent-amber: ${dark.accentAmber};
-      --accent-cyan: ${dark.accentCyan};
     }
   `;
 
@@ -66,7 +60,10 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <SmoothScroll />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

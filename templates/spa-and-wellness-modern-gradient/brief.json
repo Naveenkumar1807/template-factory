@@ -21,12 +21,12 @@
   "slug": "spa-and-wellness-modern-gradient",
   "design_dna": {
     "layout": "editorial magazine",
-    "typography": "Instrument Serif + Manrope + IBM Plex Mono",
-    "palette": "Deccan Travertine & Terracotta Clay (warm limestone, raw khadi linen, terracotta sienna, volcanic basalt)",
+    "typography": "Instrument Serif + Manrope",
+    "palette": "Deccan Travertine & Terracotta Clay (warm limestone, raw khadi linen, terracotta clay #B4533C / #D97B64, volcanic basalt)",
     "signature_interaction": "sticky storytelling",
     "reason": [
       "Replaces generic dark-green/gold SaaS spa cards with an architectural editorial magazine rhythm inspired by Kinfolk and Deccan stone sanctuaries.",
-      "Pairs razor-sharp Instrument Serif display headlines with Manrope body text and IBM Plex Mono ritual indices for unmistakable typographic hierarchy.",
+      "Pairs razor-sharp Instrument Serif display headlines with Manrope body text for clean, calm editorial hierarchy without cluttered monospace labels.",
       "Uses sticky left-column storytelling paired with terracotta-sandstone atmospheric gradients so each section has a distinct visual cadence."
     ]
   }

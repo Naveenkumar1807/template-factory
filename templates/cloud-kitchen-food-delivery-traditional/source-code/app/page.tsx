@@ -1,12 +1,16 @@
 import { OffersBanner } from "@/components/OffersBanner";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
+import { TrustStrip } from "@/components/TrustStrip";
 import { CulinaryMarquee } from "@/components/CulinaryMarquee";
 import { ChefSpecials } from "@/components/ChefSpecials";
 import { DishGrid } from "@/components/DishGrid";
-import { PartnerPlatforms } from "@/components/PartnerPlatforms";
-import { HeritageStory } from "@/components/HeritageStory";
-import { LocationSection } from "@/components/LocationSection";
+import { ProcessSection } from "@/components/ProcessSection";
+import { GalleryLightbox } from "@/components/GalleryLightbox";
+import { TestimonialsSlider } from "@/components/TestimonialsSlider";
+import { PricingSection } from "@/components/PricingSection";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import { LocationAndEnquiry } from "@/components/LocationAndEnquiry";
 import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
@@ -18,12 +22,16 @@ export default function HomePage() {
       <Navbar />
       <main>
         <HeroSection />
+        <TrustStrip />
         <CulinaryMarquee />
         <ChefSpecials />
         <DishGrid />
-        <PartnerPlatforms />
-        <HeritageStory />
-        <LocationSection />
+        <ProcessSection />
+        <GalleryLightbox />
+        <TestimonialsSlider />
+        <PricingSection />
+        <FaqAccordion />
+        <LocationAndEnquiry />
       </main>
       <Footer />
       <CartDrawer />

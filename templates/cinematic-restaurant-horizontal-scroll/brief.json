@@ -1,0 +1,35 @@
+{
+  "product_id": "P003-HS",
+  "product_name": "Cinematic Fire Kitchen / Restaurant (Horizontal Scroll)",
+  "category": "Food & Drink",
+  "technology": "Next.js + TypeScript + Tailwind CSS",
+  "design_style": "Dark / Cinematic",
+  "target_market": "India",
+  "slug": "cinematic-restaurant-horizontal-scroll",
+  "features": [
+    "Full-bleed horizontal scroll tasting chapters",
+    "Interactive menu tabs (Veg / Non-Veg / Tasting Flights) with INR pricing",
+    "Four-step fire kitchen process and chef story",
+    "Photo gallery with accessible lightbox",
+    "Testimonials slider and private dining tasting packages",
+    "FAQ accordion and validated table reservation form with WhatsApp dispatch"
+  ],
+  "always_include": [
+    "Dark and light mode (Charcoal Ember default + Stone Hearth light mode)",
+    "Footer-aware floating WhatsApp button",
+    "Single config file (site.config.ts) for all text, images, colours and contact details",
+    "Google Maps embed",
+    "SEO tags, Restaurant JSON-LD schema, fast loading, mobile-first layout"
+  ],
+  "design_dna": {
+    "layout": "full-bleed horizontal scroll",
+    "typography": "Fraunces + Plus Jakarta Sans",
+    "palette": "Charcoal & Saffron Ember (Charcoal Ember Dark Default: obsidian hearth #0B0A09, charcoal smoke #141210, kiln slate #1C1815, warm limestone ivory #F5F0E8, wood ash #ACA399, single Saffron Ember accent #D96B27; Stone Hearth Light Mode: sun-washed limestone #F6F2EB, warm sandstone #EDE6DA, porcelain stone #FFFFFF, charcoal ink #171411, weathered ash #5C5349, Saffron Ember accent #D96B27)",
+    "signature_interaction": "scroll-linked horizontal chapter track with Lenis smooth scroll and prefers-reduced-motion fallback",
+    "reason": [
+      "Full-bleed horizontal scroll pacing turns the tasting progression (Fire, Smoke, Harvest, Coast, Table) into an unhurried evening narrative without GSAP or proprietary licensing restrictions.",
+      "Fraunces optical display serif paired with clean Plus Jakarta Sans body typography (16-18px, zero monospace micro-labels) keeps editorial warmth effortless to read across desktop and mobile.",
+      "Charcoal & Saffron Ember pairs deep obsidian and sun-washed limestone neutrals with a single Saffron Ember accent (#D96B27), completely avoiding dark-green-and-gold clichés."
+    ]
+  }
+}

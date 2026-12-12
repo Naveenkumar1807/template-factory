@@ -74,7 +74,7 @@ export default function RootLayout({
       <body className="antialiased bg-canvas text-ink transition-colors duration-300">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-accentInk focus:font-mono focus:text-xs"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:px-4 focus:py-2 focus:bg-accent focus:text-accentInk focus:text-sm focus:font-medium"
         >
           Skip to main content
         </a>

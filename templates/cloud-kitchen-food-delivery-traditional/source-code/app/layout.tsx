@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import { siteConfig } from "@/site.config";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { ToastProvider } from "@/components/Toast";
+import { EnquiryProvider } from "@/components/EnquiryContext";
 import { CartProvider } from "@/components/CartContext";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -54,23 +56,21 @@ export default function RootLayout({
     })();
   `;
 
-  const lightVars = {
-    "--font-display": "'Playfair Display', Georgia, serif",
-    "--font-sans": "'DM Sans', system-ui, -apple-system, sans-serif",
-    "--font-mono": "'Space Mono', ui-monospace, SFMono-Regular, monospace",
-    "--bg-canvas": light.canvas,
-    "--bg-surface": light.surface,
-    "--bg-card": light.card,
-    "--text-primary": light.ink,
-    "--text-muted": light.muted,
-    "--border-color": light.hairline,
-    "--accent-crimson": light.crimson,
-    "--accent-brass": light.brass,
-    "--accent-leaf": light.leaf,
-    "--accent-copper": light.copper,
-  } as CSSProperties;
-
-  const darkVarsCss = `
+  const themeCss = `
+    :root {
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --bg-canvas: ${light.canvas};
+      --bg-surface: ${light.surface};
+      --bg-card: ${light.card};
+      --text-primary: ${light.ink};
+      --text-muted: ${light.muted};
+      --border-color: ${light.hairline};
+      --accent-crimson: ${light.crimson};
+      --accent-brass: ${light.brass};
+      --accent-leaf: ${light.leaf};
+      --accent-copper: ${light.copper};
+    }
     html.dark {
       --bg-canvas: ${dark.canvas};
       --bg-surface: ${dark.surface};
@@ -106,7 +106,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en-IN" style={lightVars} suppressHydrationWarning>
+    <html lang="en-IN" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -115,11 +115,11 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Playfair+Display:ital,wght@0,500..800;1,400..700&family=Space+Mono:wght@400;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Playfair+Display:ital,wght@0,500..800;1,400..700&display=swap"
           rel="stylesheet"
         />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <style dangerouslySetInnerHTML={{ __html: darkVarsCss }} />
+        <style dangerouslySetInnerHTML={{ __html: themeCss }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -127,7 +127,14 @@ export default function RootLayout({
       </head>
       <body className="font-sans bg-canvas text-ink antialiased selection:bg-crimson selection:text-white overflow-x-hidden">
         <ThemeProvider>
-          <CartProvider>{children}</CartProvider>
+          <ToastProvider>
+            <EnquiryProvider>
+              <CartProvider>
+                <SmoothScroll />
+                {children}
+              </CartProvider>
+            </EnquiryProvider>
+          </ToastProvider>
         </ThemeProvider>
       </body>
     </html>

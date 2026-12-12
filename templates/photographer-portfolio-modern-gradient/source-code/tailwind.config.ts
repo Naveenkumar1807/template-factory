@@ -12,7 +12,6 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-syne)", "system-ui", "sans-serif"],
         sans: ["var(--font-jakarta)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"],
       },
       colors: {
         gallery: {
@@ -23,8 +22,7 @@ const config: Config = {
           muted: "var(--color-muted)",
           border: "var(--color-border)",
           indigo: "var(--color-primary)",
-          amber: "var(--color-secondary)",
-          violet: "var(--color-accent)",
+          "indigo-soft": "var(--color-primary-soft)",
         },
       },
     },

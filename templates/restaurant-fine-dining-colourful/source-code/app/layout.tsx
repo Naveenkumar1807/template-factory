@@ -57,18 +57,16 @@ export default function RootLayout({
     :root {
       --font-display: 'Fraunces', Georgia, serif;
       --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
       --bg-canvas: ${light.bgCanvas};
       --bg-surface: ${light.bgSurface};
       --bg-card: ${light.bgCard};
       --text-primary: ${light.textPrimary};
       --text-muted: ${light.textMuted};
       --border-color: ${light.borderColor};
-      --accent-terracotta: ${light.accentTerracotta};
-      --accent-saffron: ${light.accentSaffron};
-      --accent-kokum: ${light.accentKokum};
-      --accent-cobalt: ${light.accentCobalt};
-      --accent-jade: ${light.accentJade};
+      --accent: ${light.accent};
+      --accent-hover: ${light.accentHover};
+      --accent-soft: ${light.accentSoft};
+      --dietary-veg: ${light.dietaryVeg};
     }
     .dark {
       --bg-canvas: ${dark.bgCanvas};
@@ -77,11 +75,10 @@ export default function RootLayout({
       --text-primary: ${dark.textPrimary};
       --text-muted: ${dark.textMuted};
       --border-color: ${dark.borderColor};
-      --accent-terracotta: ${dark.accentTerracotta};
-      --accent-saffron: ${dark.accentSaffron};
-      --accent-kokum: ${dark.accentKokum};
-      --accent-cobalt: ${dark.accentCobalt};
-      --accent-jade: ${dark.accentJade};
+      --accent: ${dark.accent};
+      --accent-hover: ${dark.accentHover};
+      --accent-soft: ${dark.accentSoft};
+      --dietary-veg: ${dark.dietaryVeg};
     }
   `;
 
@@ -118,7 +115,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-canvas font-sans text-ink selection:bg-terracotta selection:text-white">
+      <body className="min-h-screen bg-canvas font-sans text-base text-ink selection:bg-accent selection:text-white">
         {children}
       </body>
     </html>

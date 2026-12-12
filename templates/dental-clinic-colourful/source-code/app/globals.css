@@ -1,20 +1,22 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-sans: "Figtree", system-ui, -apple-system, sans-serif;
   --color-canvas: #fbf9f5;
   --color-surface: #f2efe8;
   --color-card: #ffffff;
   --color-ink: #141b2d;
   --color-muted: #4a5568;
   --color-border: #dfd9ce;
-  --color-teal: #0d9488;
-  --color-coral: #e85d4a;
-  --color-amber: #d97706;
-  --color-cobalt: #3b5bdb;
+  --color-accent: #0d9488;
+  --color-accent-hover: #0f766e;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: rgba(13, 148, 136, 0.1);
 }
 
 .dark {
@@ -24,10 +26,10 @@
   --color-ink: #f4f6fa;
   --color-muted: #9fb0c7;
   --color-border: #29354b;
-  --color-teal: #2dd4bf;
-  --color-coral: #fb7185;
-  --color-amber: #fbbf24;
-  --color-cobalt: #60a5fa;
+  --color-accent: #2dd4bf;
+  --color-accent-hover: #5eead4;
+  --color-accent-ink: #0d131f;
+  --color-accent-soft: rgba(45, 212, 191, 0.14);
 }
 
 html {
@@ -37,18 +39,30 @@ html {
 body {
   background-color: var(--color-canvas);
   color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background-color: color-mix(in srgb, var(--color-teal) 24%, transparent);
+  background-color: color-mix(in srgb, var(--color-accent) 24%, transparent);
   color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-teal);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+/* Hide horizontal scrollbar on mobile treatment carousel while preserving scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

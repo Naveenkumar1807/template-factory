@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -31,7 +31,13 @@ html.dark {
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -43,13 +49,17 @@ body {
 
 /* Subtle traditional hand-plastered paper grain overlay */
 .chuna-grain {
-  background-image: radial-gradient(rgba(166, 123, 56, 0.08) 1px, transparent 0);
-  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(166, 123, 56, 0.06) 1px, transparent 0);
+  background-size: 28px 28px;
 }
 
-/* Architectural hairline divider */
-.rule-brass {
-  border-color: var(--border-color);
+/* Hide scrollbars cleanly for mobile horizontal suite slider */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Accessible focus outlines */

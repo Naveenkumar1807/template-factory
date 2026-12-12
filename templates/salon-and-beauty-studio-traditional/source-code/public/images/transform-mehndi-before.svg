@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
-  <rect width="800" height="560" fill="#ECE5DC"/>
-  <rect x="24" y="24" width="752" height="512" stroke="#C8B9A6" stroke-width="1"/>
-  <!-- Unadorned palm & wrist silhouette -->
-  <path d="M334 500V356L302 278C297 265 314 256 324 268L352 318V194C352 180 372 180 372 194V300H388V172C388 158 410 158 410 172V300H426V188C426 174 446 174 446 188V308H462V232C462 218 482 218 482 232V382C482 440 448 482 448 500H334Z" fill="#D5C0AE" stroke="#B69F8B" stroke-width="2"/>
-  <text x="400" y="64" text-anchor="middle" font-family="monospace" font-size="14" letter-spacing="3" fill="#695954">BEFORE · UNADORNED PALM &amp; NAILS</text>
-</svg>

@@ -58,9 +58,7 @@ export default function RootLayout({
       --color-muted: ${light.muted};
       --color-border: ${light.border};
       --color-jaggery: ${light.jaggery};
-      --color-cinnamon: ${light.cinnamon};
-      --color-roseberry: ${light.roseberry};
-      --color-pistachio: ${light.pistachio};
+      --color-jaggery-deep: ${light.jaggeryDeep};
     }
     html.dark {
       --color-canvas: ${dark.canvas};
@@ -70,17 +68,12 @@ export default function RootLayout({
       --color-muted: ${dark.muted};
       --color-border: ${dark.border};
       --color-jaggery: ${dark.jaggery};
-      --color-cinnamon: ${dark.cinnamon};
-      --color-roseberry: ${dark.roseberry};
-      --color-pistachio: ${dark.pistachio};
+      --color-jaggery-deep: ${dark.jaggeryDeep};
     }
   `;
 
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
         <style dangerouslySetInnerHTML={{ __html: dynamicCssVars }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

@@ -12,7 +12,6 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "monospace"],
       },
       colors: {
         canvas: "var(--color-canvas)",
@@ -22,9 +21,7 @@ const config: Config = {
         muted: "var(--color-muted)",
         border: "var(--color-border)",
         jaggery: "var(--color-jaggery)",
-        cinnamon: "var(--color-cinnamon)",
-        roseberry: "var(--color-roseberry)",
-        pistachio: "var(--color-pistachio)",
+        "jaggery-deep": "var(--color-jaggery-deep)",
       },
     },
   },

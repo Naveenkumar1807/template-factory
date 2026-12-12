@@ -1,5 +1,5 @@
 export type RoomCategory = "Courtyard Rooms" | "Jharokha Suites" | "Family Haveli";
-export type GalleryCategory = "All" | "Architecture" | "Suites" | "Courtyard" | "Dining";
+export type GalleryCategory = "All" | "Courtyard" | "Suites" | "Dining" | "Architecture";
 
 export interface RoomItem {
   id: string;
@@ -11,11 +11,20 @@ export interface RoomItem {
   bedType: string;
   view: string;
   ratePerNightInr: number;
+  weekendRateInr: number;
   featured?: boolean;
   summary: string;
+  dossierNote: string;
   highlights: string[];
+  amenities: string[];
   image: string;
   imageAlt: string;
+}
+
+export interface TrustItem {
+  value: string;
+  label: string;
+  detail: string;
 }
 
 export interface StoryChapter {
@@ -28,17 +37,6 @@ export interface StoryChapter {
   imageAlt: string;
 }
 
-export interface AmenityGroup {
-  code: string;
-  title: string;
-  subtitle: string;
-  items: {
-    icon: string;
-    name: string;
-    note: string;
-  }[];
-}
-
 export interface GalleryItem {
   id: string;
   title: string;
@@ -49,11 +47,40 @@ export interface GalleryItem {
   imageAlt: string;
 }
 
+export interface TestimonialItem {
+  id: string;
+  quote: string;
+  guestName: string;
+  origin: string;
+  suiteStayed: string;
+  staySeason: string;
+  rating: string;
+}
+
+export interface PricingTier {
+  id: string;
+  roomId: string;
+  name: string;
+  subtitle: string;
+  weekdayInr: number;
+  weekendRetreatInr: number;
+  unitLabel: string;
+  highlighted?: boolean;
+  badge?: string;
+  inclusions: string[];
+  ctaLabel: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export interface SiteConfig {
   brand: {
     name: string;
     shortName: string;
-    monogram: string;
     established: string;
     locationLabel: string;
     tagline: string;
@@ -99,49 +126,59 @@ export interface SiteConfig {
     ctaLabel: string;
   };
   hero: {
-    chapterMark: string;
     headline: string;
     lead: string;
     primaryCta: string;
     secondaryCta: string;
     image: string;
     imageAlt: string;
-    plateCaption: string;
-    architecturalNote: string;
   };
-  story: {
-    sectionCode: string;
-    heading: string;
-    intro: string;
-    quote: string;
-    quoteAuthor: string;
-    chapters: StoryChapter[];
+  trust: {
+    items: TrustItem[];
   };
   rooms: {
-    sectionCode: string;
     heading: string;
     intro: string;
     categories: ("All" | RoomCategory)[];
     currencySymbol: string;
     taxNote: string;
     selectCta: string;
+    dossierCta: string;
     items: RoomItem[];
   };
-  amenities: {
-    sectionCode: string;
+  story: {
     heading: string;
     intro: string;
-    groups: AmenityGroup[];
+    quote: string;
+    quoteAuthor: string;
+    chapters: StoryChapter[];
   };
   gallery: {
-    sectionCode: string;
     heading: string;
     intro: string;
     categories: GalleryCategory[];
     items: GalleryItem[];
   };
+  testimonials: {
+    heading: string;
+    intro: string;
+    items: TestimonialItem[];
+  };
+  pricing: {
+    heading: string;
+    intro: string;
+    weekdayLabel: string;
+    weekendLabel: string;
+    weekdaySubnote: string;
+    weekendSubnote: string;
+    tiers: PricingTier[];
+  };
+  faqs: {
+    heading: string;
+    intro: string;
+    items: FaqItem[];
+  };
   enquiry: {
-    sectionCode: string;
     heading: string;
     intro: string;
     mealPlans: {
@@ -173,6 +210,7 @@ export interface SiteConfig {
     heritageNote: string;
     copyright: string;
     quickLinks: { label: string; href: string }[];
+    socials: { label: string; href: string }[];
   };
 }
 
@@ -180,10 +218,10 @@ export const siteConfig: SiteConfig = {
   brand: {
     name: "Aangan Haveli",
     shortName: "Aangan",
-    monogram: "आ",
     established: "Est. 1894",
-    locationLabel: "Lal Ghat · Udaipur",
-    tagline: "Restored 19th-century Mewar residence on the quiet eastern shore of Lake Pichola.",
+    locationLabel: "Lal Ghat, Udaipur",
+    tagline:
+      "Restored 19th-century Mewar residence on the quiet eastern shore of Lake Pichola.",
   },
   theme: {
     defaultMode: "light",
@@ -224,101 +262,125 @@ export const siteConfig: SiteConfig = {
       "family boutique hotel India",
     ],
     siteUrl: "https://aanganhaveli.example",
-    ogImage: "/images/courtyard-hero.svg",
+    ogImage: "/images/hero-homestay.jpg",
     locale: "en_IN",
     priceRange: "₹6,800 – ₹16,500",
   },
   navigation: {
     links: [
-      { label: "Heritage", href: "#story" },
       { label: "Suites", href: "#rooms" },
-      { label: "Amenities", href: "#amenities" },
+      { label: "The House", href: "#story" },
       { label: "Gallery", href: "#gallery" },
+      { label: "Tariffs", href: "#pricing" },
       { label: "Availability", href: "#enquiry" },
     ],
     ctaLabel: "Check Dates",
   },
   hero: {
-    chapterMark: "01 · LAL GHAT, UDAIPUR · RESTORED 1894",
-    headline: "Quiet mornings around a carved sandstone courtyard.",
-    lead: "Eight lime-plastered suites tucked inside a family-run Mewar residence, two minutes on foot from the steps of Lake Pichola.",
+    headline: "Quiet mornings around a carved teak courtyard.",
+    lead: "Eight lime-plastered suites tucked inside a family-custodied 1894 residence, two minutes on foot from Lake Pichola.",
     primaryCta: "Enquire Availability",
     secondaryCta: "Explore Suites",
-    image: "/images/courtyard-hero.svg",
+    image: "/images/hero-homestay.jpg",
     imageAlt:
-      "Sunlit sandstone arches, central lotus water basin with marigold petals, and hanging brass lanterns inside Aangan Haveli courtyard",
-    plateCaption: "Central Chowk · Morning Light",
-    architecturalNote: "Hand-slaked chuna plaster, Banswara sandstone arches, and Burma teak joinery.",
+      "Carved Burma teak columns, Athangudi patterned tiles, tropical courtyard greens, and a brass urli floating with fresh marigolds inside Aangan Haveli",
   },
-  story: {
-    sectionCode: "I · THE HOUSE",
-    heading: "Built for slow seasons, kept by three generations.",
-    intro:
-      "Originally raised in 1894 by the Rathore-Mehta household as a winter town residence, Aangan Haveli opens eight restored chambers to travellers seeking calm craftsmanship over hotel bustle.",
-    quote:
-      "Every threshold keeps the courtyard breeze moving—chilled by water in the central kund and shaded by overhanging sandstone chhajjas.",
-    quoteAuthor: "Devendra & Kavita Mehta, Resident Hosts",
-    chapters: [
+  trust: {
+    items: [
       {
-        index: "01",
-        label: "The Central Chowk",
-        title: "Sunlit sandstone arches & the lotus kund.",
-        body: "Days begin with sparrows on the upper jali balustrade and fresh marigold blossoms floated across the central stone water basin. Traditional lime-plaster walls breathe naturally, keeping interiors cool even in April.",
-        detail: "Complimentary kulhad masala chai served in the courtyard from 7:00 AM.",
-        image: "/images/courtyard-hero.svg",
-        imageAlt: "Traditional Mewar courtyard with cusped sandstone arches and lotus basin",
+        value: "4.94 / 5",
+        label: "Guest Rating",
+        detail: "Across 340+ verified stays",
       },
       {
-        index: "02",
-        label: "The Rooftop Chhatri",
-        title: "Lantern-lit dinners facing Lake Pichola.",
-        body: "As dusk settles behind the Aravalli ridge, the upper verandah glows with clay diyas and hammered brass lanterns. Our family kitchen prepares slow-simmered Mewari thalis using heirloom recipes and organic farm produce.",
-        detail: "Private verandah seating reserved daily for resident guests.",
-        image: "/images/verandah-dining.svg",
-        imageAlt: "Rooftop sandstone verandah at dusk with brass thali dinner and diyas",
+        value: "8 Suites",
+        label: "Intimate Scale",
+        detail: "Restored 1894 Mewar wings",
       },
       {
-        index: "03",
-        label: "Morning Kitchen Rituals",
-        title: "Freshly ground spices, hand-poured chai.",
-        body: "Before Udaipur’s old lanes stir, our kitchen brews Assam leaf tea with crushed green cardamom, ginger, and jaggery, served alongside hot methi theplas, poha, and seasonal orchard fruit.",
-        detail: "100% vegetarian & home-style Jain options prepared on request.",
-        image: "/images/kitchen-chai.svg",
-        imageAlt: "Hammered brass tea tray with clay kulhads and marigold petals",
+        value: "2 Min Walk",
+        label: "Lake Pichola",
+        detail: "Quiet Lal Ghat waterfront",
+      },
+      {
+        value: "Zero Fees",
+        label: "Direct Family Desk",
+        detail: "Breakfast & chai included",
       },
     ],
   },
   rooms: {
-    sectionCode: "II · CHAMBERS & SUITES",
-    heading: "Eight individually restored rooms across two wings.",
+    heading: "Eight individually restored chambers across two wings.",
     intro:
-      "No two chambers share a floor plan. Each room is dressed in hand-block-printed Jodhpur indigo cottons, woven Kota dhurries, and solid Burma teak furniture.",
+      "No two suites share a floor plan. Each room pairs hand-slaked chuna lime walls with Jodhpur indigo cottons, woven dhurries, and solid Burma teak joinery.",
     categories: ["All", "Courtyard Rooms", "Jharokha Suites", "Family Haveli"],
     currencySymbol: "₹",
-    taxNote: "Tariff includes morning Mewari breakfast & evening chai. Applicable 12% GST extra.",
-    selectCta: "Enquire This Room",
+    taxNote:
+      "All tariffs include home-cooked Mewari breakfast and evening courtyard chai. Applicable 12% GST extra.",
+    selectCta: "Enquire This Suite",
+    dossierCta: "Suite Dossier",
     items: [
       {
         id: "maharana-jharokha",
         name: "Maharana Jharokha Suite",
         category: "Jharokha Suites",
-        wing: "Upper Lake Wing",
+        wing: "Upper Courtyard Wing",
         areaSqFt: "520 sq ft",
         occupancy: "2 Adults + 1 Child",
         bedType: "Teak Four-Poster King",
-        view: "Lake Pichola & Aravalli Ridge",
+        view: "Central Chowk & Old City",
         ratePerNightInr: 13500,
+        weekendRateInr: 15200,
         featured: true,
         summary:
-          "Our corner heritage suite anchored by a cantilevered carved sandstone jharokha window-seat overlooking the water, paired with a private dressing alcove and copper soaking tub.",
+          "Anchored by carved sandstone arches and an airy sleeping alcove dressed in Jodhpur indigo linens, opening onto our sunlit upper verandah.",
+        dossierNote:
+          "Originally the winter parlour of the Mehta family residence, featuring restored teak beams, hand-trowelled lime plaster that cools naturally by 4°C, and a private brass soaking bath.",
         highlights: [
-          "Carved stone jharokha bay window with bolster cushions",
+          "Carved stone window bay with bolsters and reading lamp",
           "Hand-block-printed Jodhpur indigo canopy linens",
           "Deep brass-accented bathing chamber with rain shower",
-          "Private verandah tea service at sunrise",
+          "Sunrise kulhad chai delivered to your private verandah",
         ],
-        image: "/images/suite-jharokha.svg",
-        imageAlt: "Maharana Jharokha Suite with teak four-poster bed and lake view bay window",
+        amenities: [
+          "Silent Split AC",
+          "Fibre Mesh Wi-Fi",
+          "Vetiver Bath Apothecary",
+          "Breakfast Included",
+        ],
+        image: "/images/courtyard-dining.jpg",
+        imageAlt:
+          "Carved cusped sandstone arches, terracotta chuna-plaster walls, and patterned indigo courtyard tiles at Aangan Haveli",
+      },
+      {
+        id: "neem-plunge-suite",
+        name: "Neem Plunge Pavilion",
+        category: "Jharokha Suites",
+        wing: "Garden Plunge Wing",
+        areaSqFt: "460 sq ft",
+        occupancy: "2 Adults",
+        bedType: "Heritage Teak King",
+        view: "Slate Plunge Courtyard",
+        ratePerNightInr: 11200,
+        weekendRateInr: 12800,
+        summary:
+          "Tucked beside a tranquil dark-stone plunge pool framed by palm fronds and warm teak sliding doors for quiet twilight swims.",
+        dossierNote:
+          "Designed for unhurried couples seeking privacy. Floor-to-ceiling timber glass frames open directly onto the shaded water terrace and morning garden walk.",
+        highlights: [
+          "Direct step-out access to the heated slate plunge pool",
+          "Floor-to-ceiling teak framing with woven linen drapes",
+          "Outdoor shaded daybeds and brass lantern lighting",
+        ],
+        amenities: [
+          "Plunge Pool Access",
+          "Silent Split AC",
+          "Espresso & Chai Kettle",
+          "Breakfast Included",
+        ],
+        image: "/images/alibaug-villa.jpg",
+        imageAlt:
+          "Twilight stone-and-teak garden pavilion overlooking a tranquil dark slate plunge pool surrounded by tropical palms",
       },
       {
         id: "chuna-courtyard",
@@ -328,237 +390,353 @@ export const siteConfig: SiteConfig = {
         areaSqFt: "340 sq ft",
         occupancy: "2 Adults",
         bedType: "Queen Teakwood",
-        view: "Lotus Kund Courtyard",
+        view: "Teak Pillared Courtyard",
         ratePerNightInr: 7200,
+        weekendRateInr: 8400,
         summary:
-          "Step directly through carved teak shutters onto the cool limestone verandah of the central courtyard. Quiet, shaded, and ideal for solo writers or couples.",
+          "Step directly through carved timber doorways onto the cool Athangudi-tiled verandah of the central courtyard. Quiet, shaded, and step-free.",
+        dossierNote:
+          "Positioned on the ground floor beside the brass lotus urli, ideal for solo writers, older travellers preferring zero stairs, and slow winter stays.",
         highlights: [
-          "Step-out arched doors onto the central courtyard",
-          "Woven Kota cotton dhurrie & cane reading chairs",
-          "Quiet ground-level access (no stairs)",
+          "Step-free ground courtyard entry through teak doors",
+          "Patterned heritage tiles & hand-loomed Kota dhurries",
+          "Dedicated writing desk facing the sunlit colonnade",
         ],
-        image: "/images/suite-courtyard.svg",
-        imageAlt: "Chuna Courtyard Room with arched French shutters and cane chairs",
-      },
-      {
-        id: "neem-plunge-suite",
-        name: "Neem Plunge Pavilion",
-        category: "Jharokha Suites",
-        wing: "Garden Wing",
-        areaSqFt: "460 sq ft",
-        occupancy: "2 Adults",
-        bedType: "Heritage King",
-        view: "Private Plunge Courtyard",
-        ratePerNightInr: 11200,
-        summary:
-          "Tucked behind a bougainvillea-draped sandstone colonnade with direct access to the recessed plunge courtyard and shaded afternoon daybeds.",
-        highlights: [
-          "Direct colonnade access to the sandstone plunge pool",
-          "Shaded daybeds & outdoor reading verandah",
-          "Artisanal vetiver & rose bath apothecary",
+        amenities: [
+          "Step-Free Access",
+          "Fibre Mesh Wi-Fi",
+          "Heritage Ceiling Fan & AC",
+          "Breakfast Included",
         ],
-        image: "/images/plunge-pavilion.svg",
-        imageAlt: "Sandstone plunge courtyard surrounded by bougainvillea and daybeds",
+        image: "/images/hero-homestay.jpg",
+        imageAlt:
+          "Carved teak columns and patterned heritage tiles bordering the sunlit central courtyard",
       },
       {
         id: "mewar-family-haveli",
         name: "Mewar Two-Bedroom Haveli Wing",
         category: "Family Haveli",
-        wing: "Private Second Floor",
+        wing: "Private Garden & Pond Wing",
         areaSqFt: "840 sq ft",
         occupancy: "4 Adults + 2 Children",
         bedType: "1 King + 2 Twin Beds",
-        view: "Courtyard & Old City Rooftops",
+        view: "Lotus Pond & Rain Trees",
         ratePerNightInr: 16500,
+        weekendRateInr: 18500,
         summary:
-          "Two interconnecting lime-plaster bedrooms joined by a private sitting diwan and sunset terrace—crafted for multi-generational families travelling together.",
+          "Two interconnecting lime-plaster bedrooms joined by a private timber lounge and tranquil garden water court—crafted for families travelling together.",
+        dossierNote:
+          "Offers complete wing privacy beneath mature rain trees, with a central dining nook for private family thali dinners and complimentary railway or airport pickup.",
         highlights: [
-          "Interconnecting suites with private sitting diwan",
-          "Dedicated rooftop balcony for family thali dinners",
-          "Complimentary airport or railway station transfer",
+          "Two private bedrooms connected by an indoor sitting diwan",
+          "Dedicated verandah facing the lit courtyard lotus pond",
+          "Complimentary Udaipur airport or railway transfer",
         ],
-        image: "/images/verandah-dining.svg",
-        imageAlt: "Private rooftop terrace suite dining overlooking twilight Lake Pichola",
+        amenities: [
+          "2 Interconnecting Suites",
+          "Private Dining Verandah",
+          "Airport Transfer",
+          "Breakfast Included",
+        ],
+        image: "/images/bandra-duplex.jpg",
+        imageAlt:
+          "Two-storey stone and teak residence framed by tall rain trees and a lit garden water court at dusk",
       },
       {
         id: "kundan-alcove",
-        name: "Kundan Alcove Chamber",
+        name: "Kundan Morning Salon Suite",
         category: "Courtyard Rooms",
-        wing: "Mezzanine Gallery",
-        areaSqFt: "310 sq ft",
+        wing: "East Sun Wing",
+        areaSqFt: "380 sq ft",
         occupancy: "2 Adults",
-        bedType: "Queen Bed",
-        view: "Upper Jali Gallery",
+        bedType: "Queen Canopy Bed",
+        view: "Arched Garden Verandah",
         ratePerNightInr: 6800,
+        weekendRateInr: 7900,
         summary:
-          "Intimate mezzanine chamber framed by traditional wall niches (aalas), brass bedside sconces, and views across the upper sandstone colonnade.",
+          "Bathed in golden morning light through tall arched teak windows, steps away from our artisanal chai and espresso kitchen bar.",
+        dossierNote:
+          "Warm terracotta-tinted lime walls and stone ledges echo traditional Mewar niches, giving early risers effortless access to dawn coffee and garden air.",
         highlights: [
-          "Hand-painted botanical wall niches",
-          "Crisp organic cotton bedding & quiet mezzanine perch",
-          "Writing desk facing the morning light",
+          "Tall arched teak-framed windows catching sunrise light",
+          "Steps from the morning brass espresso & chai bar",
+          "Crisp organic cotton sheets and handcrafted bolsters",
         ],
-        image: "/images/kitchen-chai.svg",
-        imageAlt: "Sunlit sandstone sill with morning masala chai tray inside alcove chamber",
+        amenities: [
+          "Sunrise Aspect",
+          "Work-Friendly Desk",
+          "RO Glass Water Service",
+          "Breakfast Included",
+        ],
+        image: "/images/morning-lounge.jpg",
+        imageAlt:
+          "Warm lime-plaster morning lounge with arched teak windows, stone counter, and brass coffee bar",
       },
     ],
   },
-  amenities: {
-    sectionCode: "III · SLOW LIVING & AMENITIES",
-    heading: "Thoughtful comforts, never hurried.",
+  story: {
+    heading: "How staying at Aangan works, from dawn chai to twilight.",
     intro:
-      "Every stay includes personal host concierge care, home-style Mewari hospitality, and seamless modern essentials tucked discreetly behind heritage walls.",
-    groups: [
+      "Built in 1894 by the Rathore-Mehta household, the house moves to the rhythm of courtyard shade, home cooking, and unhurried conversation.",
+    quote:
+      "Every threshold keeps the courtyard breeze moving—cooled by water in the central basin and shaded by deep Burma teak eaves.",
+    quoteAuthor: "Devendra & Kavita Mehta, Resident Hosts",
+    chapters: [
       {
-        code: "01",
-        title: "Hospitality & Kitchen",
-        subtitle: "Prepared fresh in our family rasoi",
-        items: [
-          {
-            icon: "Utensils",
-            name: "Home-Cooked Mewari Breakfast",
-            note: "Included daily — seasonal fruits, stuffed parathas, poha & freshly brewed chai.",
-          },
-          {
-            icon: "Coffee",
-            name: "Evening Courtyard Chai & Pakoras",
-            note: "Complimentary at 5:30 PM beside the lotus basin.",
-          },
-          {
-            icon: "Flame",
-            name: "Candlelit Rooftop Thali Dinner",
-            note: "Pre-booked regional vegetarian thali served on hammered brass.",
-          },
-          {
-            icon: "ShieldCheck",
-            name: "RO-Filtered Glass Water Bottles",
-            note: "Zero single-use plastic across all suites and dining spaces.",
-          },
-        ],
+        index: "01",
+        label: "Arrival & Welcome",
+        title: "Step out of old-city lanes into hushed teak shade.",
+        body: "Our caretaker meets you at Lal Ghat with chilled kokum-rose sharbat and takes care of luggage directly to your chamber. There is no reception queue—only a quiet sit-down by the courtyard.",
+        detail: "Flexible early arrival lounge and luggage care from 8:00 AM.",
+        image: "/images/hero-homestay.jpg",
+        imageAlt:
+          "Carved Burma teak courtyard with patterned floor tiles and floating marigold blossoms",
       },
       {
-        code: "02",
-        title: "Courtyard & Wellness",
-        subtitle: "Spaces built for unhurried rest",
-        items: [
-          {
-            icon: "Waves",
-            name: "Heated Sandstone Plunge Pool",
-            note: "Open 7:00 AM – 8:00 PM amidst shaded bougainvillea.",
-          },
-          {
-            icon: "BookOpen",
-            name: "Verandah Reading Library",
-            note: "Curated books on Rajasthani architecture, textiles & Indian travel.",
-          },
-          {
-            icon: "Wifi",
-            name: "High-Speed Fibre Wi-Fi",
-            note: "Seamless mesh coverage in every suite for remote work stays.",
-          },
-          {
-            icon: "Wind",
-            name: "Silent Split AC & Heritage Fans",
-            note: "Individually climate-controlled rooms with natural cross-ventilation.",
-          },
-        ],
+        index: "02",
+        label: "Dawn Kitchen Ritual",
+        title: "Freshly brewed filter coffee, cardamom chai, and warm pastries.",
+        body: "Before Udaipur stirs, our morning pantry pours small-batch masala chai and single-estate Chikmagalur espresso alongside hot methi theplas, orchard fruit, and warm bakery croissants.",
+        detail: "Included daily from 7:00 AM to 10:30 AM, with Jain options on request.",
+        image: "/images/morning-lounge.jpg",
+        imageAlt:
+          "Morning pantry bar in warm lime plaster with arched windows and brass espresso machine",
       },
       {
-        code: "03",
-        title: "Experiences & Transfers",
-        subtitle: "Guided by local Udaipur storytellers",
-        items: [
-          {
-            icon: "Compass",
-            name: "Dawn Old-City Heritage Walk",
-            note: "Private 90-minute walk through spice bazaars, ghats & stepwells.",
-          },
-          {
-            icon: "Car",
-            name: "Udaipur Airport & Rail Pickups",
-            note: "Chauffeur-driven Innova Crysta transfers arranged on request.",
-          },
-          {
-            icon: "Sparkles",
-            name: "Miniature Painting & Block Print",
-            note: "Afternoon courtyard workshops with master Udaipur artisans.",
-          },
-          {
-            icon: "Clock",
-            name: "24-Hour Resident Caretaker",
-            note: "On-site family hosts and night guard for complete peace of mind.",
-          },
-        ],
+        index: "03",
+        label: "Afternoon Plunge",
+        title: "Linger beside the slate plunge pool under old palms.",
+        body: "When the Rajasthan afternoon warms up, guests drift to the garden wing for quiet reading, iced nimbu pani, or a unhurried swim in the shaded stone plunge courtyard.",
+        detail: "Heated plunge pool open 7:00 AM – 8:00 PM for resident guests only.",
+        image: "/images/alibaug-villa.jpg",
+        imageAlt:
+          "Shaded garden pavilion overlooking the tranquil dark slate plunge pool at twilight",
+      },
+      {
+        index: "04",
+        label: "Lantern-Lit Thali",
+        title: "Heirloom Mewari dinners served around candlelit timber.",
+        body: "As brass lanterns light the arches and dining salon, our family rasoi prepares seasonal five-course vegetarian thalis—ker sangri, dal baati, and slow-simmered bajra rotis.",
+        detail: "Reserve half-board dinners or a private family table before 4:00 PM.",
+        image: "/images/malabar-residence.jpg",
+        imageAlt:
+          "Candlelit timber-panelled evening dining salon opening onto a twilight terrace",
       },
     ],
   },
   gallery: {
-    sectionCode: "IV · PHOTOGRAPHIC ARCHIVE",
     heading: "Light, lime plaster, and quiet water.",
     intro:
-      "Glimpses across the courtyard, suites, plunge pavilion, and twilight rooftop verandah. Click any plate to inspect full screen.",
-    categories: ["All", "Architecture", "Suites", "Courtyard", "Dining"],
+      "Explore the teak courtyard, sandstone arches, morning pantry, and twilight plunge wing. Select any frame for full-screen view.",
+    categories: ["All", "Courtyard", "Suites", "Dining", "Architecture"],
     items: [
       {
         id: "gal-1",
-        title: "Central Chowk Morning Shadows",
-        category: "Architecture",
-        caption: "Sunbeams crossing the Banswara sandstone arches and lotus kund at 8:00 AM.",
+        title: "Central Teak Chowk",
+        category: "Courtyard",
+        caption:
+          "Carved Burma teak pillars and Athangudi tiles framing the central marigold urli.",
         span: "wide",
-        image: "/images/courtyard-hero.svg",
-        imageAlt: "Sunlit Mewar courtyard with sandstone arches and water basin",
+        image: "/images/hero-homestay.jpg",
+        imageAlt:
+          "Central Burma teak courtyard with patterned tiles and tropical greenery",
       },
       {
         id: "gal-2",
-        title: "Maharana Jharokha Canopy",
-        category: "Suites",
-        caption: "Hand-block-printed Jodhpur indigo cottons facing Lake Pichola.",
+        title: "Cusped Sandstone Verandah",
+        category: "Dining",
+        caption:
+          "Indigo-tiled dining colonnade beneath restored Rajasthani arches and brass lanterns.",
         span: "tall",
-        image: "/images/suite-jharokha.svg",
-        imageAlt: "Four-poster teak bed and sandstone jharokha window overlooking the lake",
+        image: "/images/courtyard-dining.jpg",
+        imageAlt:
+          "Sandstone arched courtyard dining colonnade with indigo patterned floor tiles",
       },
       {
         id: "gal-3",
-        title: "Pichola Twilight Thali",
+        title: "Morning Lime-Plaster Pantry",
         category: "Dining",
-        caption: "Brass thalis and clay diyas laid along the rooftop parapet at dusk.",
+        caption:
+          "Golden sunrise through tall arched windows over our brass espresso and chai bar.",
         span: "standard",
-        image: "/images/verandah-dining.svg",
-        imageAlt: "Rooftop twilight verandah table with brass thali dinner and lake view",
+        image: "/images/morning-lounge.jpg",
+        imageAlt:
+          "Sunlit morning lounge and espresso pantry with arched timber windows",
       },
       {
         id: "gal-4",
-        title: "Neem Plunge Colonnade",
-        category: "Courtyard",
-        caption: "Hand-cut sandstone plunge pool bordered by terracotta bougainvillea.",
+        title: "Twilight Plunge Pavilion",
+        category: "Architecture",
+        caption:
+          "Quiet dark-stone plunge pool reflecting warm lantern light in the garden wing.",
         span: "standard",
-        image: "/images/plunge-pavilion.svg",
-        imageAlt: "Recessed sandstone plunge pool in shaded heritage courtyard",
+        image: "/images/alibaug-villa.jpg",
+        imageAlt:
+          "Twilight stone pavilion reflected in a dark slate plunge pool",
       },
       {
         id: "gal-5",
-        title: "Ground Courtyard Shutters",
+        title: "Garden Lotus Wing",
         category: "Suites",
-        caption: "Teakwood French shutters opening straight onto the quiet garden court.",
+        caption:
+          "Two-storey stone and timber family wing nestled behind mature courtyard trees.",
         span: "standard",
-        image: "/images/suite-courtyard.svg",
-        imageAlt: "Ground floor heritage room with woven dhurrie and cane chairs",
+        image: "/images/bandra-duplex.jpg",
+        imageAlt:
+          "Two-storey heritage stone and timber residence surrounded by lush garden pond",
       },
       {
         id: "gal-6",
-        title: "Kulhad Masala Chai Ritual",
-        category: "Dining",
-        caption: "Hammered brass kettle service at daybreak on the sandstone sill.",
+        title: "Evening Timber Dining Salon",
+        category: "Suites",
+        caption:
+          "Candlelit private dining salon opening out to breezy evening views.",
         span: "wide",
-        image: "/images/kitchen-chai.svg",
-        imageAlt: "Hammered brass tea tray with clay kulhad cups and marigold flowers",
+        image: "/images/malabar-residence.jpg",
+        imageAlt:
+          "Warm timber-panelled evening dining salon with candlelit stone table",
+      },
+    ],
+  },
+  testimonials: {
+    heading: "Notes from our guest register.",
+    intro:
+      "Reflections shared by travellers, architects, and families who made Aangan Haveli their Udaipur home.",
+    items: [
+      {
+        id: "rev-1",
+        quote:
+          "We arrived exhausted from Delhi and within ten minutes of sitting beside the marigold urli with cardamom chai, the entire pace of our trip softened. The lime-plaster rooms stay remarkably cool and quiet.",
+        guestName: "Meera & Rohan Kulkarni",
+        origin: "Pune, Maharashtra",
+        suiteStayed: "Maharana Jharokha Suite",
+        staySeason: "November Stay · 4 Nights",
+        rating: "5.0 / 5",
+      },
+      {
+        id: "rev-2",
+        quote:
+          "Every detail feels cared for by a family rather than managed by a chain. The evening thali on the indigo-tiled verandah and the dawn heritage walk through Lal Ghat were highlights of our three weeks in India.",
+        guestName: "Dr. Siddharth Nair",
+        origin: "Bengaluru, Karnataka",
+        suiteStayed: "Neem Plunge Pavilion",
+        staySeason: "January Stay · 3 Nights",
+        rating: "5.0 / 5",
+      },
+      {
+        id: "rev-3",
+        quote:
+          "Travelling with my parents and two kids, the two-bedroom garden wing gave us space to gather without feeling crowded. Zero stairs for my mother, spotless Wi-Fi when I needed a call, and genuinely warm hosts.",
+        guestName: "Nandini Sengupta",
+        origin: "Kolkata, West Bengal",
+        suiteStayed: "Mewar Two-Bedroom Haveli Wing",
+        staySeason: "December Stay · 5 Nights",
+        rating: "4.9 / 5",
+      },
+    ],
+  },
+  pricing: {
+    heading: "Transparent INR tariffs & retreat packages.",
+    intro:
+      "Switch between calm midweek stays and weekend retreats. Every direct reservation includes daily breakfast, evening courtyard chai, and zero OTA fees.",
+    weekdayLabel: "Weekday Calm (Mon–Thu)",
+    weekendLabel: "Weekend Retreat (Fri–Sun)",
+    weekdaySubnote: "Includes daily breakfast, evening chai & 7:30 AM heritage walk",
+    weekendSubnote: "Adds welcome thali dinner for two & late 1:00 PM Sunday checkout",
+    tiers: [
+      {
+        id: "tier-courtyard",
+        roomId: "chuna-courtyard",
+        name: "Courtyard Chamber",
+        subtitle: "Ideal for solo travellers & couples",
+        weekdayInr: 7200,
+        weekendRetreatInr: 8400,
+        unitLabel: "per night · excl. 12% GST",
+        inclusions: [
+          "Ground-floor courtyard room (340 sq ft)",
+          "Daily Mewari breakfast & evening chai",
+          "Heated plunge pool & reading library access",
+          "Complimentary dawn Lal Ghat walk",
+        ],
+        ctaLabel: "Select Courtyard Stay",
+      },
+      {
+        id: "tier-jharokha",
+        roomId: "maharana-jharokha",
+        name: "Jharokha Suite",
+        subtitle: "Our signature heritage suite experience",
+        weekdayInr: 13500,
+        weekendRetreatInr: 15200,
+        unitLabel: "per night · excl. 12% GST",
+        highlighted: true,
+        badge: "Most Requested",
+        inclusions: [
+          "Upper wing suite (520 sq ft) with four-poster king",
+          "Private verandah tea & brass soaking bath",
+          "Daily breakfast, chai & artisan block-print session",
+          "10% privilege on stays of 4+ consecutive nights",
+        ],
+        ctaLabel: "Select Jharokha Suite",
+      },
+      {
+        id: "tier-family",
+        roomId: "mewar-family-haveli",
+        name: "Family Haveli Wing",
+        subtitle: "Two interconnecting suites for 4–6 guests",
+        weekdayInr: 16500,
+        weekendRetreatInr: 18500,
+        unitLabel: "per night · excl. 12% GST",
+        inclusions: [
+          "Private 840 sq ft two-bedroom garden wing",
+          "Private dining verandah & sitting diwan",
+          "Complimentary Udaipur airport or rail transfer",
+          "Children under 6 stay complimentary",
+        ],
+        ctaLabel: "Select Family Wing",
+      },
+    ],
+  },
+  faqs: {
+    heading: "Practical details before you arrive.",
+    intro:
+      "Clear answers on check-in timings, old-city vehicle access, dietary preferences, and direct family booking policies.",
+    items: [
+      {
+        id: "faq-1",
+        question: "How close is Aangan Haveli to Lake Pichola and old-city taxis?",
+        answer:
+          "We are situated on a quiet pedestrian lane off Lal Ghat, just a two-minute walk from the waterfront steps and Jagdish Temple. Because old-city lanes narrow near the ghat, our caretaker meets your cab or airport Innova at Chandpole / Jagdish Chowk with a luggage cart and walks you straight in.",
+      },
+      {
+        id: "faq-2",
+        question: "Are vegetarian, Jain, or vegan home-cooked meals accommodated?",
+        answer:
+          "Yes. Our family rasoi prepares 100% vegetarian Mewari meals, and with a few hours' notice we gladly cook Satvik / Jain dishes (without onion or garlic) as well as dairy-free breakfast options.",
+      },
+      {
+        id: "faq-3",
+        question: "Is the Wi-Fi reliable enough for remote work or extended stays?",
+        answer:
+          "Every suite and courtyard verandah is covered by dual-band fibre mesh Wi-Fi (150 Mbps+), paired with quiet writing desks and power backup so video calls remain uninterrupted.",
+      },
+      {
+        id: "faq-4",
+        question: "How does direct booking and cancellation work?",
+        answer:
+          "Submitting an availability enquiry here holds zero card charge. Devendra or Kavita confirms suite availability on WhatsApp or email within two hours, and direct bookings enjoy free date modifications up to 7 days prior to check-in.",
+      },
+      {
+        id: "faq-5",
+        question: "Do ground-floor rooms suit senior guests with limited mobility?",
+        answer:
+          "Yes—our Chuna Courtyard Room sits directly off the main ground-floor verandah with step-free entry to the dining colonnade and courtyard seating.",
       },
     ],
   },
   enquiry: {
-    sectionCode: "V · AVAILABILITY & ENQUIRY",
     heading: "Reserve directly with the family.",
     intro:
-      "Send your preferred dates for an instant availability reply from our host desk—no OTA commissions, and complimentary early check-in whenever suites allow.",
+      "Share your dates for a prompt availability reply from our host desk—zero platform commissions, with complimentary early check-in whenever suites allow.",
     mealPlans: [
       {
         id: "bb",
@@ -568,7 +746,7 @@ export const siteConfig: SiteConfig = {
       },
       {
         id: "hb",
-        label: "Half-Board (Breakfast + Rooftop Thali Dinner)",
+        label: "Half-Board (Breakfast + Thali Dinner)",
         surchargePerNightInr: 1800,
         note: "Adds a seasonal 5-course Mewari brass thali dinner for two.",
       },
@@ -576,13 +754,13 @@ export const siteConfig: SiteConfig = {
     policies: [
       { label: "Check-in / Check-out", value: "1:00 PM / 11:00 AM" },
       { label: "Peak Heritage Season", value: "Oct 1 – Mar 31" },
-      { label: "Child Policy", value: "Children under 6 stay complimentary" },
-      { label: "Cancellation", value: "Free date change up to 7 days prior" },
+      { label: "Child Policy", value: "Children under 6 stay free" },
+      { label: "Date Changes", value: "Free up to 7 days prior" },
     ],
     seasonalNote:
-      "Direct bookings receive guaranteed ground-floor preference on request and 10% off extended 4+ night stays.",
-    submitLabel: "Generate Availability Enquiry",
-    whatsappDispatchLabel: "Send Enquiry on WhatsApp",
+      "Direct stays of 4 or more nights automatically receive a 10% family privilege on room and meal tariffs.",
+    submitLabel: "Confirm Availability Request",
+    whatsappDispatchLabel: "Send via WhatsApp",
   },
   contact: {
     addressLines: [
@@ -603,14 +781,18 @@ export const siteConfig: SiteConfig = {
   },
   footer: {
     heritageNote:
-      "Aangan Haveli is an independent, family-custodied heritage homestay. Built in 1894, restored with lime plaster and local Banswara stone.",
+      "Aangan Haveli is an independent, family-custodied heritage homestay. Built in 1894 and restored with slaked lime plaster and aged Burma teak.",
     copyright: "© 2026 Aangan Haveli, Udaipur. All rights reserved.",
     quickLinks: [
-      { label: "Heritage Story", href: "#story" },
-      { label: "Suites & Tariffs", href: "#rooms" },
-      { label: "Amenities", href: "#amenities" },
-      { label: "Gallery", href: "#gallery" },
-      { label: "Enquire Dates", href: "#enquiry" },
+      { label: "Suites & Chambers", href: "#rooms" },
+      { label: "How Staying Works", href: "#story" },
+      { label: "Photographic Gallery", href: "#gallery" },
+      { label: "Tariffs & Packages", href: "#pricing" },
+      { label: "Availability & Map", href: "#enquiry" },
+    ],
+    socials: [
+      { label: "Instagram", href: "https://instagram.com" },
+      { label: "WhatsApp Concierge", href: "https://wa.me/919829011442" },
     ],
   },
 };

@@ -13,7 +13,20 @@ export const metadata: Metadata = {
     description: siteConfig.seo.description,
     type: "website",
     locale: siteConfig.seo.locale,
-    images: [{ url: siteConfig.seo.ogImage, width: 1280, height: 720 }],
+    images: [
+      {
+        url: siteConfig.seo.ogImage,
+        width: 1344,
+        height: 756,
+        alt: siteConfig.hero.imageAlt,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.seo.title,
+    description: siteConfig.seo.description,
+    images: [siteConfig.seo.ogImage],
   },
 };
 
@@ -28,7 +41,6 @@ export default function RootLayout({
     :root {
       --font-display: 'Bodoni Moda', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
       --bg-canvas: ${light.canvas};
       --bg-surface: ${light.surface};
       --bg-card: ${light.card};
@@ -36,7 +48,7 @@ export default function RootLayout({
       --text-muted: ${light.textMuted};
       --border-color: ${light.border};
       --accent-primary: ${light.accentPrimary};
-      --accent-secondary: ${light.accentSecondary};
+      --accent-ink: ${light.accentInk};
     }
     html.dark {
       --bg-canvas: ${dark.canvas};
@@ -46,7 +58,7 @@ export default function RootLayout({
       --text-muted: ${dark.textMuted};
       --border-color: ${dark.border};
       --accent-primary: ${dark.accentPrimary};
-      --accent-secondary: ${dark.accentSecondary};
+      --accent-ink: ${dark.accentInk};
     }
   `;
 
@@ -71,10 +83,10 @@ export default function RootLayout({
         <style dangerouslySetInnerHTML={{ __html: themeVarsCss }} />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen bg-obsidian font-sans text-ivory antialiased selection:bg-brass/25 selection:text-ivory">
+      <body className="min-h-screen bg-obsidian font-sans text-base text-ivory antialiased selection:bg-brass/25 selection:text-ivory">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-brass focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-widest focus:text-[#0D0B0C]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-brass focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-brassInk"
         >
           Skip to main content
         </a>

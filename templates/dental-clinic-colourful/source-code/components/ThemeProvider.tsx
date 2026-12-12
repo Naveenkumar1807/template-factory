@@ -23,10 +23,10 @@ function applyPaletteVariables(palette: ThemePalette) {
   root.style.setProperty("--color-ink", palette.ink);
   root.style.setProperty("--color-muted", palette.muted);
   root.style.setProperty("--color-border", palette.border);
-  root.style.setProperty("--color-teal", palette.teal);
-  root.style.setProperty("--color-coral", palette.coral);
-  root.style.setProperty("--color-amber", palette.amber);
-  root.style.setProperty("--color-cobalt", palette.cobalt);
+  root.style.setProperty("--color-accent", palette.accent);
+  root.style.setProperty("--color-accent-hover", palette.accentHover);
+  root.style.setProperty("--color-accent-ink", palette.accentInk);
+  root.style.setProperty("--color-accent-soft", palette.accentSoft);
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {

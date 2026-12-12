@@ -28,16 +28,16 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label={isDark ? "Switch to sunlit courtyard light mode" : "Switch to candlelit dark mode"}
-      className="inline-flex h-10 items-center gap-2 border border-hairline bg-card px-3 font-mono text-xs uppercase tracking-wider text-ink transition-colors hover:border-terracotta hover:text-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta"
+      className="inline-flex h-10 items-center gap-2 rounded-full border border-hairline bg-card px-3.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
     >
       {mounted && isDark ? (
         <>
-          <Sun className="h-3.5 w-3.5 text-saffron" aria-hidden="true" />
+          <Sun className="h-4 w-4 text-accent" aria-hidden="true" />
           <span className="hidden sm:inline">Daylight</span>
         </>
       ) : (
         <>
-          <Moon className="h-3.5 w-3.5 text-kokum" aria-hidden="true" />
+          <Moon className="h-4 w-4 text-accent" aria-hidden="true" />
           <span className="hidden sm:inline">Candlelit</span>
         </>
       )}

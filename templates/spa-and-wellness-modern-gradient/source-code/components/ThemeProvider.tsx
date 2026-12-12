@@ -71,6 +71,8 @@ function applyThemeTokens(mode: ThemeMode) {
   root.style.setProperty("--color-bg", palette.bg);
   root.style.setProperty("--color-surface", palette.surface);
   root.style.setProperty("--color-surface-alt", palette.surfaceAlt);
+  root.style.setProperty("--color-surface-cream", palette.surfaceCream);
+  root.style.setProperty("--color-footer-bg", palette.footerBg);
   root.style.setProperty("--color-text", palette.text);
   root.style.setProperty("--color-muted", palette.muted);
   root.style.setProperty("--color-primary", palette.primary);

@@ -10,16 +10,16 @@ export function CulinaryMarquee() {
   return (
     <div
       aria-label="Kitchen craft highlights"
-      className="marquee-wrapper overflow-hidden border-b border-hairline bg-surface py-3"
+      className="marquee-wrapper overflow-hidden border-b border-hairline bg-canvas py-4"
     >
       <div className="animate-rasoi-marquee items-center">
         {repeated.map((item, idx) => (
-          <div key={`${item}-${idx}`} className="flex items-center shrink-0">
-            <span className="px-6 font-mono text-xs font-bold uppercase tracking-[0.2em] text-ink">
+          <div key={`${item}-${idx}`} className="flex shrink-0 items-center">
+            <span className="px-7 text-sm font-semibold tracking-[0.14em] text-ink">
               {item}
             </span>
             <span
-              className="inline-block h-1.5 w-1.5 rotate-45 bg-crimson"
+              className="inline-block h-2 w-2 rotate-45 bg-crimson"
               aria-hidden="true"
             />
           </div>

@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -8,18 +8,16 @@
 :root {
   --font-display: 'Fraunces', Georgia, serif;
   --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --bg-canvas: #FBF7F0;
   --bg-surface: #F3ECE0;
   --bg-card: #FFFFFF;
   --text-primary: #1F1512;
   --text-muted: #6B5850;
-  --border-color: #DFD3C3;
-  --accent-terracotta: #D9482B;
-  --accent-saffron: #E59A1A;
-  --accent-kokum: #8B2252;
-  --accent-cobalt: #1E5B8C;
-  --accent-jade: #1B7A56;
+  --border-color: #E4D8C8;
+  --accent: #D9482B;
+  --accent-hover: #B8371D;
+  --accent-soft: #FCECE8;
+  --dietary-veg: #1B7A56;
 }
 
 .dark {
@@ -29,15 +27,23 @@
   --text-primary: #FAF4EB;
   --text-muted: #B8A69C;
   --border-color: #3A2A24;
-  --accent-terracotta: #F26444;
-  --accent-saffron: #F5B335;
-  --accent-kokum: #D44D85;
-  --accent-cobalt: #4DA3E0;
-  --accent-jade: #34B883;
+  --accent: #EE6D52;
+  --accent-hover: #F5866E;
+  --accent-soft: #351C16;
+  --dietary-veg: #34B883;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 body {
@@ -45,6 +51,16 @@ body {
   color: var(--text-primary);
   font-feature-settings: "ss01" on, "cv02" on;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Hide scrollbars cleanly for mobile horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @keyframes cinemaKenBurns {

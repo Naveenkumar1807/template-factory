@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Clock } from "lucide-react";
 import { siteConfig } from "@/site.config";
 import { formatInr } from "@/lib/theme";
 import { Reveal } from "@/components/Reveal";
@@ -32,41 +33,30 @@ export function ServiceMenu({ onSelectService }: ServiceMenuProps) {
     <section
       id="services"
       aria-labelledby="services-title"
-      className="border-b border-border bg-canvas"
+      className="bg-canvas py-20 sm:py-24 lg:py-32"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 lg:py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <Reveal>
-          <div className="flex items-center gap-4 mb-5">
-            <span className="font-mono text-xs tracking-[0.2em] text-accent">
-              {serviceMenu.sectionIndex}
-            </span>
-            <span className="h-[1px] w-10 bg-border" aria-hidden="true" />
-            <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-muted">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold tracking-wide text-accent mb-3">
               {serviceMenu.eyebrow}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-8 border-b border-border">
-            <div className="lg:col-span-6">
-              <h2
-                id="services-title"
-                className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-tight text-ink"
-              >
-                {serviceMenu.title}
-              </h2>
-            </div>
-            <div className="lg:col-span-6">
-              <p className="text-sm sm:text-base text-muted leading-relaxed">
-                {serviceMenu.subtitle}
-              </p>
-            </div>
+            </p>
+            <h2
+              id="services-title"
+              className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight text-ink"
+            >
+              {serviceMenu.title}
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-muted leading-relaxed">
+              {serviceMenu.subtitle}
+            </p>
           </div>
 
           {/* Category Tab Bar */}
           <div
             role="tablist"
             aria-label="Salon Service Categories"
-            className="flex flex-wrap gap-2 sm:gap-3 py-6 border-b border-border"
+            className="mt-10 flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2"
           >
             {serviceMenu.categories.map((category) => {
               const isActive = category.id === activeCategory.id;
@@ -79,10 +69,10 @@ export function ServiceMenu({ onSelectService }: ServiceMenuProps) {
                   aria-controls={`panel-${category.id}`}
                   id={`tab-${category.id}`}
                   onClick={() => setActiveCategoryId(category.id)}
-                  className={`px-4 py-2.5 text-xs sm:text-sm font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  className={`shrink-0 px-5 py-2.5 rounded-full text-sm font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     isActive
-                      ? "bg-ink text-canvas border-ink"
-                      : "bg-surface/60 text-ink border-border hover:border-ink/50"
+                      ? "bg-accent text-accentInk shadow-sm"
+                      : "bg-surface text-ink hover:bg-border/60"
                   }`}
                 >
                   {category.label}
@@ -96,59 +86,71 @@ export function ServiceMenu({ onSelectService }: ServiceMenuProps) {
             role="tabpanel"
             id={`panel-${activeCategory.id}`}
             aria-labelledby={`tab-${activeCategory.id}`}
-            className="pt-8"
+            className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"
           >
-            <p className="font-display italic text-lg sm:text-xl text-muted max-w-3xl mb-8">
-              {activeCategory.editorialIntro}
-            </p>
+            {/* Large Rounded Category Imagery */}
+            <div className="lg:col-span-5 space-y-5">
+              <div className="relative aspect-[4/3] w-full rounded-3xl overflow-hidden bg-surface shadow-sm">
+                <Image
+                  src={activeCategory.image}
+                  alt={activeCategory.imageAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+              </div>
+              <p className="font-display italic text-lg sm:text-xl text-muted leading-relaxed">
+                {activeCategory.editorialIntro}
+              </p>
+            </div>
 
-            <div className="divide-y divide-border border-t border-b border-border">
-              {activeCategory.items.map((item, idx) => (
-                <article
-                  key={item.id}
-                  className="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-start group hover:bg-surface/40 px-2 sm:px-4 transition-colors"
-                >
-                  <div className="md:col-span-1 font-mono text-xs text-muted pt-1">
-                    {String(idx + 1).padStart(2, "0")}
-                  </div>
-
-                  <div className="md:col-span-6 space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <h3 className="font-display text-xl font-semibold text-ink">
-                        {item.name}
-                      </h3>
-                      {item.tag && (
-                        <span className="font-mono text-[10px] uppercase tracking-[0.16em] px-2 py-0.5 border border-secondary/60 text-secondary">
-                          {item.tag}
-                        </span>
-                      )}
+            {/* Services: Mobile Horizontal Slider + Desktop Editorial Stack */}
+            <div className="lg:col-span-7">
+              <div className="flex md:block gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-3 md:pb-0 md:space-y-4">
+                {activeCategory.items.map((item) => (
+                  <article
+                    key={item.id}
+                    className="min-w-[84%] sm:min-w-[65%] md:min-w-0 snap-start rounded-2xl bg-card p-6 shadow-sm hover:-translate-y-0.5 hover:shadow-md transition-all duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-5"
+                  >
+                    <div className="space-y-2 max-w-xl">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <h3 className="font-display text-xl font-semibold text-ink">
+                          {item.name}
+                        </h3>
+                        {item.tag && (
+                          <span className="px-2.5 py-0.5 rounded-full bg-surface text-accent text-xs font-semibold">
+                            {item.tag}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-sm sm:text-base text-muted leading-relaxed">
+                        {item.description}
+                      </p>
+                      <p className="inline-flex items-center gap-1.5 text-xs font-medium text-muted pt-1">
+                        <Clock className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
+                        <span>{item.duration}</span>
+                      </p>
                     </div>
-                    <p className="text-sm leading-relaxed text-muted">
-                      {item.description}
-                    </p>
-                  </div>
 
-                  <div className="md:col-span-2 flex md:justify-end items-center pt-0.5">
-                    <span className="font-mono text-xs tracking-wider uppercase text-muted">
-                      {item.duration}
-                    </span>
-                  </div>
-
-                  <div className="md:col-span-3 flex items-center justify-between md:justify-end gap-4 pt-0.5">
-                    <span className="font-mono text-lg font-semibold tabular-nums text-ink">
-                      {formatInr(item.priceInr)}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => handleBookClick(item.name)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 border border-border text-[11px] font-mono uppercase tracking-[0.14em] text-ink hover:bg-accent hover:text-accentInk hover:border-accent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                    >
-                      <span>Select</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
-                  </div>
-                </article>
-              ))}
+                    <div className="flex sm:flex-col items-center sm:items-end justify-between gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-border/50">
+                      <span className="font-display text-2xl font-semibold tabular-nums text-ink">
+                        {formatInr(item.priceInr)}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleBookClick(item.name)}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface text-ink text-sm font-medium hover:bg-accent hover:text-accentInk transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      >
+                        <span>Reserve</span>
+                        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <p className="mt-3 text-xs text-muted md:hidden">
+                Swipe horizontally to browse rituals in {activeCategory.label}.
+              </p>
             </div>
           </div>
         </Reveal>

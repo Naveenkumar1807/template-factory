@@ -10,22 +10,16 @@ export function DietaryBadge({ dietary, showLabel = true }: DietaryBadgeProps) {
 
   return (
     <span
-      className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-ink"
+      className="inline-flex items-center gap-2 text-xs font-medium text-ink"
       aria-label={isVeg ? "Vegetarian" : "Non-Vegetarian"}
     >
       <span
-        className={`flex h-4 w-4 items-center justify-center rounded-[2px] border-[1.5px] ${
-          isVeg ? "border-jade" : "border-terracotta"
+        className={`inline-block h-2.5 w-2.5 rounded-full ${
+          isVeg ? "bg-veg" : "bg-accent"
         }`}
         aria-hidden="true"
-      >
-        {isVeg ? (
-          <span className="h-2 w-2 rounded-full bg-jade" />
-        ) : (
-          <span className="h-0 w-0 border-x-[4px] border-b-[7px] border-x-transparent border-b-terracotta" />
-        )}
-      </span>
-      {showLabel && <span>{isVeg ? "Veg" : "Non-Veg"}</span>}
+      />
+      {showLabel && <span>{isVeg ? "Vegetarian" : "Non-Veg"}</span>}
     </span>
   );
 }
@@ -36,23 +30,24 @@ interface SpiceMeterProps {
 
 export function SpiceMeter({ level }: SpiceMeterProps) {
   if (level === 0) return null;
-  const labels = ["", "Mild Spice", "Medium Heat", "Coastal Fiery"];
+  const labels = ["", "Gentle Spice", "Medium Heat", "Coastal Fiery"];
   return (
     <span
-      className="inline-flex items-center gap-1 font-mono text-[11px] text-muted"
+      className="inline-flex items-center gap-1.5 text-xs text-muted"
       title={labels[level]}
       aria-label={labels[level]}
     >
-      {[1, 2, 3].map((dot) => (
-        <span
-          key={dot}
-          className={`h-1.5 w-1.5 rounded-full ${
-            dot <= level ? "bg-terracotta" : "bg-hairline"
-          }`}
-          aria-hidden="true"
-        />
-      ))}
-      <span className="ml-1">{labels[level]}</span>
+      <span className="inline-flex items-center gap-1" aria-hidden="true">
+        {[1, 2, 3].map((dot) => (
+          <span
+            key={dot}
+            className={`h-1.5 w-1.5 rounded-full ${
+              dot <= level ? "bg-accent" : "bg-hairline"
+            }`}
+          />
+        ))}
+      </span>
+      <span>{labels[level]}</span>
     </span>
   );
 }

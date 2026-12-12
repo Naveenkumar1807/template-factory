@@ -1,22 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Navbar } from "@/components/Navbar";
-import { HeroBento } from "@/components/HeroBento";
+import { HeroSection } from "@/components/HeroSection";
+import { TrustStrip } from "@/components/TrustStrip";
 import { FreshBakesMarquee } from "@/components/FreshBakesMarquee";
 import { FreshBakesRack } from "@/components/FreshBakesRack";
 import { MenuSection } from "@/components/MenuSection";
 import { OrderBuilder } from "@/components/OrderBuilder";
-import { InstagramFeed } from "@/components/InstagramFeed";
-import { VisitSection } from "@/components/VisitSection";
+import { ProcessSection } from "@/components/ProcessSection";
+import { GalleryLightbox } from "@/components/GalleryLightbox";
+import { TestimonialsSlider } from "@/components/TestimonialsSlider";
+import { PricingSection } from "@/components/PricingSection";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import { VisitAndEnquiry } from "@/components/VisitAndEnquiry";
 import { WhatsAppFloatDrawer } from "@/components/WhatsAppFloatDrawer";
 import { Footer } from "@/components/Footer";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { Toast, ToastMessage } from "@/components/Toast";
 import { CartItem } from "@/lib/whatsapp";
 import { siteConfig } from "@/site.config";
 
 export default function HomePage() {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [toast, setToast] = useState<ToastMessage | null>(null);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), 4500);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  const showToast = (title: string, description?: string) => {
+    setToast({ id: Date.now(), title, description });
+  };
 
   const handleAdd = (item: Omit<CartItem, "quantity">) => {
     setCart((prev) => {
@@ -79,6 +97,17 @@ export default function HomePage() {
         : []),
     ];
     setCart(defaults);
+    showToast("Morning combo added to your bag");
+  };
+
+  const handleSelectPackage = (pkgItem: Omit<CartItem, "quantity">) => {
+    handleAdd(pkgItem);
+    showToast(
+      `${pkgItem.name} added to your order`,
+      "Review your pickup window and dispatch on WhatsApp below.",
+    );
+    const el = document.getElementById("order");
+    el?.scrollIntoView({ behavior: "smooth" });
   };
 
   const bagCount = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -90,9 +119,11 @@ export default function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <SmoothScroll />
       <Navbar bagCount={bagCount} onOpenBag={() => setDrawerOpen(true)} />
       <main className="flex-1">
-        <HeroBento onJumpToOrder={jumpToOrder} />
+        <HeroSection onJumpToOrder={jumpToOrder} />
+        <TrustStrip />
         <FreshBakesMarquee />
         <FreshBakesRack
           cart={cart}
@@ -110,8 +141,12 @@ export default function HomePage() {
           onClearCart={() => setCart([])}
           onAddSuggested={handleAddSuggestedCombo}
         />
-        <InstagramFeed />
-        <VisitSection />
+        <ProcessSection />
+        <GalleryLightbox />
+        <TestimonialsSlider />
+        <PricingSection onSelectPackage={handleSelectPackage} />
+        <FaqAccordion />
+        <VisitAndEnquiry onShowToast={showToast} />
       </main>
       <Footer />
       <WhatsAppFloatDrawer
@@ -121,6 +156,7 @@ export default function HomePage() {
         cart={cart}
         onUpdateQty={handleUpdateQty}
       />
+      <Toast toast={toast} onDismiss={() => setToast(null)} />
     </div>
   );
 }

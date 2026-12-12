@@ -12,7 +12,6 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "monospace"],
       },
       colors: {
         canvas: "var(--bg-canvas)",
@@ -22,7 +21,6 @@ const config: Config = {
         muted: "var(--text-muted)",
         hairline: "var(--border-color)",
         copper: "var(--accent-primary)",
-        verdigris: "var(--accent-secondary)",
       },
     },
   },

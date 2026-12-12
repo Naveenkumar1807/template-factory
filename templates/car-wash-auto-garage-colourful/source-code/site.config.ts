@@ -6,22 +6,6 @@ export interface ThemePalette {
   textMuted: string;
   border: string;
   accentPrimary: string;
-  accentSecondary: string;
-  accentAmber: string;
-  accentCyan: string;
-}
-
-export interface ServicePackage {
-  id: string;
-  code: string;
-  name: string;
-  tagline: string;
-  duration: string;
-  startingPriceInr: number;
-  accent: "coral" | "cobalt" | "aqua" | "amber";
-  badge: string;
-  warranty: string;
-  includes: string[];
 }
 
 export type VehicleCategoryId =
@@ -34,7 +18,32 @@ export type VehicleCategoryId =
 export interface VehicleCategory {
   id: VehicleCategoryId;
   label: string;
+  shortLabel: string;
   examples: string;
+}
+
+export interface ServicePackage {
+  id: string;
+  stepTag: string;
+  name: string;
+  tagline: string;
+  duration: string;
+  badge: string;
+  warranty: string;
+  image: {
+    src: string;
+    alt: string;
+  };
+  pricesByVehicle: Record<VehicleCategoryId, number>;
+  includes: string[];
+}
+
+export interface ProcessStep {
+  number: string;
+  title: string;
+  duration: string;
+  description: string;
+  detail: string;
 }
 
 export interface PriceListItem {
@@ -60,6 +69,14 @@ export interface BeforeAfterCase {
   metrics: { label: string; value: string }[];
 }
 
+export interface GalleryPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  title: string;
+  caption: string;
+}
+
 export interface BookingSlot {
   id: string;
   time: string;
@@ -72,13 +89,19 @@ export interface ReviewItem {
   ownerName: string;
   vehicle: string;
   service: string;
+  rating: number;
   quote: string;
-  accent: "coral" | "cobalt" | "aqua";
 }
 
 export interface FaqItem {
   question: string;
   answer: string;
+}
+
+export interface TrustMetric {
+  label: string;
+  value: string;
+  sublabel: string;
 }
 
 export interface SiteConfig {
@@ -111,10 +134,11 @@ export interface SiteConfig {
     hours: string;
     googleMapsEmbedUrl: string;
     googleMapsDirectionsUrl: string;
+    instagramHandle: string;
+    youtubeHandle: string;
   };
   nav: { label: string; href: string }[];
   hero: {
-    locationLine: string;
     headline: string;
     subheadline: string;
     primaryCta: { label: string; href: string };
@@ -122,53 +146,53 @@ export interface SiteConfig {
     image: {
       src: string;
       alt: string;
-      captionText: string;
     };
-    trustPoints: string[];
   };
+  trustStrip: TrustMetric[];
   marquee: {
     items: string[];
   };
-  beforeAfter: {
-    eyebrow: string;
-    heading: string;
-    subheading: string;
-    cases: BeforeAfterCase[];
-  };
   packages: {
-    eyebrow: string;
     heading: string;
     subheading: string;
     items: ServicePackage[];
   };
+  process: {
+    heading: string;
+    subheading: string;
+    steps: ProcessStep[];
+  };
+  beforeAfter: {
+    heading: string;
+    subheading: string;
+    cases: BeforeAfterCase[];
+    galleryHeading: string;
+    gallerySubheading: string;
+    gallery: GalleryPhoto[];
+  };
+  reviews: {
+    heading: string;
+    subheading: string;
+    items: ReviewItem[];
+  };
   priceList: {
-    eyebrow: string;
     heading: string;
     subheading: string;
     categories: VehicleCategory[];
     rows: PriceListItem[];
   };
+  faq: {
+    heading: string;
+    subheading: string;
+    pickupHighlight: string;
+    items: FaqItem[];
+  };
   booking: {
-    eyebrow: string;
     heading: string;
     subheading: string;
     pickupRadiusNote: string;
     slots: BookingSlot[];
-    bayImage: {
-      src: string;
-      alt: string;
-      caption: string;
-    };
-  };
-  reviews: {
-    eyebrow: string;
-    heading: string;
-    items: ReviewItem[];
-  };
-  faq: {
-    eyebrow: string;
-    heading: string;
-    items: FaqItem[];
+    mapTitle: string;
   };
   footer: {
     about: string;
@@ -181,10 +205,10 @@ export const siteConfig: SiteConfig = {
   brand: {
     name: "KromBay Auto Care",
     shortName: "KromBay",
-    tagline: "Snow-Foam Wash Studio, 9H Ceramic & Multi-Brand Garage",
+    tagline: "Snow-Foam Studio, 9H Ceramic & Multi-Brand Garage",
     city: "Bengaluru",
     area: "Indiranagar 100ft Rd",
-    gstNote: "All INR rates include 18% GST — no hidden charges",
+    gstNote: "All INR rates include 18% GST — zero hidden charges",
   },
   theme: {
     light: {
@@ -192,24 +216,18 @@ export const siteConfig: SiteConfig = {
       surface: "#F2F0EB",
       card: "#FFFFFF",
       textPrimary: "#12151C",
-      textMuted: "#5B6270",
-      border: "#E4E1D8",
+      textMuted: "#565D6D",
+      border: "#E5E1D8",
       accentPrimary: "#F04E23",
-      accentSecondary: "#1D4ED8",
-      accentAmber: "#D97706",
-      accentCyan: "#0EA5E9",
     },
     dark: {
       canvas: "#0B0E14",
       surface: "#131822",
-      card: "#1A202E",
+      card: "#191F2C",
       textPrimary: "#F5F7FA",
       textMuted: "#9BA3B4",
-      border: "#273043",
-      accentPrimary: "#FF6338",
-      accentSecondary: "#3B82F6",
-      accentAmber: "#F59E0B",
-      accentCyan: "#38BDF8",
+      border: "#252D3D",
+      accentPrimary: "#FF6B42",
     },
   },
   seo: {
@@ -231,7 +249,7 @@ export const siteConfig: SiteConfig = {
     phoneDisplay: "+91 98450 74210",
     whatsappNumber: "919845074210",
     whatsappDefaultMessage:
-      "Hi KromBay! I'd like to book a car wash or garage slot. Could you share today's availability?",
+      "Hi KromBay! I'd like to book a car wash or garage bay slot. Could you share today's availability?",
     email: "bookings@krombaysample.in",
     addressLine1: "742, 100 Feet Road, HAL 2nd Stage",
     addressLine2: "Indiranagar, Bengaluru, Karnataka 560038",
@@ -240,49 +258,215 @@ export const siteConfig: SiteConfig = {
       "https://www.google.com/maps?q=100+Feet+Road+Indiranagar+Bengaluru&output=embed",
     googleMapsDirectionsUrl:
       "https://maps.google.com/?q=100+Feet+Road+Indiranagar+Bengaluru",
+    instagramHandle: "@krombay.autocare",
+    youtubeHandle: "@krombaystudio",
   },
   nav: [
-    { label: "Results", href: "#transformations" },
     { label: "Packages", href: "#packages" },
+    { label: "Process", href: "#process" },
+    { label: "Results", href: "#transformations" },
     { label: "Pricing", href: "#price-list" },
-    { label: "Book a Slot", href: "#booking" },
-    { label: "Location", href: "#location" },
+    { label: "Book", href: "#booking" },
   ],
   hero: {
-    locationLine: "Indiranagar 100ft Rd, Bengaluru · Open daily 7:30 AM – 9 PM",
     headline: "Spot-free snow foam, 9H ceramic & honest car care.",
     subheadline:
-      "Skip harsh borewell washes and surprise workshop bills. Drive into our Indiranagar bays for RO-filtered snow foam, swirl-free ceramic detailing, and transparent mechanical servicing.",
+      "Skip harsh borewell washes and surprise workshop bills. Pull into our Indiranagar bays for RO-filtered foam washes, swirl-free ceramic detailing, and upfront INR servicing.",
     primaryCta: { label: "Book a Bay Slot", href: "#booking" },
     secondaryCta: { label: "See INR Pricing", href: "#price-list" },
     image: {
       src: "/images/hero-foam-bay.jpg",
       alt: "Hatchback receiving thick snow-foam wash inside KromBay detailing bay",
-      captionText: "Express Snow-Foam Wash · From ₹499 incl. GST · Ready in 45 mins",
     },
-    trustPoints: [
-      "RO-filtered soft water (TDS < 40)",
-      "Upfront INR rate card",
-      "5 km doorstep pickup & drop",
-    ],
   },
+  trustStrip: [
+    {
+      value: "3-Year Warranty",
+      label: "9H SiO2 Ceramic",
+      sublabel: "IR-cured with 2 annual booster washes",
+    },
+    {
+      value: "4.9 / 5 Rating",
+      label: "1,400+ Google Reviews",
+      sublabel: "Indiranagar 100ft Road Studio",
+    },
+    {
+      value: "12,800+ Cars",
+      label: "Detailed & Serviced",
+      sublabel: "Hatchbacks, Sedans, SUVs & Bikes",
+    },
+    {
+      value: "< 40 ppm TDS",
+      label: "RO-Filtered Water",
+      sublabel: "Zero hard-water mineral spotting",
+    },
+  ],
   marquee: {
     items: [
       "Snow-Foam Wash ₹499",
       "9H Ceramic Coating",
       "3D Laser Wheel Alignment",
-      "Monsoon Underbody Wash",
+      "Monsoon Underbody Blast",
       "Dry-Steam AC Sanitization",
       "OBD-II Diagnostics",
       "RO Mineral-Free Water",
       "45-Min Express Bay",
     ],
   },
-  beforeAfter: {
-    eyebrow: "Real Bay Results",
-    heading: "Slide across actual monsoon & highway cleanups.",
+  packages: {
+    heading: "Detailing & mechanical packages built for Indian roads.",
     subheading:
-      "See how our decontamination wash and two-stage polish recover dull, mud-splattered paintwork under studio inspection lighting.",
+      "Select your vehicle segment to preview exact GST-inclusive INR pricing before booking a bay.",
+    items: [
+      {
+        id: "express-foam",
+        stepTag: "Wash 01",
+        name: "Express Snow-Foam & Cabin Reset",
+        tagline: "Weekly Bengaluru dust, traffic film, and rainy road grime cleared in 45 minutes.",
+        duration: "45 mins",
+        badge: "Most Popular",
+        warranty: "Spot-Free RO Finish",
+        image: {
+          src: "/images/hero-foam-bay.jpg",
+          alt: "Sport hatchback coated in dense snow foam inside studio wash bay",
+        },
+        pricesByVehicle: {
+          hatchback: 499,
+          sedan: 599,
+          suv: 699,
+          luxury: 899,
+          twowheeler: 249,
+        },
+        includes: [
+          "Thick pH-neutral snow foam & fresh two-bucket microfibre mitt wash",
+          "High-pressure wheel arch, mud-flap & alloy barrel brushing",
+          "RO-filtered rinse + forced-air blower & plush towel dry",
+          "Full cabin vacuum, matte dashboard dressing & tyre shine",
+        ],
+      },
+      {
+        id: "interior-sanitization",
+        stepTag: "Spa 02",
+        name: "Deep Cabin, Leather & AC Steam Spa",
+        tagline: "Removes monsoon dampness, coffee spills, and stale AC vent odours.",
+        duration: "2.5 hrs",
+        badge: "Monsoon Essential",
+        warranty: "30-Day Fresh Cabin",
+        image: {
+          src: "/images/before-hatch-dusty.jpg",
+          alt: "Hatchback ready for deep decontamination and cabin steam spa",
+        },
+        pricesByVehicle: {
+          hatchback: 1899,
+          sedan: 2199,
+          suv: 2599,
+          luxury: 3199,
+          twowheeler: 599,
+        },
+        includes: [
+          "Complete Express Snow-Foam exterior wash included",
+          "Hot-water extraction for fabric upholstery, carpets & boot liner",
+          "pH-balanced leather conditioning for seats & steering wheel",
+          "Dry-steam AC vent sanitization & cabin filter blow-out",
+        ],
+      },
+      {
+        id: "ceramic-9h",
+        stepTag: "Coat 03",
+        name: "Swirl-Cut & 9H Ceramic Armour",
+        tagline: "Deep mirror gloss that repels monsoon mud, UV fade, and bird droppings.",
+        duration: "1 day",
+        badge: "3-Yr Warranty",
+        warranty: "2 Free Booster Washes",
+        image: {
+          src: "/images/after-ceramic-suv.jpg",
+          alt: "Cobalt blue SUV fender and headlamp gleaming with 9H ceramic mirror gloss",
+        },
+        pricesByVehicle: {
+          hatchback: 16999,
+          sedan: 18999,
+          suv: 21999,
+          luxury: 26999,
+          twowheeler: 4999,
+        },
+        includes: [
+          "Iron fallout remover, tar dissolve & fine clay decontamination",
+          "2-stage machine paint correction removing 85%+ swirl marks",
+          "Dual-layer 9H SiO2 ceramic coat cured under infrared lamps",
+          "Hydrophobic rain-repellent coating on windshield & mirrors",
+        ],
+      },
+      {
+        id: "periodic-garage",
+        stepTag: "Service 04",
+        name: "Periodic Pitstop & 3D Alignment",
+        tagline: "Synthetic engine oil service, brake overhaul & laser wheel alignment.",
+        duration: "3 hrs",
+        badge: "Multi-Brand Bay",
+        warranty: "6-Month Service Warranty",
+        image: {
+          src: "/images/garage-service-bay.jpg",
+          alt: "Clean multi-bay mechanical workshop with hydraulic lift and alignment tools",
+        },
+        pricesByVehicle: {
+          hatchback: 3499,
+          sedan: 3999,
+          suv: 4699,
+          luxury: 7499,
+          twowheeler: 1199,
+        },
+        includes: [
+          "Fully synthetic 5W-30 / 0W-20 oil + OEM-spec oil & air filters",
+          "Brake pad cleaning, caliper pin greasing & fluid top-up",
+          "4-wheel 3D laser alignment & computerized wheel balancing",
+          "OBD-II diagnostic health scan, battery & suspension check",
+        ],
+      },
+    ],
+  },
+  process: {
+    heading: "Four disciplined bay steps on every detailing job.",
+    subheading:
+      "We never dry-wipe dusty paint or rush curing times. Every vehicle moves through controlled lighting, soft RO water, and fresh microfibres.",
+    steps: [
+      {
+        number: "01",
+        title: "Snow-Foam Pre-Wash",
+        duration: "10 mins",
+        description:
+          "Citrus traffic-film pre-soak followed by thick pH-neutral snow foam lifts abrasive highway grit off clearcoat before a mitt ever touches your car.",
+        detail: "120-bar fan lance · RO soft water",
+      },
+      {
+        number: "02",
+        title: "Two-Bucket Decontamination",
+        duration: "25 mins",
+        description:
+          "Grit-guarded wash and rinse buckets paired with dedicated alloy brushes, iron-fallout gel, and fine clay bar extract embedded brake dust and tree sap.",
+        detail: "Fresh 600 GSM mitts per panel",
+      },
+      {
+        number: "03",
+        title: "Paint Correction",
+        duration: "2–4 hrs",
+        description:
+          "Dual-action machine polishing under high-CRI inspection lamps safely levels spiderweb swirls, water-etch marks, and micro-scratches.",
+        detail: "Ultrasonic clearcoat gauge check",
+      },
+      {
+        number: "04",
+        title: "Ceramic Cure",
+        duration: "1–2 hrs",
+        description:
+          "Panel-wiped bare clearcoat receives dual-layer 9H SiO2 ceramic coating baked under short-wave infrared lamps for a 112° hydrophobic bead.",
+        detail: "IR-cured · 3-year warranty card",
+      },
+    ],
+  },
+  beforeAfter: {
+    heading: "Slide across real monsoon & highway cleanups.",
+    subheading:
+      "Drag the divider or use arrow keys to inspect locked-angle transformations under our studio inspection lights.",
     cases: [
       {
         id: "monsoon-ceramic",
@@ -321,94 +505,98 @@ export const siteConfig: SiteConfig = {
         ],
       },
     ],
+    galleryHeading: "Inside the Indiranagar studio bays",
+    gallerySubheading: "Click any photo to open full-screen studio view (Arrow keys & Escape supported).",
+    gallery: [
+      {
+        id: "gal-foam",
+        src: "/images/hero-foam-bay.jpg",
+        alt: "Hatchback receiving dense snow-foam pre-wash under studio LED hexagons",
+        title: "Wash Bay 01 — Snow-Foam Pre-Soak",
+        caption: "pH-neutral snow foam dwelling on clearcoat prior to two-bucket contact wash.",
+      },
+      {
+        id: "gal-ceramic",
+        src: "/images/after-ceramic-suv.jpg",
+        alt: "Finished cobalt SUV quarter panel and alloy rim after 9H ceramic cure",
+        title: "Detail Bay 04 — 9H Ceramic Mirror Cure",
+        caption: "Dual-layer SiO2 gloss finish inspected under 5000K colour-match lighting.",
+      },
+      {
+        id: "gal-mud",
+        src: "/images/before-mud-suv.jpg",
+        alt: "Cobalt SUV arriving coated in Sakleshpur monsoon mud and road tar",
+        title: "Intake Check — Post-Monsoon SUV Arrival",
+        caption: "Walk-around condition check before hydraulic underbody flush and decontamination.",
+      },
+      {
+        id: "gal-dusty",
+        src: "/images/before-hatch-dusty.jpg",
+        alt: "Hatchback coated in fine highway dust prior to foam reset",
+        title: "Intake Check — Highway Dust Reset",
+        caption: "Dry dust safely lifted with citrus pre-soak and RO water instead of dry wiping.",
+      },
+      {
+        id: "gal-lift",
+        src: "/images/garage-service-bay.jpg",
+        alt: "Multi-brand mechanical lift and 3D wheel alignment service bay",
+        title: "Pit Lift 05 — Mechanical & Alignment Bay",
+        caption: "Hydraulic two-post lift, torque-calibrated tools, and 3D laser alignment rack.",
+      },
+    ],
   },
-  packages: {
-    eyebrow: "Service Packages",
-    heading: "Four clear packages built around how you actually drive.",
-    subheading:
-      "Every job starts with a 2-minute walk-around and a locked INR estimate before we pick up a pressure lance or spanner.",
+  reviews: {
+    heading: "Trusted by Bengaluru daily commuters and weekend tourers.",
+    subheading: "Verified drive-in customers from Indiranagar, Koramangala, and Whitefield.",
     items: [
       {
-        id: "express-foam",
-        code: "Wash 01",
-        name: "Express Snow-Foam & Cabin Reset",
-        tagline: "Ideal for weekly Bengaluru dust, traffic film, and rainy splashes.",
-        duration: "45 mins",
-        startingPriceInr: 499,
-        accent: "coral",
-        badge: "Most Popular",
-        warranty: "Spot-Free RO Finish",
-        includes: [
-          "Thick pH-neutral snow foam & fresh microfibre mitt wash",
-          "High-pressure wheel arch, mud-flap & alloy barrel cleaning",
-          "RO-filtered rinse + forced air and plush towel dry",
-          "Full cabin vacuum, dashboard matte dressing & tyre shine",
-        ],
+        id: "rev-1",
+        ownerName: "Arjun Kulkarni",
+        vehicle: "2023 Hyundai Creta · KA 03",
+        service: "9H Ceramic Armour",
+        rating: 5,
+        quote:
+          "Brought my dark-blue Creta back from a Sakleshpur monsoon drive caked in red mud. Zero swirl marks under their LEDs and rainwater just beads straight off.",
       },
       {
-        id: "interior-sanitization",
-        code: "Spa 02",
-        name: "Deep Cabin, Leather & AC Steam Spa",
-        tagline: "Clears coffee spills, monsoon dampness, and stale AC vents.",
-        duration: "2.5 hrs",
-        startingPriceInr: 1899,
-        accent: "cobalt",
-        badge: "Family Pick",
-        warranty: "30-Day Fresh Cabin",
-        includes: [
-          "Complete Express Snow-Foam exterior wash included",
-          "Hot-water extraction for fabric seats, carpets & boot liner",
-          "pH-balanced leather nourishment for seats & steering wheel",
-          "Dry-steam AC vent sanitization & cabin filter blow-out",
-        ],
+        id: "rev-2",
+        ownerName: "Meenakshi Iyer",
+        vehicle: "2021 Honda City · KA 05",
+        service: "Periodic Pitstop + Alignment",
+        rating: 5,
+        quote:
+          "They showed me the worn brake pads and alignment printout before replacing a single part. Paid the exact ₹4,998 quoted online with zero surprise add-ons.",
       },
       {
-        id: "ceramic-9h",
-        code: "Coat 03",
-        name: "Swirl-Cut & 9H Ceramic Armour",
-        tagline: "Deep candy gloss that shields against UV, bird droppings & grime.",
-        duration: "1 day",
-        startingPriceInr: 16999,
-        accent: "aqua",
-        badge: "3-Yr Warranty",
-        warranty: "Includes 2 Free Booster Washes",
-        includes: [
-          "Iron fallout, tar dissolve & fine-grade clay decontamination",
-          "2-stage machine polish removing 85%+ swirl marks",
-          "Dual-layer 9H SiO2 ceramic coat on paint, lamps & trim",
-          "Hydrophobic rain-repellent coating on windshield & ORVMs",
-        ],
+        id: "rev-3",
+        ownerName: "Rohan Deshmukh",
+        vehicle: "2022 Tata Nexon EV · KA 01",
+        service: "Deep Cabin & AC Steam Spa",
+        rating: 5,
+        quote:
+          "Careful dry-steam cleaning around the EV console and spotless fabric extraction after a coffee spill. Keys were handed back right at my 4:30 PM slot.",
       },
       {
-        id: "periodic-garage",
-        code: "Service 04",
-        name: "Periodic Pitstop & 3D Alignment",
-        tagline: "Synthetic oil service, brake overhaul & laser wheel alignment.",
-        duration: "3 hrs",
-        startingPriceInr: 3499,
-        accent: "amber",
-        badge: "Multi-Brand Bay",
-        warranty: "6-Month Service Warranty",
-        includes: [
-          "Fully synthetic 5W-30 / 0W-20 oil + OEM-spec oil & air filters",
-          "Brake pad cleaning, caliper pin greasing & fluid top-up",
-          "4-wheel 3D laser alignment & computerized wheel balancing",
-          "OBD-II diagnostic scan, battery health & suspension check",
-        ],
+        id: "rev-4",
+        ownerName: "Kavita Menon",
+        vehicle: "2024 Volkswagen Virtus · KA 04",
+        service: "Express Snow-Foam Wash",
+        rating: 5,
+        quote:
+          "Because they wash with RO soft water, my black trim and metallic paint dry completely spotless in 45 minutes. Easily the cleanest bay on 100ft Road.",
       },
     ],
   },
   priceList: {
-    eyebrow: "Transparent INR Rate Card",
-    heading: "Choose your vehicle body style to check exact pricing.",
+    heading: "Transparent INR rate card by vehicle body style.",
     subheading:
-      "Select your segment below to compare wash, detailing, and mechanical rates side by side.",
+      "Compare Hatchback vs SUV rates at a glance or select your exact segment to pre-fill your booking.",
     categories: [
-      { id: "hatchback", label: "Hatchback", examples: "Swift, i20, Baleno, Tiago" },
-      { id: "sedan", label: "Sedan", examples: "City, Verna, Slavia, Virtus" },
-      { id: "suv", label: "Compact SUV / MPV", examples: "Creta, Nexon, Seltos, Innova" },
-      { id: "luxury", label: "Full SUV / Luxury", examples: "Fortuner, XUV700, 3 Series, Q5" },
-      { id: "twowheeler", label: "Two-Wheeler", examples: "Scooters & 150–650cc Bikes" },
+      { id: "hatchback", label: "Hatchback", shortLabel: "Hatchback", examples: "Swift, i20, Baleno, Tiago" },
+      { id: "sedan", label: "Sedan", shortLabel: "Sedan", examples: "City, Verna, Slavia, Virtus" },
+      { id: "suv", label: "Compact SUV / MPV", shortLabel: "Compact SUV", examples: "Creta, Nexon, Seltos, Innova" },
+      { id: "luxury", label: "Full SUV / Luxury", shortLabel: "Full SUV", examples: "Fortuner, XUV700, 3 Series, Q5" },
+      { id: "twowheeler", label: "Two-Wheeler", shortLabel: "2-Wheeler", examples: "Scooters & 150–650cc Bikes" },
     ],
     rows: [
       {
@@ -469,13 +657,46 @@ export const siteConfig: SiteConfig = {
       },
     ],
   },
-  booking: {
-    eyebrow: "Book Your Bay",
-    heading: "Reserve a time window in 30 seconds — pay after inspection.",
+  faq: {
+    heading: "Questions drivers ask before pulling in.",
     subheading:
-      "Choose your vehicle type, service package, and preferred slot. Confirm right here or send the summary directly to our WhatsApp desk.",
+      "Clear answers on ceramic durability, monsoon maintenance, water purity, and free doorstep pickup.",
+    pickupHighlight:
+      "Free doorstep pickup & drop within 5 km of Indiranagar 100ft Road on packages ₹1,899 and above.",
+    items: [
+      {
+        question: "How long does 9H ceramic coating actually last in Indian weather?",
+        answer:
+          "Our dual-layer 9H SiO2 coating is warranted for 3 years against peeling, oxidation, and UV fade. It includes 2 complimentary annual maintenance washes where we decontaminate road film and apply a SiO2 booster top-coat.",
+      },
+      {
+        question: "How should I care for my car during heavy Bengaluru monsoons?",
+        answer:
+          "Avoid wiping wet mud off dry panels with a duster—that causes 90% of swirl marks. Rinse mud off with soft water or book a 45-minute RO snow-foam wash plus an underbody chassis blast every 2–3 weeks in rainy months.",
+      },
+      {
+        question: "Do you use borewell water or RO-filtered soft water?",
+        answer:
+          "Every wash bay runs on dedicated RO-treated water kept below 40 ppm TDS, so dark metallic paints, piano-black pillars, and chrome trims dry without chalky mineral rings.",
+      },
+      {
+        question: "How does your 5 km doorstep pickup and drop work?",
+        answer:
+          "Available within 5 km of Indiranagar 100ft Road (Domlur, Ulsoor, Jeevanbheemanagar, Koramangala 1st–4th Block). Our uniformed driver sends a 6-photo walk-around condition check on WhatsApp before driving your vehicle to the bay.",
+      },
+      {
+        question: "Does periodic servicing at KromBay void my manufacturer warranty?",
+        answer:
+          "No. We use OEM-spec synthetic engine oils and genuine filters matched to your chassis/VIN, and issue itemized GST tax invoices for your official service record.",
+      },
+    ],
+  },
+  booking: {
+    heading: "Reserve your bay slot in 30 seconds.",
+    subheading:
+      "Lock a time window online with zero advance payment — inspect the bay estimate first and pay via UPI, card, or cash after completion.",
     pickupRadiusNote:
-      "Free doorstep pickup & drop within 5 km of Indiranagar 100ft Road on packages ₹1,899+.",
+      "Free 5 km doorstep pickup & drop on packages ₹1,899+.",
     slots: [
       { id: "slot-0800", time: "08:00 AM", bay: "Wash Bay 01", spotsLeft: 2 },
       { id: "slot-0930", time: "09:30 AM", bay: "Wash Bay 02", spotsLeft: 1 },
@@ -484,74 +705,11 @@ export const siteConfig: SiteConfig = {
       { id: "slot-1630", time: "04:30 PM", bay: "Wash Bay 01", spotsLeft: 4 },
       { id: "slot-1830", time: "06:30 PM", bay: "Express Bay 03", spotsLeft: 2 },
     ],
-    bayImage: {
-      src: "/images/garage-service-bay.jpg",
-      alt: "Clean multi-bay automotive mechanical and alignment workshop",
-      caption: "Hydraulic Lift Bays 05–06 · 3D Alignment & OBD-II Diagnostics",
-    },
-  },
-  reviews: {
-    eyebrow: "Driver Reviews",
-    heading: "Trusted by Bengaluru daily commuters and weekend tourers.",
-    items: [
-      {
-        id: "rev-1",
-        ownerName: "Arjun Kulkarni",
-        vehicle: "2023 Hyundai Creta · KA 03",
-        service: "9H Ceramic Armour",
-        quote:
-          "Brought my dark-blue Creta back from a Sakleshpur monsoon drive caked in red mud. Zero swirl marks under their LEDs and rainwater just beads straight off.",
-        accent: "coral",
-      },
-      {
-        id: "rev-2",
-        ownerName: "Meenakshi Iyer",
-        vehicle: "2021 Honda City · KA 05",
-        service: "Periodic Pitstop + Alignment",
-        quote:
-          "They showed me the worn brake pads and alignment printout before replacing a single part. Paid the exact ₹4,998 quoted online with zero surprise add-ons.",
-        accent: "cobalt",
-      },
-      {
-        id: "rev-3",
-        ownerName: "Rohan Deshmukh",
-        vehicle: "2022 Tata Nexon EV · KA 01",
-        service: "Deep Cabin & AC Steam Spa",
-        quote:
-          "Careful dry-steam cleaning around the EV console and spotless fabric extraction after a coffee spill. Keys were handed back right at my 4:30 PM slot.",
-        accent: "aqua",
-      },
-    ],
-  },
-  faq: {
-    eyebrow: "Common Questions",
-    heading: "Everything to know before you pull into the bay.",
-    items: [
-      {
-        question: "Do you use borewell water or filtered water for washes?",
-        answer:
-          "All wash bays run on dedicated RO-treated water (TDS kept under 40 ppm), so dark metallic paints and black gloss trims dry without chalky mineral rings.",
-      },
-      {
-        question: "Is 9H ceramic coating safe for matte wraps or brand-new cars?",
-        answer:
-          "Yes. For brand-new cars under 6 months, we skip heavy cutting and perform a gentle jewelling polish before ceramic bonding. For matte PPF or wraps, we apply a dedicated non-gloss matte sealant.",
-      },
-      {
-        question: "Does periodic servicing here void my car's manufacturer warranty?",
-        answer:
-          "No. We use OEM-spec synthetic engine oils and genuine filters matched to your chassis/VIN, and provide itemized GST tax invoices for your service history.",
-      },
-      {
-        question: "How does doorstep pickup and drop work?",
-        answer:
-          "Available within a 5 km radius of Indiranagar 100ft Road. Our uniformed driver sends a 6-photo walk-around condition check on WhatsApp before driving your vehicle to the bay.",
-      },
-    ],
+    mapTitle: "Find our Indiranagar 100ft Road bays",
   },
   footer: {
     about:
-      "A vibrant, transparent neighbourhood car wash studio and multi-brand auto garage built for Indian roads, monsoon grime, and quick weekend pitstops.",
+      "A bright, transparent neighbourhood car wash studio, 9H ceramic bay, and multi-brand auto garage built for Indian roads and monsoon care.",
     copyright:
       "© 2026 KromBay Auto Care. Template sample brand — customize all copy, colours & rates in site.config.ts.",
     paymentMethods: ["UPI / GPay / PhonePe", "Visa / Mastercard / RuPay", "GST Tax Invoice"],

@@ -10,7 +10,7 @@ export function VegBadge({ isVeg, showLabel = false }: VegBadgeProps) {
   return (
     <span className="inline-flex items-center gap-1.5">
       <span
-        className={`inline-flex h-4 w-4 items-center justify-center border-[1.5px] ${
+        className={`inline-flex h-4 w-4 items-center justify-center rounded-sm border-[1.5px] ${
           isVeg ? "border-leaf" : "border-crimson"
         }`}
         aria-label={isVeg ? "Vegetarian" : "Non-Vegetarian"}
@@ -23,7 +23,7 @@ export function VegBadge({ isVeg, showLabel = false }: VegBadgeProps) {
         )}
       </span>
       {showLabel && (
-        <span className="font-mono text-[11px] uppercase tracking-wider text-muted">
+        <span className="text-xs font-medium tracking-wide text-muted">
           {isVeg ? "Veg" : "Non-Veg"}
         </span>
       )}

@@ -1,51 +1,34 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/site.config";
 
-gsap.registerPlugin(ScrollTrigger);
-
 export function Hero() {
   const { hero } = siteConfig;
-  const heroRef = useRef<HTMLElement | null>(null);
-  const bgRef = useRef<HTMLDivElement | null>(null);
-  const contentRef = useRef<HTMLDivElement | null>(null);
+  const [parallaxY, setParallaxY] = useState(0);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      if (bgRef.current) {
-        gsap.to(bgRef.current, {
-          yPercent: 16,
-          ease: "none",
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      }
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) return;
 
-      if (contentRef.current) {
-        gsap.fromTo(
-          contentRef.current.querySelectorAll("[data-hero-reveal]"),
-          { y: 28, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.95,
-            stagger: 0.12,
-            ease: "power3.out",
-          }
-        );
-      }
-    }, heroRef);
+    let rafId = 0;
+    const onScroll = () => {
+      window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(() => {
+        const y = Math.min(window.scrollY * 0.16, 120);
+        setParallaxY(y);
+      });
+    };
 
-    return () => ctx.revert();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   const words = hero.headline.split(" ");
@@ -53,14 +36,10 @@ export function Hero() {
   const leadingWords = words.join(" ");
 
   return (
-    <section
-      ref={heroRef}
-      className="relative flex min-h-screen items-end overflow-hidden bg-[#0C0A09] pt-28 pb-14 sm:pb-20"
-    >
-      {/* Full-Screen Moody Food Background with Slow Zoom & Scroll Parallax */}
+    <section className="relative flex min-h-[88vh] items-end overflow-hidden bg-[#0B0A09] pb-16 pt-28 sm:min-h-[92vh] sm:pb-24">
       <div
-        ref={bgRef}
         className="pointer-events-none absolute inset-0 overflow-hidden"
+        style={{ transform: `translate3d(0, ${parallaxY}px, 0)` }}
       >
         <Image
           src={hero.image}
@@ -68,67 +47,53 @@ export function Hero() {
           fill
           priority
           sizes="100vw"
-          className="animate-hero-zoom object-cover object-center opacity-75"
+          className="animate-hero-zoom object-cover object-center opacity-80"
         />
       </div>
 
-      {/* Cinematic Ember & Obsidian Vignette (No purple/blue) */}
+      {/* Warm charcoal & ember gradient scrim for universal readability */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C0A09] via-[#0C0A09]/55 to-[#0C0A09]/75"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0A09] via-[#0B0A09]/55 to-[#0B0A09]/45"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 ember-glow"
+        className="ember-radial pointer-events-none absolute inset-0"
       />
 
-      <div
-        ref={contentRef}
-        className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-8"
-      >
-        <p
-          data-hero-reveal
-          className="text-xs font-semibold uppercase tracking-[0.26em] text-[#C9A227]"
-        >
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#F5F0E8]/85 sm:text-sm">
           {hero.locationLabel}
         </p>
 
-        <h1
-          data-hero-reveal
-          className="mt-4 font-display text-[3.4rem] font-semibold leading-[0.95] tracking-[0.02em] text-[#F5EFE6] sm:text-7xl lg:text-[7rem]"
-        >
+        <h1 className="mt-4 font-display text-5xl font-semibold leading-[0.95] tracking-tight text-[#F5F0E8] sm:text-7xl lg:text-[6.75rem]">
           {leadingWords}{" "}
-          <span className="bg-gradient-to-r from-[#E85D2A] to-[#C9A227] bg-clip-text italic text-transparent">
-            {lastWord}
-          </span>
+          <span className="italic text-ember">{lastWord}</span>
         </h1>
 
-        <div
-          data-hero-reveal
-          className="mt-8 flex flex-col justify-between gap-7 border-t border-[#F5EFE6]/20 pt-8 lg:flex-row lg:items-end"
-        >
-          <p className="max-w-xl text-base leading-relaxed text-[#F5EFE6]/85 sm:text-lg">
+        <div className="mt-8 flex flex-col justify-between gap-8 border-t border-[#F5F0E8]/20 pt-8 lg:flex-row lg:items-end">
+          <p className="max-w-xl text-base leading-relaxed text-[#F5F0E8]/85 sm:text-lg">
             {hero.subheadline}
           </p>
 
           <div className="flex flex-wrap items-center gap-3.5">
             <a
               href={hero.ctaHref}
-              className="btn-ember group inline-flex items-center gap-3 rounded-full px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-300 hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A227]"
+              className="btn-ember group inline-flex items-center gap-3 rounded-full px-7 py-4 text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-300 hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-ember sm:text-sm"
             >
               <span>{hero.ctaLabel}</span>
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0C0A09]/15 transition-transform duration-300 group-hover:translate-x-0.5">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0B0A09]/15 transition-transform duration-300 group-hover:translate-x-0.5">
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
             </a>
 
             <a
               href={hero.secondaryCtaHref}
-              className="btn-ghost-warm group inline-flex items-center gap-2.5 rounded-full px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D2A]"
+              className="group inline-flex items-center gap-2.5 rounded-full border border-[#F5F0E8]/30 bg-[#0B0A09]/65 px-7 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#F5F0E8] backdrop-blur-md transition-all duration-300 hover:border-ember hover:bg-[#0B0A09]/85 focus:outline-none focus-visible:ring-2 focus-visible:ring-ember sm:text-sm"
             >
               <span>{hero.secondaryCtaLabel}</span>
               <ArrowDownRight
-                className="h-4 w-4 text-[#C9A227] transition-transform duration-300 group-hover:translate-y-0.5"
+                className="h-4 w-4 text-ember transition-transform duration-300 group-hover:translate-y-0.5"
                 aria-hidden="true"
               />
             </a>

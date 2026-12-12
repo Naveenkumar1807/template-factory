@@ -18,8 +18,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: siteConfig.seo.ogImage,
-        width: 1200,
-        height: 1000,
+        width: 1400,
+        height: 800,
         alt: siteConfig.hero.imageAlt,
       },
     ],
@@ -53,7 +53,6 @@ export default function RootLayout({
   const lightVars = {
     "--font-display": "'Newsreader', Georgia, serif",
     "--font-sans": "'Manrope', system-ui, -apple-system, sans-serif",
-    "--font-mono": "'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace",
     "--bg-canvas": light.canvas,
     "--bg-surface": light.surface,
     "--bg-card": light.card,
@@ -85,7 +84,6 @@ export default function RootLayout({
     },
   };
 
-  // Expose dark variables cleanly via inline style sheet driven by site.config.ts
   const darkVarsCss = `
     html.dark {
       --bg-canvas: ${dark.canvas};
@@ -102,11 +100,7 @@ export default function RootLayout({
   `;
 
   return (
-    <html
-      lang="en-IN"
-      style={lightVars}
-      suppressHydrationWarning
-    >
+    <html lang="en-IN" style={lightVars} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -121,7 +115,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans bg-canvas text-ink selection:bg-indigo selection:text-white">
+      <body className="font-sans bg-canvas text-ink text-base leading-relaxed selection:bg-indigo selection:text-white">
         {children}
       </body>
     </html>

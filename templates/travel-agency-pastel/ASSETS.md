@@ -25,15 +25,15 @@ Every library, font, icon set, and visual asset included in this template is ver
 
 ## Visual Assets (`source-code/public/images/`)
 
-All SVG landscape illustrations were created originally in-house for this template with no third-party stock photography or trademarked marks:
+All photographs in `public/images/` are original AI-generated template assets created exclusively for this repository with no third-party stock watermarks or real people's faces, permitted for commercial project and client website use:
 
 | Asset | Licence | Notes |
 | :--- | :--- | :--- |
-| `hero-horizon.svg` | MIT (Original in-house SVG) | Layered twilight mountain & iris horizon |
-| `spiti-valley.svg` | MIT (Original in-house SVG) | Spiti monastery & high ridge landscape |
-| `kerala-backwaters.svg` | MIT (Original in-house SVG) | Kerala backwaters & kettuvallam silhouette |
-| `hampi-boulders.svg` | MIT (Original in-house SVG) | Hampi granite boulders & stone mandapa |
-| `meghalaya-mist.svg` | MIT (Original in-house SVG) | Meghalaya cascading gorge & root bridge |
-| `ladakh-passes.svg` | MIT (Original in-house SVG) | Ladakh high-altitude pass & mirror lake |
-| `udaipur-courtyard.svg` | MIT (Original in-house SVG) | Udaipur arched lakefront courtyard |
+| `hero-horizon.jpg` | Original generated template asset (commercial & client use permitted) | Misty Western Ghats & Kerala backwaters golden-hour hero panorama |
+| `spiti-valley.jpg` | Original generated template asset (commercial & client use permitted) | Himalayan cliffside monastery above the Spiti riverbed |
+| `goa-monsoon.jpg` | Original generated template asset (commercial & client use permitted) | Palm-lined Arabian Sea coastal twilight horizon |
+| `stepwell-heritage.jpg` | Original generated template asset (commercial & client use permitted) | Sunlit carved geometric sandstone stepwell |
+| `meghalaya-mist.jpg` | Original generated template asset (commercial & client use permitted) | Tranquil tropical water sanctuary & stone pavilion |
+| `jaipur-dusk.jpg` | Original generated template asset (commercial & client use permitted) | Pink sandstone Rajasthani haveli arches at twilight |
+| `udaipur-courtyard.jpg` | Original generated template asset (commercial & client use permitted) | Heritage Udaipur lakeside sandstone pavilion |
 | Custom navbar brand mark | MIT (Original inline SVG) | Minimal horizon-arc emblem in `Navbar.tsx` |

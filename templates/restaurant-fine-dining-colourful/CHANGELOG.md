@@ -1,10 +1,10 @@
 # Changelog
 
+## [1.1.0] - 2026-12-12
+- Upgraded to the full 11-section landing page blueprint: sticky blurred `Navbar`, atmospheric `HeroSection`, `TrustStrip`, `ChefsSpecials` (with mobile horizontal snap slider), `MenuSection` (with Veg / Non-Veg / Chef's Tasting tabs), `ProcessSection` (4 numbered craft steps with parallax feature frame), `GalleryLightbox` (keyboard-accessible modal lightbox), `TestimonialsSlider`, `PricingSection` (INR Vegetarian / Coastal Feast toggle with reservation prefill), `FaqAccordion`, `ReservationAndMap` (validated form + Toast confirmation + WhatsApp handoff + Google Maps embed), and footer-aware `WhatsAppButton`.
+- Unified typography to 2 fonts (`Fraunces` + `DM Sans`) and removed all monospace labels.
+- Unified color system to Kashmiri Terracotta (`#D9482B` light / `#EE6D52` dark) with clean limestone and peppercorn neutrals.
+- Integrated `Lenis` smooth scrolling (`SmoothScroll`) and `prefers-reduced-motion`-aware scroll `Reveal` animations.
+
 ## [1.0.0] - 2026-12-11
 - Initial release of **Zaffran & Clay** (`restaurant-fine-dining-colourful`) template.
-- Implemented Asymmetric Swiss Grid layout with *Chettinad Terracotta & Malabar Saffron* Light & Dark themes.
-- Added Hero Video Stage supporting self-hosted `<video>` plus an interactive 3-scene Culinary Cinema Reel with scroll-linked parallax.
-- Added Chef's Specials asymmetric editorial showcases with 5 bespoke culinary photographs.
-- Added Interactive Menu with Veg / Non-Veg / All tabs, course tabs, spice meters, INR pricing, and 7-Course Tasting Menu sidebar.
-- Added Table Reservation form with zone selector, instant reference summary, and one-click WhatsApp confirmation dispatch.
-- Added Google Maps embed, floating WhatsApp Concierge button, SEO Open Graph tags, and Restaurant JSON-LD schema.

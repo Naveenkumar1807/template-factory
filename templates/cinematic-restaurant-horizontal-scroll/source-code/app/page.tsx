@@ -1,11 +1,17 @@
 import { ChefStory } from "@/components/ChefStory";
-import { GalleryRow } from "@/components/GalleryRow";
+import { FaqSection } from "@/components/FaqSection";
+import { Footer } from "@/components/Footer";
+import { GallerySection } from "@/components/GallerySection";
 import { Hero } from "@/components/Hero";
 import { HorizontalStorySection } from "@/components/HorizontalStorySection";
-import { MarqueeStrip } from "@/components/MarqueeStrip";
 import { Navbar } from "@/components/Navbar";
-import { ReservationFooter } from "@/components/ReservationFooter";
+import { PackagesSection } from "@/components/PackagesSection";
+import { ProcessSection } from "@/components/ProcessSection";
+import { ReservationSection } from "@/components/ReservationSection";
 import { SignatureMenu } from "@/components/SignatureMenu";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { TrustStrip } from "@/components/TrustStrip";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 
 export default function HomePage() {
   return (
@@ -13,13 +19,19 @@ export default function HomePage() {
       <Navbar />
       <main id="main-content">
         <Hero />
-        <MarqueeStrip />
+        <TrustStrip />
         <HorizontalStorySection />
         <SignatureMenu />
+        <ProcessSection />
         <ChefStory />
-        <GalleryRow />
+        <GallerySection />
+        <TestimonialsSection />
+        <PackagesSection />
+        <FaqSection />
+        <ReservationSection />
       </main>
-      <ReservationFooter />
+      <Footer />
+      <WhatsAppFloat />
     </>
   );
 }

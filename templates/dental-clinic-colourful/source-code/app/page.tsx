@@ -1,13 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
-import { ScrollProgressRibbon } from "@/components/ScrollReveal";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { ScrollProgressBar } from "@/components/Reveal";
 import { Navbar } from "@/components/Navbar";
-import { EditorialHero } from "@/components/EditorialHero";
+import { HeroSection } from "@/components/HeroSection";
+import { TrustStrip } from "@/components/TrustStrip";
 import { TreatmentDirectory } from "@/components/TreatmentDirectory";
-import { ClinicalStandards } from "@/components/ClinicalStandards";
+import { ProcessSection } from "@/components/ProcessSection";
 import { DoctorProfiles } from "@/components/DoctorProfiles";
-import { CareStoriesAndFaq } from "@/components/CareStoriesAndFaq";
+import { GalleryLightbox } from "@/components/GalleryLightbox";
+import { TestimonialsSlider } from "@/components/TestimonialsSlider";
+import { PricingSection } from "@/components/PricingSection";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { AppointmentAndLocation } from "@/components/AppointmentAndLocation";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
@@ -18,14 +23,19 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
-      <ScrollProgressRibbon />
+      <SmoothScroll />
+      <ScrollProgressBar />
       <Navbar />
       <main>
-        <EditorialHero />
+        <HeroSection />
+        <TrustStrip />
         <TreatmentDirectory onSelectTreatment={setSelectedTreatment} />
-        <ClinicalStandards />
+        <ProcessSection />
         <DoctorProfiles onSelectDoctor={setSelectedDoctor} />
-        <CareStoriesAndFaq />
+        <GalleryLightbox />
+        <TestimonialsSlider />
+        <PricingSection onSelectPlan={setSelectedTreatment} />
+        <FaqAccordion />
         <AppointmentAndLocation
           preselectedDoctor={selectedDoctor}
           preselectedTreatment={selectedTreatment}

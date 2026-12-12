@@ -4,11 +4,30 @@ export interface TreatmentItem {
   category: string;
   duration: string;
   priceInr: number;
+  couplePriceInr: number;
   description: string;
+  ritualNotes: string;
+  botanicals: string[];
   benefits: string[];
+  idealFor: string;
   image: string;
-  gradientFrom: string;
-  gradientTo: string;
+}
+
+export interface ProcessStep {
+  stepNumber: string;
+  title: string;
+  durationLabel: string;
+  description: string;
+  detail: string;
+}
+
+export interface GalleryFrame {
+  id: string;
+  src: string;
+  alt: string;
+  title: string;
+  caption: string;
+  span: "lead" | "tall" | "wide" | "square";
 }
 
 export interface PackageItem {
@@ -16,17 +35,13 @@ export interface PackageItem {
   name: string;
   badge?: string;
   duration: string;
-  priceInr: number;
-  originalPriceInr: number;
+  soloPriceInr: number;
+  soloOriginalPriceInr: number;
+  couplePriceInr: number;
+  coupleOriginalPriceInr: number;
   description: string;
   includes: string[];
   featured?: boolean;
-}
-
-export interface PhilosophyPillar {
-  title: string;
-  description: string;
-  iconName: "leaf" | "droplets" | "sparkles" | "heart";
 }
 
 export interface TestimonialItem {
@@ -38,10 +53,23 @@ export interface TestimonialItem {
   quote: string;
 }
 
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface TrustItem {
+  label: string;
+  detail: string;
+}
+
 export interface ThemePalette {
   bg: string;
   surface: string;
   surfaceAlt: string;
+  surfaceCream: string;
+  footerBg: string;
   text: string;
   muted: string;
   primary: string;
@@ -60,7 +88,7 @@ export interface SiteConfig {
     name: string;
     shortName: string;
     tagline: string;
-    estYear: string;
+    locationTag: string;
   };
   seo: {
     title: string;
@@ -78,9 +106,9 @@ export interface SiteConfig {
   navigation: {
     links: { label: string; href: string }[];
     ctaLabel: string;
+    ctaHref: string;
   };
   hero: {
-    eyebrow: string;
     headline: string;
     highlightText: string;
     description: string;
@@ -88,34 +116,48 @@ export interface SiteConfig {
     secondaryCta: string;
     image: string;
     imageAlt: string;
-    floatingLabel: string;
-    floatingValue: string;
-    highlights: string[];
-    trustStrip: string[];
-    stats: { value: string; label: string }[];
   };
+  trustStrip: TrustItem[];
   treatments: {
     eyebrow: string;
     title: string;
     subtitle: string;
     categories: string[];
     bookCtaLabel: string;
+    detailCtaLabel: string;
     items: TreatmentItem[];
   };
-  packages: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
-    bookCtaLabel: string;
-    items: PackageItem[];
-  };
-  philosophy: {
+  process: {
     eyebrow: string;
     title: string;
     description: string;
     image: string;
     imageAlt: string;
-    pillars: PhilosophyPillar[];
+    captionTitle: string;
+    captionOrigin: string;
+    steps: ProcessStep[];
+  };
+  gallery: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    frames: GalleryFrame[];
+  };
+  testimonials: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    items: TestimonialItem[];
+  };
+  packages: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    soloLabel: string;
+    coupleLabel: string;
+    bookCtaLabel: string;
+    whatsappCtaLabel: string;
+    items: PackageItem[];
   };
   giftVoucher: {
     eyebrow: string;
@@ -124,18 +166,30 @@ export interface SiteConfig {
     cardBrandLabel: string;
     cardTagline: string;
     validityNote: string;
+    soloModeLabel: string;
+    coupleModeLabel: string;
     amountsInr: number[];
     occasions: string[];
     defaultRecipientPlaceholder: string;
     defaultMessagePlaceholder: string;
-    ctaLabel: string;
+    prefillCtaLabel: string;
+    whatsappCtaLabel: string;
     whatsappPrefix: string;
   };
-  testimonials: {
+  faq: {
     eyebrow: string;
     title: string;
     subtitle: string;
-    items: TestimonialItem[];
+    items: FaqItem[];
+  };
+  enquiryForm: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    timeSlots: string[];
+    enquiryTypes: { value: "ritual" | "package" | "voucher"; label: string }[];
+    submitLabel: string;
+    whatsappSubmitLabel: string;
   };
   contact: {
     eyebrow: string;
@@ -175,19 +229,19 @@ export const siteConfig: SiteConfig = {
   brand: {
     name: "Prana & Mist Sanctuary",
     shortName: "Prana & Mist",
-    tagline: "Ayurvedic & Modern Holistic Wellness",
-    estYear: "Indiranagar · Bengaluru",
+    tagline: "Ayurvedic & Holistic Wellness Sanctuary",
+    locationTag: "Indiranagar, Bengaluru",
   },
   seo: {
     title: "Prana & Mist Sanctuary | Luxury Ayurvedic Spa & Wellness in Bengaluru",
     description:
-      "Calm luxury Ayurvedic therapies, botanical facials, hydrotherapy rituals, curated spa packages, and bespoke gift vouchers in Indiranagar, Bengaluru.",
+      "Calm luxury Ayurvedic therapies, botanical facials, hydrotherapy rituals, curated day-ritual packages, and bespoke gift vouchers in Indiranagar, Bengaluru.",
     keywords: [
       "luxury spa bengaluru",
       "ayurvedic wellness indiranagar",
       "shirodhara abhyanga massage",
       "couples spa package india",
-      "spa gift voucher",
+      "spa gift voucher bengaluru",
     ],
     siteUrl: resolvedSiteUrl,
     ogImage: `${resolvedSiteUrl}/images/hero-sanctuary.jpg`,
@@ -199,13 +253,15 @@ export const siteConfig: SiteConfig = {
       bg: "#F6F1EA",
       surface: "#FFFFFF",
       surfaceAlt: "#EDE3D6",
+      surfaceCream: "#FAF6F0",
+      footerBg: "#EAE0D3",
       text: "#1D1714",
       muted: "#524841",
-      primary: "#9B3D23",
-      secondary: "#C68360",
-      accent: "#7C2E19",
-      btnFrom: "#9B3D23",
-      btnTo: "#C66B49",
+      primary: "#B4533C",
+      secondary: "#C97D66",
+      accent: "#8F3924",
+      btnFrom: "#B4533C",
+      btnTo: "#9A3F2A",
       btnText: "#FFFDF9",
       orbOne: "#F6D5C3",
       orbTwo: "#ECDAD3",
@@ -215,13 +271,15 @@ export const siteConfig: SiteConfig = {
       bg: "#130F0E",
       surface: "#1C1614",
       surfaceAlt: "#221A18",
+      surfaceCream: "#251D1A",
+      footerBg: "#0D0A09",
       text: "#F7F0E8",
       muted: "#C7BBB2",
-      primary: "#EE9879",
-      secondary: "#E2B093",
-      accent: "#F5B89E",
-      btnFrom: "#EC9B7B",
-      btnTo: "#C86747",
+      primary: "#D97B64",
+      secondary: "#E2A391",
+      accent: "#E99B87",
+      btnFrom: "#E28E77",
+      btnTo: "#D97B64",
       btnText: "#140E0C",
       orbOne: "#4E261B",
       orbTwo: "#341D25",
@@ -231,51 +289,51 @@ export const siteConfig: SiteConfig = {
   navigation: {
     links: [
       { label: "Rituals", href: "#treatments" },
+      { label: "Process", href: "#process" },
+      { label: "Gallery", href: "#gallery" },
       { label: "Packages", href: "#packages" },
-      { label: "Philosophy", href: "#philosophy" },
-      { label: "Gift Vouchers", href: "#gift-vouchers" },
       { label: "Visit Us", href: "#visit" },
     ],
-    ctaLabel: "Book on WhatsApp",
+    ctaLabel: "Reserve a Ritual",
+    ctaHref: "#visit",
   },
   hero: {
-    eyebrow: "Calm Luxury Sanctuary · Indiranagar, Bengaluru",
     headline: "Restore stillness with",
     highlightText: "botanical warmth & ancient rhythm",
     description:
-      "Step out of city rush into acoustic quietude, hand-beaten copper vessels, wild-harvested Himalayan oils, and unhurried Ayurvedic healing.",
-    primaryCta: "Reserve via WhatsApp",
+      "Step out of city rush into acoustic quietude, hand-beaten copper vessels, wild-harvested Indian oils, and unhurried Ayurvedic healing in Indiranagar.",
+    primaryCta: "Reserve a Ritual",
     secondaryCta: "Explore Rituals",
     image: "/images/hero-sanctuary.jpg",
     imageAlt:
-      "Calm luxury sanctuary interior with travertine arches, lotus petals in copper vessel, and eucalyptus",
-    floatingLabel: "Signature Evening Ritual",
-    floatingValue: "Warm Vetiver Abhyanga · 75 min",
-    highlights: [
-      "Vaidya-guided Ayurvedic rituals",
-      "Cold-pressed organic Indian botanicals",
-      "Private hydro-steam & couple suites",
-      "Complimentary tulsi tea courtyard",
-    ],
-    trustStrip: [
-      "Single-Origin Kerala Oils",
-      "Soundproof Private Suites",
-      "Warm Brass & Copper Vessels",
-      "30-Min Unhurried Lounge Buffer",
-    ],
-    stats: [
-      { value: "4.9 / 5", label: "Guest serenity rating" },
-      { value: "100%", label: "Cold-pressed pure oils" },
-      { value: "9 Suites", label: "Private sanctuary rooms" },
-    ],
+      "Calm luxury travertine arch spa sanctuary with lotus petals in a copper vessel and fresh eucalyptus",
   },
+  trustStrip: [
+    {
+      label: "Condé Nast Johansens Nominee",
+      detail: "Urban Sanctuary, South India",
+    },
+    {
+      label: "Single-Origin Kerala Oils",
+      detail: "Small-batch cold-pressed botanicals",
+    },
+    {
+      label: "9 Soundproof Private Suites",
+      detail: "Solo & couple travertine wings",
+    },
+    {
+      label: "30-Min Courtyard Buffer",
+      detail: "Unhurried herbal tea after every ritual",
+    },
+  ],
   treatments: {
     eyebrow: "Curated Therapies",
     title: "Signature Rituals & Therapies",
     subtitle:
-      "Filter by modality or glide through our restorative rituals. Every session opens with a warm herbal foot soak and tailored dosha consultation.",
+      "Filter by modality or open any ritual for botanical notes and availability. Every session begins with a warm herbal foot soak.",
     categories: ["All", "Ayurvedic", "Bodywork", "Facial Rituals", "Hydrotherapy"],
     bookCtaLabel: "Reserve This Ritual",
+    detailCtaLabel: "Ritual Details",
     items: [
       {
         id: "royal-abhyanga",
@@ -283,12 +341,15 @@ export const siteConfig: SiteConfig = {
         category: "Ayurvedic",
         duration: "75 mins",
         priceInr: 4200,
+        couplePriceInr: 7900,
         description:
           "Synchronized rhythmic strokes using heated sesame, ashwagandha, and vetiver infusions to melt deep muscular fatigue and balance vata.",
+        ritualNotes:
+          "Performed on a warmed teakwood table with oil poured continuously at body temperature. Includes a gentle marma scalp finish and warm herbal towel compress.",
+        botanicals: ["Black Sesame Oil", "Wild Vetiver Root", "Ashwagandha"],
         benefits: ["Deep nervous system calm", "Improved lymphatic flow", "Joint suppleness"],
+        idealFor: "Travel fatigue, restless sleep, and dry seasonal tension",
         image: "/images/treatment-abhyanga.jpg",
-        gradientFrom: "#7D3622",
-        gradientTo: "#C98368",
       },
       {
         id: "moonlight-shirodhara",
@@ -296,12 +357,15 @@ export const siteConfig: SiteConfig = {
         category: "Ayurvedic",
         duration: "60 mins",
         priceInr: 4800,
+        couplePriceInr: 9100,
         description:
           "A continuous, warm stream of brahmi and sandalwood oil poured gently over the third-eye point to quiet mental chatter and invite deep sleep.",
+        ritualNotes:
+          "Preceded by a 15-minute neck and shoulder release before a copper dhara pot delivers a steady, rhythmic stream across the forehead.",
+        botanicals: ["Brahmi Leaf", "Mysore Sandalwood", "Bhringraj"],
         benefits: ["Relieves screen fatigue", "Supports deeper sleep", "Calms cortisol levels"],
+        idealFor: "Overstimulated minds, migraine-prone guests, and jet lag",
         image: "/images/treatment-shirodhara.jpg",
-        gradientFrom: "#69412D",
-        gradientTo: "#BD8E72",
       },
       {
         id: "himalayan-deep-tissue",
@@ -309,12 +373,15 @@ export const siteConfig: SiteConfig = {
         category: "Bodywork",
         duration: "90 mins",
         priceInr: 5400,
+        couplePriceInr: 10200,
         description:
           "Targeted myofascial pressure paired with warm basalt stones and cedarwood balm to release chronic neck, shoulder, and lower-back tension.",
+        ritualNotes:
+          "Slow, deliberate forearm and thumb compression focused along the paraspinal muscles and scapulae, alternated with heated Deccan basalt stones.",
+        botanicals: ["Deodar Cedarwood", "Eucalyptus Leaf", "Arnica Balm"],
         benefits: ["Targeted knot release", "Posture recovery", "Warm stone comfort"],
+        idealFor: "Desk stiffness, athletes, and chronic upper-back tightness",
         image: "/images/treatment-bodywork.jpg",
-        gradientFrom: "#3C312B",
-        gradientTo: "#8A776C",
       },
       {
         id: "saffron-kumkumadi-facial",
@@ -322,12 +389,15 @@ export const siteConfig: SiteConfig = {
         category: "Facial Rituals",
         duration: "60 mins",
         priceInr: 4500,
+        couplePriceInr: 8600,
         description:
           "Lymphatic kansa-wand sculpting with pure Pampore saffron, rosehip, and lotus nectar for luminous, deeply hydrated glass skin.",
+        ritualNotes:
+          "Double botanical cleanse, saffron-honey enzyme veil, 20-minute bronze kansa marma lift, and chilled rose-quartz gua sha drainage.",
+        botanicals: ["Pampore Saffron", "Damask Rosehip", "Sacred Lotus"],
         benefits: ["Kansa wand lifting", "Brightens dull tone", "Zero harsh actives"],
+        idealFor: "Pre-celebration radiance, dehydration, and sensitive skin",
         image: "/images/treatment-facial.jpg",
-        gradientFrom: "#A84A2F",
-        gradientTo: "#DF9C81",
       },
       {
         id: "rose-oudh-hammam",
@@ -335,12 +405,15 @@ export const siteConfig: SiteConfig = {
         category: "Hydrotherapy",
         duration: "75 mins",
         priceInr: 5100,
+        couplePriceInr: 9600,
         description:
           "Eucalyptus mist bath followed by an almond-cardamom exfoliation and warm rosewater drench inside our private marble hydro suite.",
+        ritualNotes:
+          "Warm eucalyptus vapour opens pores before a fine almond, roasted cardamom, and raw honey polish is massaged in and rinsed with distilled Kannauj rosewater.",
+        botanicals: ["Kannauj Rose", "Green Cardamom", "Sweet Almond"],
         benefits: ["Silky skin renewal", "Sinus & breath clarity", "Detoxifying steam"],
+        idealFor: "Humid-weather sluggishness and full-body skin renewal",
         image: "/images/treatment-hydro.jpg",
-        gradientFrom: "#5A3D38",
-        gradientTo: "#A97D75",
       },
       {
         id: "sound-bath-float",
@@ -348,29 +421,185 @@ export const siteConfig: SiteConfig = {
         category: "Hydrotherapy",
         duration: "60 mins",
         priceInr: 3900,
+        couplePriceInr: 7400,
         description:
           "Mineral-rich warm magnesium tub immersion accompanied by live harmonic singing bowls to reset overstimulated senses.",
+        ritualNotes:
+          "Guests recline in a dark basalt soaking vessel infused with magnesium flakes and mogra petals while hand-hammered bronze bowls resonate around the suite.",
+        botanicals: ["Magnesium Chloride", "Mogra Petals", "Frankincense"],
         benefits: ["Muscle recovery", "Sensory stillness", "Acoustic relaxation"],
+        idealFor: "Evening wind-down, restless legs, and deep sensory pause",
         image: "/images/treatment-sound.jpg",
-        gradientFrom: "#463932",
-        gradientTo: "#948175",
+      },
+    ],
+  },
+  process: {
+    eyebrow: "The Sanctuary Rhythm",
+    title: "Four unhurried chapters in every visit",
+    description:
+      "Every corner of Prana & Mist is acoustically softened and scented only with distilled vetiver, sandalwood, and fresh mogra. From arrival to farewell tea, nothing is rushed.",
+    image: "/images/botanical-ritual.jpg",
+    imageAlt:
+      "Amber apothecary oil bottles, eucalyptus, sandalwood sticks, and copper mortar on travertine stone",
+    captionTitle: "Apothecary Still Life",
+    captionOrigin: "Kerala · Kannauj · Kashmir",
+    steps: [
+      {
+        stepNumber: "01",
+        title: "Dosha Consultation",
+        durationLabel: "10 mins · Courtyard Arrival",
+        description:
+          "Your ritual opens in our sunlit travertine lounge with a warm tulsi-ginger infusion and an unhurried prakriti check.",
+        detail:
+          "Your therapist calibrates oil temperature, stroke pressure, and ambient sound frequency to match how your body feels that day.",
+      },
+      {
+        stepNumber: "02",
+        title: "Warm Oil Prep",
+        durationLabel: "Fresh Small-Batch Blending",
+        description:
+          "Single-origin Kerala sesame, brahmi, and wild vetiver oils are gently warmed over a brass flame in hand-beaten copper vessels.",
+        detail:
+          "We blend zero synthetic fragrances or mineral oils—only cold-pressed Indian botanicals infused within the past thirty days.",
+      },
+      {
+        stepNumber: "03",
+        title: "90-Min Sanctuary Ritual",
+        durationLabel: "Private Acoustic Suite",
+        description:
+          "Step into a soundproofed limestone suite heated to exact linen comfort for uninterrupted bodywork, stream therapy, or hydro immersion.",
+        detail:
+          "Zero overhead chatter, zero rushed turnovers. Lighting dims gradually as the ritual shifts from tension release to restorative rest.",
+      },
+      {
+        stepNumber: "04",
+        title: "Herbal Tea Rest",
+        durationLabel: "30 mins · Complimentary Buffer",
+        description:
+          "Every booking includes thirty unhurried minutes post-ritual in our courtyard with Kashmiri kahwa, roasted makhana, and seasonal fruit.",
+        detail:
+          "Allow your nervous system to settle before stepping back onto 100 Feet Road.",
+      },
+    ],
+  },
+  gallery: {
+    eyebrow: "Sanctuary Spaces",
+    title: "Stone, steam, copper & quiet light",
+    subtitle:
+      "Explore our private travertine suites, apothecary preparation bar, and candlelit therapy rooms. Select any frame to inspect full-screen.",
+    frames: [
+      {
+        id: "gal-hero",
+        src: "/images/hero-sanctuary.jpg",
+        alt: "Travertine sanctuary arch with copper lotus vessel and sunlit courtyard",
+        title: "The Travertine Courtyard",
+        caption: "Natural lime plaster arches and quiet water reflections welcome every guest.",
+        span: "lead",
+      },
+      {
+        id: "gal-apothecary",
+        src: "/images/botanical-ritual.jpg",
+        alt: "Amber apothecary bottles, sandalwood sticks, and copper mortar",
+        title: "Small-Batch Apothecary",
+        caption: "Cold-pressed Kerala oils blended fresh with Kannauj hydrosols.",
+        span: "tall",
+      },
+      {
+        id: "gal-shirodhara",
+        src: "/images/treatment-shirodhara.jpg",
+        alt: "Brass Shirodhara oil vessel in candlelit private therapy suite",
+        title: "Candlelit Shirodhara Suite",
+        caption: "Hand-beaten brass dhara vessels suspended above warm teak tables.",
+        span: "square",
+      },
+      {
+        id: "gal-facial",
+        src: "/images/treatment-facial.jpg",
+        alt: "Bronze kansa wand, saffron elixir dropper, and dried damask rose buds",
+        title: "Kansa & Saffron Rituals",
+        caption: "Sculpting bronze wands paired with Pampore saffron nectar.",
+        span: "square",
+      },
+      {
+        id: "gal-hydro",
+        src: "/images/treatment-hydro.jpg",
+        alt: "Dark basalt soaking tub surrounded by warm mist and rose petals",
+        title: "Basalt Hydro Wing",
+        caption: "Private soaking baths with rose petals and eucalyptus vapour.",
+        span: "wide",
+      },
+      {
+        id: "gal-sound",
+        src: "/images/treatment-sound.jpg",
+        alt: "Hammered Tibetan singing bowl and warm basalt stones on raw linen",
+        title: "Sound & Stone Stillness",
+        caption: "Harmonic bronze bowls and heated Deccan stones for deep rest.",
+        span: "square",
+      },
+    ],
+  },
+  testimonials: {
+    eyebrow: "Guest Reflections",
+    title: "Words from quiet afternoons",
+    subtitle: "Verified notes shared by patrons who made stillness part of their routine.",
+    items: [
+      {
+        id: "t1",
+        guestName: "Ananya Deshmukh",
+        location: "Sadashivanagar, Bengaluru",
+        treatment: "Moonlight Shirodhara",
+        rating: 5,
+        quote:
+          "The moment you step past the travertine courtyard, the noise of 100 Feet Road simply disappears. My Shirodhara therapist kept the gentlest pace, and I slept eight uninterrupted hours that night.",
+      },
+      {
+        id: "t2",
+        guestName: "Rohan & Kavya Nair",
+        location: "Koramangala, Bengaluru",
+        treatment: "Sattva Couple's Private Suite",
+        rating: 5,
+        quote:
+          "We booked the couple's suite for our fifth anniversary. The rose-cardamom scrub and warm copper soaking bath felt deeply restorative without ever feeling rushed or ostentatious.",
+      },
+      {
+        id: "t3",
+        guestName: "Vikramaditya Rao",
+        location: "Indiranagar, Bengaluru",
+        treatment: "Executive Stillness Reset",
+        rating: 5,
+        quote:
+          "Easily the cleanest, quietest sanctuary in Bengaluru. Warm towels at the exact right moment, zero loud chatter, and the cedar deep release erased weeks of long-haul flight stiffness.",
+      },
+      {
+        id: "t4",
+        guestName: "Meera Subramanian",
+        location: "Lavelle Road, Bengaluru",
+        treatment: "Kashmiri Saffron Luminance Facial",
+        rating: 5,
+        quote:
+          "The bronze kansa sculpting and saffron elixir left my sensitive skin calm and glowing for days. Sitting in the courtyard with warm kahwa afterward is half the magic.",
       },
     ],
   },
   packages: {
-    eyebrow: "Unhurried Immersions",
-    title: "Curated Wellness Packages",
+    eyebrow: "Day-Ritual Packages",
+    title: "Curated Wellness Immersions",
     subtitle:
-      "Thoughtfully paced multi-hour escapes designed for solo renewal, milestone celebrations, and shared quietude.",
-    bookCtaLabel: "Book Package",
+      "Toggle between Solo and Couple pricing for multi-hour sanctuary escapes designed for deep renewal and shared quietude.",
+    soloLabel: "Solo Guest",
+    coupleLabel: "Couple Suite",
+    bookCtaLabel: "Reserve This Package",
+    whatsappCtaLabel: "Quick Book on WhatsApp",
     items: [
       {
         id: "monsoon-renewal",
         name: "Monsoon Renewal Half-Day",
         badge: "Guest Favourite",
         duration: "2.5 Hours",
-        priceInr: 7900,
-        originalPriceInr: 9500,
+        soloPriceInr: 7900,
+        soloOriginalPriceInr: 9500,
+        couplePriceInr: 14900,
+        coupleOriginalPriceInr: 17800,
         description:
           "An enveloping warm-oil sanctuary sequence created to counter humidity fatigue, sluggish circulation, and urban burnout.",
         includes: [
@@ -385,8 +614,10 @@ export const siteConfig: SiteConfig = {
         id: "executive-reset",
         name: "Executive Stillness Reset",
         duration: "2 Hours",
-        priceInr: 6400,
-        originalPriceInr: 7600,
+        soloPriceInr: 6400,
+        soloOriginalPriceInr: 7600,
+        couplePriceInr: 12200,
+        coupleOriginalPriceInr: 14500,
         description:
           "Designed for founders, creatives, and frequent flyers seeking instant neck relief and deep cognitive quiet.",
         includes: [
@@ -398,15 +629,17 @@ export const siteConfig: SiteConfig = {
       },
       {
         id: "couples-escape",
-        name: "Sattva Couple's Private Suite",
-        badge: "Private Suite",
+        name: "Sattva Private Sanctuary Suite",
+        badge: "Private Wing",
         duration: "3 Hours",
-        priceInr: 14500,
-        originalPriceInr: 17200,
+        soloPriceInr: 8900,
+        soloOriginalPriceInr: 10500,
+        couplePriceInr: 14500,
+        coupleOriginalPriceInr: 17200,
         description:
-          "A candlelit private wing for two featuring side-by-side therapists, copper soaking tub, and unhurried lounge tea.",
+          "Our candlelit private hydro wing featuring copper soaking bath, aromatic body polish, and unhurried courtyard dining.",
         includes: [
-          "75-min Side-by-side Aromatherapy massage",
+          "75-min Aromatherapy bodywork ritual",
           "45-min Kannauj Rose & Cardamom polish",
           "40-min Private floral milk copper bath",
           "Artisanal wellness bento & sparkling kombucha",
@@ -416,10 +649,12 @@ export const siteConfig: SiteConfig = {
         id: "radiance-bridal",
         name: "Pre-Celebration Glow Ritual",
         duration: "3.5 Hours",
-        priceInr: 11800,
-        originalPriceInr: 13800,
+        soloPriceInr: 11800,
+        soloOriginalPriceInr: 13800,
+        couplePriceInr: 22000,
+        coupleOriginalPriceInr: 25800,
         description:
-          "A luminous head-to-toe polish and kansa facial choreography for brides, grooms, and festive occasions.",
+          "A luminous head-to-toe polish and kansa facial choreography tailored for brides, grooms, and milestone gatherings.",
         includes: [
           "60-min Kashmiri Saffron & Kansa facial",
           "60-min Sandalwood-turmeric body ubtan",
@@ -429,88 +664,79 @@ export const siteConfig: SiteConfig = {
       },
     ],
   },
-  philosophy: {
-    eyebrow: "The Sanctuary Ethos",
-    title: "Where Indian botanical wisdom meets serene contemporary space",
-    description:
-      "Every corner of Prana & Mist is acoustically softened, bathed in warm natural light, and scented exclusively with distilled vetiver, sandalwood, and fresh mogra. No harsh fluorescents, no rushed turnovers—just unhurried restoration.",
-    image: "/images/botanical-ritual.jpg",
-    imageAlt: "Amber apothecary oil bottles, eucalyptus, sandalwood sticks, and copper mortar on travertine stone",
-    pillars: [
-      {
-        title: "Single-Origin Botanicals",
-        description:
-          "Oils cold-pressed in Kerala and infused in small batches with Kannauj hydrosols and Kashmiri saffron.",
-        iconName: "leaf",
-      },
-      {
-        title: "Measured Warmth",
-        description:
-          "Each treatment room is calibrated for humidity, linen temperature, and ambient acoustic stillness.",
-        iconName: "droplets",
-      },
-      {
-        title: "Unhurried Buffer Time",
-        description:
-          "We leave 30 quiet minutes after every ritual for herbal tea in our sunlit courtyard.",
-        iconName: "sparkles",
-      },
-      {
-        title: "Tailored to Your Rhythm",
-        description:
-          "Pressure, oil blend, and music frequency are adjusted to your comfort before the session begins.",
-        iconName: "heart",
-      },
-    ],
-  },
   giftVoucher: {
     eyebrow: "Thoughtful Gifting",
-    title: "Send a Calm Luxury Gift Voucher",
+    title: "Bespoke Gift Vouchers",
     description:
-      "Preview your digital or linen-boxed gift voucher below. Ideal for weddings, anniversaries, Diwali, birthdays, or quiet thank-yous across India.",
-    cardBrandLabel: "PRANA & MIST · DIGITAL PRIVILEGE",
-    cardTagline: "Redeemable across all rituals, packages & botanicals",
-    validityNote: "Valid for 12 months · Instant e-voucher or Indiranagar linen gift box",
+      "Choose Solo or Couple privilege, customize the amount and personal blessing, then prefill your enquiry or order directly on WhatsApp.",
+    cardBrandLabel: "PRANA & MIST · SANCTUARY PRIVILEGE",
+    cardTagline: "Redeemable across all rituals, day packages & botanicals",
+    validityNote: "Valid for 12 months · Instant digital e-voucher or Indiranagar linen gift box",
+    soloModeLabel: "Solo Experience",
+    coupleModeLabel: "Couple Experience",
     amountsInr: [2500, 5000, 10000, 15000],
     occasions: ["Birthday", "Anniversary", "Festive", "Thank You"],
     defaultRecipientPlaceholder: "Aarav & Meera",
     defaultMessagePlaceholder: "Wishing you an unhurried afternoon of stillness and warmth.",
-    ctaLabel: "Order Gift Voucher on WhatsApp",
+    prefillCtaLabel: "Prefill Voucher Enquiry",
+    whatsappCtaLabel: "Order via WhatsApp",
     whatsappPrefix: "Namaste! I would like to purchase a Prana & Mist Gift Voucher.",
   },
-  testimonials: {
-    eyebrow: "Guest Reflections",
-    title: "Words from quiet afternoons",
-    subtitle: "Verified experiences shared by patrons who made stillness part of their routine.",
+  faq: {
+    eyebrow: "Sanctuary Etiquette & Care",
+    title: "Questions before your visit",
+    subtitle:
+      "Everything you need to know about arrival pacing, pregnancy-safe therapies, gifting, and rescheduling.",
     items: [
       {
-        id: "t1",
-        guestName: "Ananya Deshmukh",
-        location: "Sadashivanagar, Bengaluru",
-        treatment: "Moonlight Shirodhara",
-        rating: 5,
-        quote:
-          "The moment you step past the courtyard, the city simply disappears. My Shirodhara therapist had the most calming pace, and I slept eight hours straight that night.",
+        id: "faq-arrival",
+        question: "How early should I arrive before my ritual?",
+        answer:
+          "Please arrive 15 minutes prior to your scheduled time. This gives you unhurried space to enjoy a warm tulsi welcome drink, complete a brief dosha & pressure preference form, and transition calmly into your suite without cutting into your therapy minutes.",
       },
       {
-        id: "t2",
-        guestName: "Rohan & Kavya Nair",
-        location: "Koramangala, Bengaluru",
-        treatment: "Sattva Couple's Suite",
-        rating: 5,
-        quote:
-          "We booked the couple's suite for our anniversary. The rose-cardamom scrub and warm copper bath felt effortlessly luxurious without ever feeling pretentious.",
+        id: "faq-pregnancy",
+        question: "Do you offer pregnancy-safe and postpartum rituals?",
+        answer:
+          "Yes. Guests in their second or third trimester can choose tailored side-lying warm sesame bodywork, lymphatic foot and scalp therapies, and our chemical-free Kashmiri Saffron Luminance facial. Simply mention your trimester when reserving so our senior Ayurvedic practitioner prepares a bespoke oil blend.",
       },
       {
-        id: "t3",
-        guestName: "Vikramaditya Rao",
-        location: "Indiranagar, Bengaluru",
-        treatment: "Executive Stillness Reset",
-        rating: 5,
-        quote:
-          "Cleanest spa space in Bengaluru. No loud chatter, thoughtful warm towels, and the cedar deep release genuinely fixed weeks of travel stiffness.",
+        id: "faq-etiquette",
+        question: "What is the sanctuary etiquette regarding phones and dress?",
+        answer:
+          "All therapy wings are silent, phone-free zones. Raw cotton robes, single-use innerwear, warm slippers, and private rain-shower amenities are provided inside every suite so you do not need to bring anything with you.",
+      },
+      {
+        id: "faq-vouchers",
+        question: "How are Gift Vouchers delivered and how long are they valid?",
+        answer:
+          "Digital e-vouchers are issued within 2 hours of confirmation via WhatsApp or email. Physical khadi-linen gift boxes sealed with a brass wax stamp can be collected in Indiranagar or dispatched via courier across Bengaluru. All vouchers remain valid for 12 months.",
+      },
+      {
+        id: "faq-reschedule",
+        question: "What is your rescheduling and cancellation policy?",
+        answer:
+          "Plans shift—we gladly reschedule or cancel without fee up to 12 hours before your appointment. For couple suites and half-day packages, we kindly request 24 hours notice so another guest can be accommodated.",
       },
     ],
+  },
+  enquiryForm: {
+    eyebrow: "Sanctuary Concierge",
+    title: "Reserve or Enquire",
+    subtitle:
+      "Send your preferred date, ritual, or gift voucher request. Our concierge confirms suite availability within 30 minutes.",
+    timeSlots: [
+      "Morning · 10:00 AM – 12:30 PM",
+      "Afternoon · 1:00 PM – 4:00 PM",
+      "Evening · 4:30 PM – 7:30 PM",
+    ],
+    enquiryTypes: [
+      { value: "ritual", label: "Single Ritual" },
+      { value: "package", label: "Day Package" },
+      { value: "voucher", label: "Gift Voucher" },
+    ],
+    submitLabel: "Confirm Enquiry",
+    whatsappSubmitLabel: "Send via WhatsApp",
   },
   contact: {
     eyebrow: "Visit the Sanctuary",
@@ -549,7 +775,10 @@ export const siteConfig: SiteConfig = {
       { label: "Instagram", href: "https://instagram.com" },
       // Replace with your own WhatsApp number in international format (no + or spaces)
       { label: "WhatsApp Concierge", href: "https://wa.me/910000000000" },
-      { label: "Google Maps", href: "https://www.google.com/maps/search/?api=1&query=Indiranagar+100+Feet+Road+Bengaluru" },
+      {
+        label: "Google Maps",
+        href: "https://www.google.com/maps/search/?api=1&query=Indiranagar+100+Feet+Road+Bengaluru",
+      },
     ],
     copyrightOwner: "Prana & Mist Sanctuary",
     legalNote: "All prices inclusive of herbal tea service. Taxes as applicable.",

@@ -12,7 +12,6 @@ const config: Config = {
       fontFamily: {
         serif: ["var(--font-instrument)", "Georgia", "serif"],
         sans: ["var(--font-manrope)", "system-ui", "sans-serif"],
-        mono: ["var(--font-plex-mono)", "ui-monospace", "monospace"],
       },
       colors: {
         sanctuary: {

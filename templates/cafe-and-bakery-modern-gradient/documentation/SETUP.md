@@ -29,11 +29,17 @@ All copy, prices (INR), WhatsApp settings, Google Maps embed, colour palettes, o
 - `seo` — page `<title>`, meta description, canonical URL, Open Graph image, and keywords.
 - `theme` — `defaultMode` (`"light"` or `"dark"`), mode button labels, and hex colour tokens for both Morning Oven (light) and Roastery Night (dark) modes.
 - `contact` — `whatsappNumber` (with country code, no `+` or spaces, e.g. `"919820411890"`), default WhatsApp greeting, address, opening hours, `googleMapsEmbedUrl`, and `googleMapsDirectionsUrl`.
-- `hero` & `marqueeBakes` — hero headline, gradient highlight phrase, live oven clock tile, roastery roast tile, and scrolling oven-drop marquee items.
+- `hero` & `marqueeBakes` — hero headline, gradient highlight phrase, hero photography, and scrolling oven-drop marquee items.
+- `trustStrip` — single-row roastery badges and guest rating highlights.
 - `freshBakesSection` — today's oven pulls with batch status (`"Warm Out of Oven"`, `"Cooling on Rack"`, `"Next Oven Pull"`), tray availability, weight, eggless flags, and prices.
 - `menuSection` — categories, INR pricing, photos, dietary tags (`eggless`, `vegan`), and `bestseller` badges.
+- `processSection` — four numbered craft steps from fermentation to counter pickup.
 - `whatsappOrder` — pickup windows, local delivery fee note, and GST note.
-- `instagramSection` — `@handle` posts, captions, likes, and profile URL.
+- `gallerySection` — bakehouse photography mosaic with accessible keyboard lightbox and `@handle` link.
+- `testimonialsSection` — guest review slider quotes and neighbourhood regulars.
+- `pricingSection` — curated pastry boxes and coffee subscriptions with Single Order / Monthly Club INR pricing.
+- `faqSection` — expandable FAQ items covering allergens, eggless trays, catering lead times, and delivery.
+- `visitAndEnquiry` — final CTA band and catering / custom cake enquiry options.
 
 ## 3. Replace Images in `public/images/`
 
@@ -41,7 +47,6 @@ Place your own photographs inside `source-code/public/images/` and update their 
 - `hero-bakery.jpg`
 - `bake-sourdough.jpg`
 - `bake-pastry.jpg`
-- `coffee-pourover.svg` (or replace with `.jpg`/`.webp`)
 - `menu-tartine.jpg`
 - `cafe-interior.jpg`
 

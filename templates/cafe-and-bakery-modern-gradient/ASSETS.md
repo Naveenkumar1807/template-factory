@@ -3,30 +3,30 @@
 Every font, icon set, library, and visual asset bundled in or loaded by `cafe-and-bakery-modern-gradient` permits commercial distribution and client deployment under its stated licence.
 
 ## Frameworks & Libraries
-| Asset | Version / Source | Licence |
-|---|---|---|
-| Next.js | `^15.3.3` (`npm`) | MIT License |
-| React & React DOM | `^19.0.0` (`npm`) | MIT License |
-| TypeScript | `^5.7.3` (`npm`) | Apache-2.0 License |
-| Tailwind CSS | `^3.4.17` (`npm`) | MIT License |
-| Lucide React (`lucide-react`) | `^0.475.0` (`npm`) | ISC License |
+| Asset | Version / Source | Licence | URL |
+|---|---|---|---|
+| Next.js | `^15.3.3` (`npm`) | MIT License | https://nextjs.org |
+| React & React DOM | `^19.0.0` (`npm`) | MIT License | https://react.dev |
+| TypeScript | `^5.7.3` (`npm`) | Apache-2.0 License | https://www.typescriptlang.org |
+| Tailwind CSS | `^3.4.17` (`npm`) | MIT License | https://tailwindcss.com |
+| Lucide React (`lucide-react`) | `^0.475.0` (`npm`) | ISC License | https://lucide.dev |
+| Lenis (`lenis`) | `^1.3.30` (`npm`) | MIT License | https://lenis.darkroom.engineering |
 
 ## Typography (Google Fonts via CSS `@import`)
-| Font Family | Role | Licence |
-|---|---|---|
-| Playfair Display | Display serif headlines | SIL Open Font License 1.1 (OFL) |
-| Karla | Body & UI sans-serif | SIL Open Font License 1.1 (OFL) |
-| JetBrains Mono | Timestamps, gram weights & INR prices | SIL Open Font License 1.1 (OFL) |
+| Font Family | Role | Licence | URL |
+|---|---|---|---|
+| Playfair Display | Display serif headlines | SIL Open Font License 1.1 (OFL) | https://fonts.google.com/specimen/Playfair+Display |
+| Karla | Body & UI sans-serif | SIL Open Font License 1.1 (OFL) | https://fonts.google.com/specimen/Karla |
 
-## Images & Illustrations (`source-code/public/images/`)
+## Images & Original Vector Marks (`source-code/public/images/` & inline SVG)
 | File | Origin | Commercial Resale Status |
 |---|---|---|
-| `hero-bakery.jpg` | AI-generated bespoke editorial bakery photograph (`generate_image`) | Original generated asset included with template |
-| `bake-sourdough.jpg` | AI-generated bespoke sourdough boule photograph (`generate_image`) | Original generated asset included with template |
-| `bake-pastry.jpg` | AI-generated bespoke cardamom viennoiserie & babka photograph (`generate_image`) | Original generated asset included with template |
-| `menu-tartine.jpg` | AI-generated bespoke sourdough tartine photograph (`generate_image`) | Original generated asset included with template |
-| `cafe-interior.jpg` | AI-generated bespoke sunlit cafe counter photograph (`generate_image`) | Original generated asset included with template |
-| `coffee-pourover.svg` | Original vector illustration authored for this template | Original work included with template (MIT/Buyer Licence) |
+| `hero-bakery.jpg` | Bespoke editorial bakery photograph (`image-generator`) | Original generated asset included with template |
+| `bake-sourdough.jpg` | Bespoke sourdough boule photograph (`image-generator`) | Original generated asset included with template |
+| `bake-pastry.jpg` | Bespoke cardamom viennoiserie & babka photograph (`image-generator`) | Original generated asset included with template |
+| `menu-tartine.jpg` | Bespoke sourdough tartine photograph (`image-generator`) | Original generated asset included with template |
+| `cafe-interior.jpg` | Bespoke sunlit cafe counter & pour-over bar photograph (`image-generator`) | Original generated asset included with template |
+| Brand Loaf Emblem (`Navbar.tsx`) | Original inline SVG mark authored for this template | Original work included with template (MIT / Buyer Licence) |
 
 ## External Runtime Embeds
 - **Google Maps Embed (`<iframe>`)**: Configured via `siteConfig.contact.googleMapsEmbedUrl` in `site.config.ts`; subject to Google Maps Platform Terms of Service in production.

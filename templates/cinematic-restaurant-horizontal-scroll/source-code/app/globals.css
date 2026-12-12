@@ -1,64 +1,93 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@0,9..144,0..100,400;0,9..144,0..100,600;0,9..144,0..100,700;1,9..144,0..100,400&family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@0,9..144,0..100,400;0,9..144,0..100,500;0,9..144,0..100,600;0,9..144,0..100,700;1,9..144,0..100,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Fallback CSS variables (overridden dynamically from site.config.ts in app/layout.tsx) */
 :root {
-  --font-fraunces: "Fraunces", Georgia, serif;
-  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --bg-canvas: #F6F2EB;
+  --bg-surface: #EDE6DA;
+  --bg-card: #FFFFFF;
+  --text-primary: #171411;
+  --text-muted: #5C5349;
+  --border-color: #DCD3C5;
+  --accent: #D96B27;
+  --accent-hover: #BF5718;
+  --accent-text: #B84F13;
+  --accent-contrast: #0B0A09;
+}
+
+.dark {
+  --bg-canvas: #0B0A09;
+  --bg-surface: #141210;
+  --bg-card: #1C1815;
+  --text-primary: #F5F0E8;
+  --text-muted: #ACA399;
+  --border-color: #2D2722;
+  --accent: #D96B27;
+  --accent-hover: #EB7B35;
+  --accent-text: #EA7F3C;
+  --accent-contrast: #0B0A09;
 }
 
 @layer base {
   html {
-    background-color: #0C0A09;
-    color: #F5EFE6;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
   }
 
   body {
-    background-color: #0C0A09;
-    color: #F5EFE6;
-    font-family: var(--font-inter);
-    overflow-x: hidden;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background-color: #E85D2A;
-    color: #0C0A09;
+    background-color: var(--accent);
+    color: var(--accent-contrast);
   }
 }
 
 .font-display {
-  font-family: var(--font-fraunces);
+  font-family: var(--font-display);
   font-variation-settings: "opsz" 72, "SOFT" 40;
 }
 
-.ember-glow {
-  background: radial-gradient(60% 55% at 50% 45%, rgba(232, 93, 42, 0.24) 0%, rgba(201, 162, 39, 0.09) 45%, transparent 75%);
+.ember-radial {
+  background: radial-gradient(
+    60% 55% at 50% 45%,
+    rgba(217, 107, 39, 0.22) 0%,
+    rgba(217, 107, 39, 0.06) 45%,
+    transparent 75%
+  );
 }
 
 .btn-ember {
-  background-image: linear-gradient(125deg, #E85D2A 0%, #EE7C34 52%, #C9A227 100%);
-  color: #0C0A09;
-  box-shadow: 0 10px 32px -8px rgba(232, 93, 42, 0.45);
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: 0 10px 28px -8px rgba(217, 107, 39, 0.42);
 }
 
 .btn-ember:hover {
-  box-shadow: 0 14px 40px -6px rgba(201, 162, 39, 0.5);
+  background-color: var(--accent-hover);
+  box-shadow: 0 14px 36px -6px rgba(217, 107, 39, 0.5);
 }
 
-.btn-ghost-warm {
-  background-color: rgba(20, 17, 15, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(245, 239, 230, 0.22);
-  color: #F5EFE6;
+/* Hide scrollbars cleanly for horizontal touch rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
-
-.btn-ghost-warm:hover {
-  border-color: #E85D2A;
-  color: #F5EFE6;
-  background-color: rgba(232, 93, 42, 0.14);
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @keyframes emberMarquee {
@@ -71,18 +100,28 @@
 }
 
 .animate-ember-marquee {
-  animation: emberMarquee 24s linear infinite;
+  animation: emberMarquee 28s linear infinite;
 }
 
 @keyframes heroSlowZoom {
   0% {
-    transform: scale(1.14);
+    transform: scale(1.08);
   }
   100% {
-    transform: scale(1.0);
+    transform: scale(1);
   }
 }
 
 .animate-hero-zoom {
   animation: heroSlowZoom 14s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ember-marquee,
+  .animate-hero-zoom {
+    animation: none;
+  }
 }

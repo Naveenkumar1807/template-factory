@@ -1,18 +1,20 @@
-@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
+  --font-display: "Bodoni Moda", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --bg-canvas: #F9F6F2;
   --bg-surface: #F1ECE4;
   --bg-card: #FFFFFF;
   --text-primary: #1A1617;
   --text-muted: #6B605C;
   --border-color: #DFD5C8;
-  --accent-primary: #9A6430;
-  --accent-secondary: #992B2B;
+  --accent-primary: #9E6B38;
+  --accent-ink: #FFFFFF;
 }
 
 .dark {
@@ -23,7 +25,7 @@
   --text-muted: #A89C96;
   --border-color: #2E2528;
   --accent-primary: #D4A373;
-  --accent-secondary: #A63A3A;
+  --accent-ink: #0D0B0C;
 }
 
 html {
@@ -37,29 +39,18 @@ body {
   overflow-x: hidden;
 }
 
-/* Signature scroll-linked reveal */
-.reveal-base {
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+/* Hide scrollbars cleanly for mobile horizontal collection slider */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
-
-.reveal-base.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .reveal-base {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 }
 

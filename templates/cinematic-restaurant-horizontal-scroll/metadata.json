@@ -1,0 +1,12 @@
+{
+  "product_id": "P003-HS",
+  "name": "EMBER — Cinematic Fire Kitchen (Horizontal Scroll)",
+  "slug": "cinematic-restaurant-horizontal-scroll",
+  "category": "Food & Drink",
+  "design_style": "Dark / Cinematic",
+  "target_market": "India",
+  "version": "1.1.0",
+  "suggested_price_inr": 1799,
+  "suggested_price_usd": 24,
+  "status": "READY_FOR_REVIEW"
+}

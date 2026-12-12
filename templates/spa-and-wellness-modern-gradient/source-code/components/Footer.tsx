@@ -5,20 +5,23 @@ export function Footer() {
   const { brand, footer, navigation, contact } = siteConfig;
 
   return (
-    <footer className="bg-[var(--color-footer-bg)] py-14 sm:py-16">
+    <footer
+      id="site-footer"
+      className="bg-[var(--color-footer-bg)] py-16 sm:py-20"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="grid gap-10 border-b hairline pb-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <p className="font-serif text-4xl font-normal tracking-tight text-[var(--color-text)] sm:text-5xl">
               {brand.shortName}
             </p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--color-muted)]">
+            <p className="mt-3 max-w-sm text-base leading-relaxed text-[var(--color-muted)]">
               {footer.description}
             </p>
           </div>
 
           <div className="md:col-span-2">
-            <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--color-primary)]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-accent)]">
               {footer.quickLinksTitle}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[var(--color-muted)]">
@@ -36,7 +39,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--color-primary)]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-accent)]">
               {footer.hoursTitle}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[var(--color-muted)]">
@@ -52,7 +55,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-2">
-            <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--color-primary)]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-accent)]">
               {footer.connectTitle}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[var(--color-muted)]">
@@ -73,7 +76,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col justify-between gap-3 font-mono text-xs tracking-[0.08em] text-[var(--color-muted)] sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col justify-between gap-3 text-xs tracking-[0.04em] text-[var(--color-muted)] sm:flex-row sm:items-center">
           <p>
             &copy; {new Date().getFullYear()} {footer.copyrightOwner}
           </p>

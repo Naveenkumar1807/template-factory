@@ -20,14 +20,14 @@
   ],
   "slug": "dental-clinic-colourful",
   "design_dna": {
-    "layout": "editorial magazine",
-    "typography": "DM Serif Display + Figtree + IBM Plex Mono",
-    "palette": "Jaipur Ceramic Glaze, Malabar Sea-Glass & Turmeric Citrus (Morning Clinic Light Default: porcelain cream #FBF9F5, warm chalk #F2EFE8, enamel white #FFFFFF, deep indigo ink #141B2D, slate charcoal #4A5568, Malabar teal #0D9488, Jaipur coral #E85D4A, citrus amber #D97706, ceramic cobalt #3B5BDB; Evening Clinic Dark Mode: ceramic midnight #0D131F, slate surface #151E2E, porcelain night #1C273B, enamel mist #F4F6FA, cool mist #9FB0C7, sea-glass mint #2DD4BF, coral rose #FB7185, citrus gold #FBBF24, cobalt sky #60A5FA)",
+    "layout": "editorial studio",
+    "typography": "DM Serif Display + Figtree",
+    "palette": "Malabar Sea-Glass Teal & Porcelain Ceramic (Morning Clinic Light Default: porcelain cream #FBF9F5, warm chalk #F2EFE8, enamel white #FFFFFF, deep indigo ink #141B2D, slate charcoal #4A5568, Malabar sea-glass teal #0D9488; Evening Clinic Dark Mode: ceramic midnight #0D131F, slate surface #151E2E, porcelain night #1C273B, enamel mist #F4F6FA, cool mist #9FB0C7, sea-glass mint #2DD4BF)",
     "signature_interaction": "scroll-linked reveal",
     "reason": [
-      "An editorial magazine layout pairs wide architectural clinical spreads with a numbered INR tariff ledger and asymmetric doctor spotlights, avoiding generic 50/50 split cards and repetitive equal-card grids.",
-      "DM Serif Display brings warm clinical authority while Figtree keeps treatment specs and patient guidance effortlessly readable, complemented by IBM Plex Mono for INR fee ranges, DCI codes, and session slots.",
-      "Jaipur Ceramic Glaze, Malabar Sea-Glass & Turmeric Citrus delivers a joyful, hygienic, high-contrast colourful clinic aesthetic in both Morning (light) and Evening (dark) modes."
+      "An editorial studio layout pairs a full-bleed atmospheric clinic stage with generous whitespace, large rounded clinical photography, typographic specialist profiles, and transparent INR plans.",
+      "DM Serif Display brings warm clinical authority while Figtree keeps treatment details, pricing, and patient guidance effortlessly readable across desktop and mobile without tiny monospace labels.",
+      "Malabar Sea-Glass Teal paired with porcelain cream and midnight ceramic neutrals creates a calm, hygienic, high-contrast studio palette in both Morning (light) and Evening (dark) modes."
     ]
   }
 }

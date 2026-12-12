@@ -21,13 +21,13 @@
   "slug": "car-wash-auto-garage-colourful",
   "design_dna": {
     "layout": "split-screen storytelling",
-    "typography": "Outfit + Manrope + IBM Plex Mono",
-    "palette": "Studio Alabaster & Pit-Lane Colour (Studio Daylight: alabaster #FAF9F6, warm pearl #F2F0EB, pure white #FFFFFF, deep graphite #12151C, corsa coral #F04E23, cobalt blue #1D4ED8, aqua foam #0EA5E9, caliper amber #D97706; Garage After-Hours dark mode: deep asphalt #0B0E14, bay slate #131822, charcoal card #1A202E, headlamp white #F5F7FA)",
+    "typography": "Outfit + Manrope",
+    "palette": "Corsa Coral & Studio Alabaster / Deep Asphalt (Light: alabaster #FAF9F6, warm pearl #F2F0EB, pure white #FFFFFF, deep graphite #12151C, corsa coral #F04E23; Dark: deep asphalt #0B0E14, bay slate #131822, charcoal card #1A202E, headlamp white #F5F7FA, corsa coral #FF6B42)",
     "signature_interaction": "marquee",
     "reason": [
-      "Asymmetric 5/7 full-bleed split-screen hero and split comparison bays let crisp automotive photography lead while keeping booking and pricing effortlessly readable.",
-      "Outfit display headings paired with Manrope body copy and IBM Plex Mono tabular INR rates deliver clean, human studio clarity without blocky wireframe clutter.",
-      "Studio Alabaster & Pit-Lane Colour balances vibrant corsa coral, cobalt blue, aqua foam, and caliper amber accents across calm surfaces in both light and dark modes."
+      "Asymmetric split-screen storytelling pairs atmospheric automotive photography with effortless booking, process, and rate-card clarity.",
+      "Outfit display headings paired with Manrope body copy (and tabular numerals for INR pricing) deliver crisp studio readability with a strict two-font system.",
+      "Corsa Coral (#F04E23 / #FF6B42) serves as the single energetic studio accent against calm Studio Alabaster light and Deep Asphalt dark surfaces."
     ]
   }
 }

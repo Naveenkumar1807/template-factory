@@ -12,7 +12,6 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "monospace"],
       },
       colors: {
         obsidian: "var(--bg-canvas)",
@@ -22,7 +21,7 @@ const config: Config = {
         ash: "var(--text-muted)",
         hairline: "var(--border-color)",
         brass: "var(--accent-primary)",
-        garnet: "var(--accent-secondary)",
+        brassInk: "var(--accent-ink)",
       },
     },
   },

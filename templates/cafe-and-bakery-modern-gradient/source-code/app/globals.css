@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Karla:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -7,7 +7,6 @@
 :root {
   --font-display: "Playfair Display", Georgia, serif;
   --font-sans: "Karla", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --color-canvas: #fbf8f3;
   --color-surface: #f4ede2;
   --color-card: #ffffff;
@@ -15,9 +14,7 @@
   --color-muted: #65534a;
   --color-border: #e6dacb;
   --color-jaggery: #d97724;
-  --color-cinnamon: #c84b31;
-  --color-roseberry: #b83b5e;
-  --color-pistachio: #1e7a56;
+  --color-jaggery-deep: #a94f12;
 }
 
 html.dark {
@@ -28,28 +25,24 @@ html.dark {
   --color-muted: #bfaea2;
   --color-border: #382921;
   --color-jaggery: #f59e42;
-  --color-cinnamon: #f26b5b;
-  --color-roseberry: #e85d88;
-  --color-pistachio: #4ade80;
-}
-
-html {
-  scroll-behavior: smooth;
+  --color-jaggery-deep: #d97724;
 }
 
 body {
   background-color: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
 .gradient-text-warm {
   background-image: linear-gradient(
     120deg,
-    var(--color-jaggery) 0%,
-    var(--color-cinnamon) 52%,
-    var(--color-roseberry) 100%
+    #f6b468 0%,
+    var(--color-jaggery) 52%,
+    var(--color-jaggery-deep) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -58,25 +51,24 @@ body {
 
 .gradient-bg-warm {
   background-image: linear-gradient(
-    125deg,
+    130deg,
     var(--color-jaggery) 0%,
-    var(--color-cinnamon) 55%,
-    var(--color-roseberry) 100%
+    var(--color-jaggery-deep) 100%
   );
 }
 
 .mesh-aura-light {
   background-image:
-    radial-gradient(at 15% 20%, rgba(217, 119, 36, 0.16) 0px, transparent 52%),
-    radial-gradient(at 85% 15%, rgba(184, 59, 94, 0.14) 0px, transparent 48%),
-    radial-gradient(at 60% 85%, rgba(200, 75, 49, 0.12) 0px, transparent 50%);
+    radial-gradient(at 15% 20%, rgba(217, 119, 36, 0.14) 0px, transparent 54%),
+    radial-gradient(at 85% 18%, rgba(169, 79, 18, 0.1) 0px, transparent 50%),
+    radial-gradient(at 55% 85%, rgba(217, 119, 36, 0.08) 0px, transparent 52%);
 }
 
 html.dark .mesh-aura-light {
   background-image:
-    radial-gradient(at 15% 20%, rgba(245, 158, 66, 0.18) 0px, transparent 54%),
-    radial-gradient(at 85% 15%, rgba(232, 93, 136, 0.16) 0px, transparent 50%),
-    radial-gradient(at 60% 85%, rgba(242, 107, 91, 0.14) 0px, transparent 52%);
+    radial-gradient(at 15% 20%, rgba(245, 158, 66, 0.16) 0px, transparent 56%),
+    radial-gradient(at 85% 18%, rgba(217, 119, 36, 0.12) 0px, transparent 52%),
+    radial-gradient(at 55% 85%, rgba(245, 158, 66, 0.09) 0px, transparent 54%);
 }
 
 @keyframes marquee-scroll {
@@ -91,7 +83,7 @@ html.dark .mesh-aura-light {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 36s linear infinite;
 }
 
 .marquee-wrapper:hover .animate-marquee,
@@ -99,11 +91,17 @@ html.dark .mesh-aura-light {
   animation-play-state: paused;
 }
 
+/* Hide scrollbars cleanly for mobile horizontal slider */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee {
     animation: none;
-  }
-  html {
-    scroll-behavior: auto;
   }
 }

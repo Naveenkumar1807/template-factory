@@ -12,7 +12,6 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "monospace"],
       },
       colors: {
         canvas: "var(--bg-canvas)",
@@ -21,11 +20,10 @@ const config: Config = {
         ink: "var(--text-primary)",
         muted: "var(--text-muted)",
         hairline: "var(--border-color)",
-        terracotta: "var(--accent-terracotta)",
-        saffron: "var(--accent-saffron)",
-        kokum: "var(--accent-kokum)",
-        cobalt: "var(--accent-cobalt)",
-        jade: "var(--accent-jade)",
+        accent: "var(--accent)",
+        "accent-hover": "var(--accent-hover)",
+        "accent-soft": "var(--accent-soft)",
+        veg: "var(--dietary-veg)",
       },
     },
   },

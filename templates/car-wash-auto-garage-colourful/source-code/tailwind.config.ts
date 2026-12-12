@@ -12,7 +12,6 @@ const config: Config = {
       fontFamily: {
         display: ["var(--font-display)", "sans-serif"],
         sans: ["var(--font-sans)", "sans-serif"],
-        mono: ["var(--font-mono)", "monospace"],
       },
       colors: {
         canvas: "var(--bg-canvas)",
@@ -22,9 +21,6 @@ const config: Config = {
         muted: "var(--text-muted)",
         line: "var(--border-color)",
         coral: "var(--accent-primary)",
-        cobalt: "var(--accent-secondary)",
-        amber: "var(--accent-amber)",
-        aqua: "var(--accent-cyan)",
       },
       keyframes: {
         "marquee-left": {
@@ -33,7 +29,7 @@ const config: Config = {
         },
       },
       animation: {
-        "marquee-left": "marquee-left 38s linear infinite",
+        "marquee-left": "marquee-left 36s linear infinite",
       },
     },
   },

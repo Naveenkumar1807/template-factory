@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Sparkles, X, ChevronRight } from "lucide-react";
+import { Check, ChevronRight, Copy, Sparkles, X } from "lucide-react";
 import { siteConfig } from "@/site.config";
+import { useToast } from "./Toast";
 
 export function OffersBanner() {
+  const { showToast } = useToast();
   const [dismissed, setDismissed] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
@@ -19,24 +21,24 @@ export function OffersBanner() {
   const handleCopy = async (code: string) => {
     try {
       await navigator.clipboard.writeText(code);
-      setCopiedCode(code);
-      setTimeout(() => setCopiedCode(null), 2000);
     } catch {
-      setCopiedCode(code);
-      setTimeout(() => setCopiedCode(null), 2000);
+      // Clipboard fallback ignored
     }
+    setCopiedCode(code);
+    showToast(`Promo code ${code} copied — apply it in your basket!`, "info");
+    setTimeout(() => setCopiedCode(null), 2000);
   };
 
   return (
     <div
       role="region"
       aria-label="Current kitchen offers"
-      className="relative z-40 border-b border-hairline bg-crimson text-white"
+      className="relative z-40 bg-crimson text-white"
     >
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
-        <div className="flex min-w-0 flex-1 items-center gap-2.5 text-xs sm:text-sm">
-          <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-200" aria-hidden="true" />
-          <p className="truncate font-medium tracking-tight">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5 text-sm">
+          <Sparkles className="h-4 w-4 shrink-0 text-amber-200" aria-hidden="true" />
+          <p className="truncate font-medium">
             <span>{currentOffer.headline}</span>
             <span className="hidden md:inline text-white/85">
               {" "}
@@ -45,21 +47,21 @@ export function OffersBanner() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => handleCopy(currentOffer.code)}
-            className="inline-flex items-center gap-1.5 border border-white/40 bg-black/15 px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-wider text-white transition hover:bg-black/30 focus:outline-none focus:ring-2 focus:ring-white/60"
+            className="inline-flex items-center gap-1.5 rounded-full bg-black/20 px-3 py-1 text-xs font-semibold tracking-wider text-white transition hover:bg-black/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
             aria-label={`Copy promo code ${currentOffer.code}`}
           >
             {copiedCode === currentOffer.code ? (
               <>
-                <Check className="h-3 w-3" aria-hidden="true" />
-                <span>COPIED</span>
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Copied</span>
               </>
             ) : (
               <>
-                <Copy className="h-3 w-3" aria-hidden="true" />
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{currentOffer.code}</span>
               </>
             )}
@@ -69,21 +71,21 @@ export function OffersBanner() {
             <button
               type="button"
               onClick={() => setActiveIndex((i) => (i + 1) % offers.length)}
-              className="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[11px] font-medium text-white/90 underline-offset-2 hover:text-white hover:underline focus:outline-none"
+              className="inline-flex items-center gap-0.5 rounded-md px-2 py-1 text-xs font-medium text-white/90 transition hover:bg-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
               aria-label="Next kitchen offer"
             >
               <span>Next</span>
-              <ChevronRight className="h-3 w-3" aria-hidden="true" />
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           )}
 
           <button
             type="button"
             onClick={() => setDismissed(true)}
-            className="p-1 text-white/80 transition hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
+            className="rounded-md p-1 text-white/80 transition hover:bg-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
             aria-label="Dismiss offers banner"
           >
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       </div>

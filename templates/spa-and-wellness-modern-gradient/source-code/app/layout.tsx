@@ -3,6 +3,9 @@ import Script from "next/script";
 import type { ReactNode } from "react";
 import { siteConfig } from "@/site.config";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { ToastProvider } from "@/components/ToastProvider";
+import { EnquiryProvider } from "@/components/EnquiryProvider";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -62,7 +65,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to content
         </a>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <ToastProvider>
+            <EnquiryProvider>
+              <SmoothScroll />
+              {children}
+            </EnquiryProvider>
+          </ToastProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

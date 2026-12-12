@@ -5,37 +5,40 @@
 - **Product:** `P003` — Restaurant / Fine Dining (`Colourful`, India market)
 - **Brand Concept:** *Zaffran & Clay* — Modern Indian Coastal & Wood-Fire Fine Dining on 100 Feet Road, Indiranagar, Bengaluru (`INR` pricing).
 - **Design DNA:**
-  - **Layout:** Asymmetric Swiss grid (`12-column` composition with varied proportions per band)
-  - **Typography:** `Fraunces` (display serif), `DM Sans` (body/UI), `JetBrains Mono` (tabular INR pricing, course indices, spice meters)
-  - **Palette:** *Chettinad Terracotta & Malabar Saffron* — Sunlit Limestone `#FBF7F0` Daylight Courtyard mode and Malabar Peppercorn `#120D0B` Candlelit Dark mode with Kashmiri Terracotta (`#D9482B`), Malabar Saffron (`#E59A1A`), Goan Kokum Plum (`#8B2252`), Ceramic Cobalt (`#1E5B8C`), and Curry-Leaf Jade (`#1B7A56`) accents.
-  - **Signature Interaction:** Scroll-linked `parallax` on the Hero Video Stage (`prefers-reduced-motion` aware).
-- **Implemented Files (`source-code/`):**
-  - `site.config.ts` — Single configuration source of truth for brand details, theme palettes, hero video/cinema scenes, 4 Chef's Specials, 19 Veg & Non-Veg menu items, 7-Course Tasting Menu, craft story highlights, reservation slots/zones, WhatsApp concierge number/message, Google Maps embed URL, and SEO metadata.
-  - `app/layout.tsx` & `app/globals.css` — Loads Google Fonts via CSS `@import` (safe for offline builds), injects dynamic light/dark CSS variables from `site.config.ts`, flash-free theme persistence script, Open Graph metadata, and `Restaurant` JSON-LD schema.
-  - `app/page.tsx` & `components/`:
-    - `Navbar.tsx` + `ThemeToggle.tsx` (original geometric Chettinad tile SVG emblem + mobile menu + Daylight/Candlelit toggle)
-    - `HeroVideoStage.tsx` (native `<video>` support when `hero.videoSrc` is set, plus interactive 3-scene Ken Burns Culinary Cinema Reel with Play/Pause and scene buttons)
-    - `ChefsSpecials.tsx` (staggered 7/5 & 5/7 asymmetric showcases with region tags, Veg/Non-Veg markers, spice level, pairing notes, and INR prices)
-    - `MenuSection.tsx` (Veg / Non-Veg / All dietary tabs, course filter tabs, and 7-Course Chef's Table sidebar)
-    - `StoryBento.tsx` (asymmetric 7/5 kitchen & private courtyard showcase)
-    - `ReservationSection.tsx` (date, time slot, party size, seating zone, dietary preference, guest details, instant reference confirmation, and one-click WhatsApp dispatch)
-    - `LocationSection.tsx` (responsive Google Maps `<iframe>` embed, hours, landmark/valet notes, contact links)
-    - `WhatsAppButton.tsx` & `Footer.tsx`
+  - **Layout:** Asymmetric Swiss grid (`12-column` composition with varied proportions, generous `80px–112px` section breathing room, large `rounded-3xl` editorial imagery)
+  - **Typography:** 2 fonts max — `Fraunces` (display serif) and `DM Sans` (body copy, navigation, UI controls, and `tabular-nums` INR pricing; all monospace labels removed)
+  - **Palette:** Unified Kashmiri Terracotta (`#D9482B` Light Courtyard / `#EE6D52` Candlelit Dark) paired with sunlit limestone (`#FBF7F0`, `#F3ECE0`, `#FFFFFF`) and peppercorn (`#120D0B`, `#1C1411`, `#261B17`) neutrals, plus clean dietary dot indicators
+  - **Signature Interaction:** Scroll-linked subtle `parallax` on the Hero Cinema Stage and Process Kitchen showcase, `Lenis` smooth scrolling (`SmoothScroll.tsx`), and `IntersectionObserver` scroll `Reveal` animations (all respecting `prefers-reduced-motion`)
+- **11-Section Landing Page Blueprint (`source-code/`):**
+  - `site.config.ts` — Single configuration source of truth for brand details, unified theme tokens, navigation, hero cinema reel scenes, trust strip awards, 4 Chef's Specials, 19 Veg & Non-Veg menu items, 7-Course Tasting progression, 4 culinary craft steps, gallery photos, guest testimonials, 3 INR tasting/private dining packages, 5 FAQs, reservation options, WhatsApp concierge settings, Google Maps embed URL, and SEO metadata.
+  - `app/layout.tsx` & `app/globals.css` — Loads Google Fonts (`Fraunces` + `DM Sans`) via CSS `@import` (safe for offline builds), injects dynamic light/dark CSS variables from `site.config.ts`, flash-free theme persistence script, Open Graph metadata, and `Restaurant` JSON-LD schema.
+  - `components/`:
+    1. `Navbar.tsx` + `ThemeToggle.tsx` (sticky blurred header, geometric Chettinad tile SVG mark, 5 links, Daylight/Candlelit toggle, Reserve Table CTA, accessible mobile drawer)
+    2. `HeroSection.tsx` (asymmetric editorial header with 1 big Fraunces display headline, 1 sub-line, 2 CTAs, zero index labels or stat boxes, plus full-width `rounded-3xl` cinema stage with `<video>` fallback, 3-scene reel controls, and scroll parallax)
+    3. `TrustStrip.tsx` (single row of 4 dining awards and critic ratings)
+    4. `ChefsSpecials.tsx` (asymmetric 7/5 & 5/7 dish showcases on desktop with large rounded photography + horizontal snap slider with prev/next controls on mobile)
+    5. `MenuSection.tsx` (All Plates / Veg / Non-Veg / Chef's Tasting tabs with clean dietary dot indicators, course filters, tabular INR pricing, and 7-Course Chef's Table sidebar)
+    6. `ProcessSection.tsx` (4 numbered culinary craft steps: Sourcing, Spice Grinding, Wood-Fire, Plating, alongside a parallax kitchen showcase)
+    7. `GalleryLightbox.tsx` (asymmetric photo mosaic with full keyboard-accessible lightbox: Escape, ArrowLeft/ArrowRight, focus restoration)
+    8. `TestimonialsSlider.tsx` (interactive guest & critic review slider with pagination dots and prev/next controls)
+    9. `PricingSection.tsx` (3 INR tasting & private dining packages with Vegetarian / Coastal Feast toggle and one-click prefill to reservation)
+    10. `FaqAccordion.tsx` (accessible dining & dietary FAQ accordion)
+    11. `ReservationAndMap.tsx` (validated table reservation form, inline field validation, `Toast.tsx` confirmation, WhatsApp dispatch, Indiranagar hours/address, and Google Maps `<iframe>` embed)
+    12. `Footer.tsx` (`#site-footer`) + footer-aware `WhatsAppButton.tsx` + `SmoothScroll.tsx` + `Reveal.tsx` + `RestaurantExperience.tsx`
 
 ## 2. What Was Tested
 
-Executed `bash scripts/check.sh restaurant-fine-dining-colourful`:
-- **`npm ci`:** PASSED (360 packages installed from cache)
+Executed inside `templates/restaurant-fine-dining-colourful/source-code/` using the pre-seeded `node_modules`:
 - **`npm run lint`:** PASSED (`No ESLint warnings or errors`)
-- **`npx tsc --noEmit`:** PASSED (0 TypeScript errors)
-- **`npm run build`:** PASSED (`/` static prerendered, `19.3 kB` route size, `122 kB` First Load JS)
-- **Secret scan:** PASSED (no `.env*` files or secrets found)
-- **Production server boot:** `npm run start` started cleanly and reported `Ready in 214ms` on `http://localhost:3000`.
+- **`npx tsc --noEmit`:** PASSED (`0` TypeScript errors)
+- **`npm run build`:** PASSED (`/` static prerendered, `35.1 kB` route size, `138 kB` First Load JS; `next@15.5.29`)
+- **Legacy token check:** Verified zero `font-mono`, `JetBrains`, `kokum`, `cobalt`, or `jade` references remain in `app/`, `components/`, or `tailwind.config.ts`.
+- **Lighthouse:** Not tested (no headless Chrome/Lighthouse run executed in this pass).
 
 ## 3. Known Limitations & Honest Gaps
 
-1. **No Automated Visual Verification or Preview Screenshots:** Access to `localhost:3000` was declined in the browser access prompt during the `browser` subagent run, and `chromium`/`playwright` binaries are not installed locally. As a result, live rendering across `1280px`, `768px`, and `360px` viewports was not visually inspected, interactive controls were not browser-tested, and `preview/cover.png`, `desktop.png`, `tablet.png`, and `mobile.png` were not generated.
-2. **`21st` MCP Unavailable:** `21st/find` was denied by tool permission, so all components were authored from scratch according to the Design DNA.
-3. **Hero Video Default Reel:** `ffmpeg` is not installed and VideoToolbox H.264 encoding failed inside the sandbox (`AVFoundationErrorDomain -11834`), so no `.mp4` binary is bundled in `public/videos/`. Instead, `HeroVideoStage.tsx` renders an interactive 3-scene Ken Burns Culinary Cinema Reel out of the box and automatically activates native `<video>` playback as soon as a buyer drops an `.mp4` into `public/videos/` and sets `hero.videoSrc` in `site.config.ts`.
-4. **Generated Image Count:** Five bespoke culinary & courtyard photographs were generated (`hero-tandoor-ember.jpg`, `hero-malabar-curry.jpg`, `hero-saffron-courtyard.jpg`, `special-malabar-prawns.jpg`, `special-beetroot-chaat.jpg`). A sixth image generation call (`Specials Dessert Photographer`) hit a model quota error (`HTTP 429 RESOURCE_EXHAUSTED`), so the 4 Chef's Specials reuse the two hero food plates alongside the two dedicated plate shots.
-5. **Runtime Network Dependencies:** Google Fonts (`Fraunces`, `DM Sans`, `JetBrains Mono`) and the Google Maps `<iframe>` require internet access in the visitor's browser. Table reservations generate a client-side confirmation reference and pre-filled WhatsApp URL without a backend database.
+1. **No Automated Visual Verification or Preview Screenshots:** Headless browser screenshots (`preview/cover.png`, `desktop.png`, `tablet.png`, `mobile.png`) and live viewport checks (`1280px`, `768px`, `360px`) were not executed in this upgrade pass.
+2. **`21st` MCP:** Components were authored directly to match the template's Asymmetric Swiss Grid Design DNA and pre-seeded package set (`lenis`, `lucide-react`).
+3. **Hero Video Default Reel:** `public/videos/` remains empty so the package stays lightweight; `HeroSection.tsx` plays the interactive 3-scene Ken Burns Cinema Reel out of the box and automatically activates native `<video>` playback when a buyer places an `.mp4` in `public/videos/` and sets `hero.videoSrc` in `site.config.ts`.
+4. **Image Reuse:** Five bespoke culinary & courtyard photographs (`hero-tandoor-ember.jpg`, `hero-malabar-curry.jpg`, `hero-saffron-courtyard.jpg`, `special-malabar-prawns.jpg`, `special-beetroot-chaat.jpg`) are bundled and shared across the Hero, Chef's Specials, Process, and Gallery sections.
+5. **Runtime Network Dependencies:** Google Fonts (`Fraunces`, `DM Sans`) and the Google Maps `<iframe>` require internet access in the visitor's browser. Table reservations generate a client-side confirmation reference, toast notification, and pre-filled WhatsApp URL without a backend database.

@@ -1,12 +1,14 @@
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { Footer } from "@/components/Footer";
-import { GiftVoucherSection } from "@/components/GiftVoucherSection";
-import { Hero } from "@/components/Hero";
-import { LocationSection } from "@/components/LocationSection";
+import { GalleryLightbox } from "@/components/GalleryLightbox";
+import { HeroSection } from "@/components/HeroSection";
+import { LocationAndEnquiry } from "@/components/LocationAndEnquiry";
 import { Navbar } from "@/components/Navbar";
-import { PackageCards } from "@/components/PackageCards";
-import { PhilosophySection } from "@/components/PhilosophySection";
-import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { PricingAndVouchers } from "@/components/PricingAndVouchers";
+import { ProcessSection } from "@/components/ProcessSection";
+import { TestimonialsSlider } from "@/components/TestimonialsSlider";
 import { TreatmentSlider } from "@/components/TreatmentSlider";
+import { TrustStrip } from "@/components/TrustStrip";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export default function HomePage() {
@@ -14,13 +16,15 @@ export default function HomePage() {
     <>
       <Navbar />
       <main id="main-content">
-        <Hero />
+        <HeroSection />
+        <TrustStrip />
         <TreatmentSlider />
-        <PackageCards />
-        <PhilosophySection />
-        <GiftVoucherSection />
-        <TestimonialsSection />
-        <LocationSection />
+        <ProcessSection />
+        <GalleryLightbox />
+        <TestimonialsSlider />
+        <PricingAndVouchers />
+        <FaqAccordion />
+        <LocationAndEnquiry />
       </main>
       <Footer />
       <WhatsAppButton />
