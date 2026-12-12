@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" fill="none">
+  <defs>
+    <linearGradient id="pondySky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DCEAF7"/>
+      <stop offset="55%" stop-color="#F9EED2"/>
+      <stop offset="100%" stop-color="#FBE7E2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" rx="28" fill="url(#pondySky)"/>
+  <!-- French quarter limewash villa -->
+  <rect x="130" y="180" width="540" height="260" rx="12" fill="#F9EED2"/>
+  <rect x="130" y="180" width="540" height="24" fill="#E28A78" opacity="0.75"/>
+  <!-- Wooden shuttered windows -->
+  <rect x="190" y="236" width="84" height="114" rx="42" fill="#DCECE4" stroke="#6E8E7E" stroke-width="4"/>
+  <rect x="358" y="236" width="84" height="114" rx="42" fill="#DCEAF7" stroke="#5A7A99" stroke-width="4"/>
+  <rect x="526" y="236" width="84" height="114" rx="42" fill="#DCECE4" stroke="#6E8E7E" stroke-width="4"/>
+  <!-- Bougainvillea splash -->
+  <circle cx="155" cy="188" r="36" fill="#E28A78" opacity="0.75"/>
+  <circle cx="195" cy="176" r="28" fill="#EAE3F6" opacity="0.85"/>
+  <circle cx="645" cy="194" r="34" fill="#E28A78" opacity="0.75"/>
+  <rect x="0" y="440" width="800" height="100" fill="#DCEAF7"/>
+</svg>

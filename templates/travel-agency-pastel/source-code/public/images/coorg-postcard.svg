@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" fill="none">
+  <defs>
+    <linearGradient id="coorgSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCECE4"/>
+      <stop offset="60%" stop-color="#F9EED2"/>
+      <stop offset="100%" stop-color="#FBE7E2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" rx="28" fill="url(#coorgSky)"/>
+  <circle cx="400" cy="180" r="64" fill="#FAF7F2" opacity="0.85"/>
+  <path d="M0 300 Q190 215 395 280 T800 265 L800 540 L0 540 Z" fill="#A6CDBB"/>
+  <path d="M0 375 Q240 315 510 385 T800 350 L800 540 L0 540 Z" fill="#7CA895"/>
+  <!-- Coffee estate bungalow -->
+  <g transform="translate(275 292)">
+    <polygon points="0,48 125,0 250,48" fill="#E28A78"/>
+    <rect x="24" y="48" width="202" height="72" rx="4" fill="#FAF7F2"/>
+    <rect x="52" y="68" width="42" height="52" rx="3" fill="#DCECE4"/>
+    <rect x="112" y="68" width="42" height="32" rx="3" fill="#DCEAF7"/>
+    <rect x="170" y="68" width="38" height="32" rx="3" fill="#DCEAF7"/>
+  </g>
+</svg>

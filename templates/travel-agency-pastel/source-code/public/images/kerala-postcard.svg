@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" fill="none">
+  <defs>
+    <linearGradient id="keralaSky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F9EED2"/>
+      <stop offset="55%" stop-color="#DCECE4"/>
+      <stop offset="100%" stop-color="#DCEAF7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" rx="28" fill="url(#keralaSky)"/>
+  <circle cx="170" cy="135" r="56" fill="#FBE7E2"/>
+  <circle cx="170" cy="135" r="36" fill="#E28A78" opacity="0.65"/>
+  <!-- Lagoon water -->
+  <rect x="0" y="330" width="800" height="210" fill="#BFDCD2"/>
+  <path d="M60 390 H320 M420 420 H710 M140 465 H540" stroke="#FAF7F2" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <!-- Distant palm ridge -->
+  <path d="M0 330 Q180 285 360 325 T800 315 L800 340 L0 340 Z" fill="#9BC3B2"/>
+  <!-- Coconut palms -->
+  <g stroke="#4E6E5D" stroke-width="5" stroke-linecap="round">
+    <path d="M635 330 Q620 220 585 150"/>
+    <path d="M585 150 Q535 130 505 162"/>
+    <path d="M585 150 Q555 105 520 112"/>
+    <path d="M585 150 Q625 112 662 136"/>
+    <path d="M585 150 Q638 148 656 188"/>
+  </g>
+  <!-- Kettuvallam houseboat -->
+  <g transform="translate(230 278)">
+    <path d="M18 74 L300 74 L274 96 L42 96 Z" fill="#C97A63"/>
+    <path d="M68 74 C76 22 224 22 232 74 Z" fill="#F9EED2" stroke="#8C624A" stroke-width="3"/>
+    <path d="M105 74 C112 34 188 34 195 74" fill="#FBE7E2" stroke="#8C624A" stroke-width="2"/>
+    <rect x="135" y="48" width="30" height="20" rx="4" fill="#DCEAF7"/>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" fill="none">
+  <defs>
+    <linearGradient id="udaipurSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBE7E2"/>
+      <stop offset="55%" stop-color="#EAE3F6"/>
+      <stop offset="100%" stop-color="#DCEAF7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" rx="28" fill="url(#udaipurSky)"/>
+  <circle cx="585" cy="145" r="48" fill="#F9EED2"/>
+  <!-- Aravalli hills -->
+  <path d="M0 325 Q160 245 310 305 T640 285 T800 315 L800 355 L0 355 Z" fill="#D4C7E8"/>
+  <!-- Lake Pichola -->
+  <rect x="0" y="345" width="800" height="195" fill="#C9DDF0"/>
+  <!-- Palace domes and jharokhas -->
+  <g transform="translate(185 215)">
+    <rect x="0" y="70" width="430" height="62" rx="6" fill="#FAF7F2"/>
+    <rect x="40" y="34" width="120" height="40" rx="4" fill="#FBE7E2"/>
+    <rect x="270" y="34" width="120" height="40" rx="4" fill="#FBE7E2"/>
+    <path d="M68 34 C68 6 132 6 132 34 Z" fill="#E28A78"/>
+    <path d="M298 34 C298 6 362 6 362 34 Z" fill="#E28A78"/>
+    <path d="M182 70 C182 22 248 22 248 70 Z" fill="#F9EED2"/>
+    <!-- Arches -->
+    <path d="M38 132 V102 C38 88 64 88 64 102 V132 Z" fill="#D8C4DC"/>
+    <path d="M96 132 V102 C96 88 122 88 122 102 V132 Z" fill="#D8C4DC"/>
+    <path d="M196 132 V98 C196 82 234 82 234 98 V132 Z" fill="#E28A78" opacity="0.75"/>
+    <path d="M308 132 V102 C308 88 334 88 334 102 V132 Z" fill="#D8C4DC"/>
+    <path d="M366 132 V102 C366 88 392 88 392 102 V132 Z" fill="#D8C4DC"/>
+  </g>
+  <path d="M220 400 H580 M280 438 H520" stroke="#FAF7F2" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+</svg>

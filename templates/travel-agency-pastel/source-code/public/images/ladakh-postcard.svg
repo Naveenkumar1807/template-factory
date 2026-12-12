@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" fill="none">
+  <defs>
+    <linearGradient id="ladakhSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C7DFF5"/>
+      <stop offset="65%" stop-color="#EAE3F6"/>
+      <stop offset="100%" stop-color="#FBE7E2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="540" rx="28" fill="url(#ladakhSky)"/>
+  <path d="M0 320 L150 180 L280 280 L430 140 L590 275 L720 190 L800 250 L800 370 L0 370 Z" fill="#B5A6CE"/>
+  <path d="M430 140 L488 205 L445 215 L430 188 L398 216 Z" fill="#FAF7F2"/>
+  <rect x="0" y="365" width="800" height="175" fill="#9BC3E4"/>
+  <path d="M90 420 H340 M430 455 H710" stroke="#FAF7F2" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <!-- Chorten silhouette -->
+  <g transform="translate(610 276)">
+    <rect x="12" y="54" width="66" height="36" fill="#FAF7F2"/>
+    <path d="M22 54 C22 24 68 24 68 54 Z" fill="#FBE7E2"/>
+    <polygon points="45,0 38,26 52,26" fill="#E28A78"/>
+  </g>
+</svg>

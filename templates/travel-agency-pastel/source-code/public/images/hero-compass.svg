@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBE7E2"/>
+      <stop offset="50%" stop-color="#F9EED2"/>
+      <stop offset="100%" stop-color="#DCEAF7"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="32" fill="url(#heroGrad)"/>
+  <circle cx="320" cy="235" r="148" fill="#FAF7F2" opacity="0.72" stroke="#E28A78" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="320" cy="235" r="96" fill="#DCECE4" opacity="0.65"/>
+  <!-- Stylized mountain + sun + wave emblem -->
+  <path d="M180 285 L265 185 L330 250 L395 170 L470 285 Z" fill="#A8BBD4"/>
+  <path d="M395 170 L426 218 L398 224 L388 205 L368 220 Z" fill="#FAF7F2"/>
+  <circle cx="242" cy="146" r="24" fill="#E28A78" opacity="0.8"/>
+  <path d="M195 308 Q255 292 320 308 T445 308" stroke="#5D8A7B" stroke-width="5" stroke-linecap="round"/>
+  <!-- Postage stamp notches -->
+  <rect x="466" y="42" width="124" height="64" rx="10" fill="#FAF7F2" stroke="#E28A78" stroke-width="1.5"/>
+  <text x="528" y="71" text-anchor="middle" font-family="monospace" font-size="12" fill="#B85442">AIR MAIL</text>
+  <text x="528" y="90" text-anchor="middle" font-family="monospace" font-size="11" fill="#5D6670">IN · PNQ</text>
+</svg>
