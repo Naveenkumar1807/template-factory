@@ -4,20 +4,22 @@ import { useEffect, useRef } from "react";
 
 /**
  * Signature cursor-follow interaction: tracks pointer coordinates to drive
- * the darkroom ambient gradient (--cursor-x / --cursor-y) and a subtle
- * viewfinder ring on fine-pointer devices.
+ * the Malabar Indigo ambient gradient (--cursor-x / --cursor-y) and a subtle
+ * viewfinder reticle on fine-pointer devices.
  */
 export function CursorSpotlight() {
   const ringRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const finePointer = window.matchMedia("(pointer: fine)").matches;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
     if (!finePointer || reducedMotion) return;
 
     let rafId = 0;
     let targetX = window.innerWidth * 0.5;
-    let targetY = window.innerHeight * 0.3;
+    let targetY = window.innerHeight * 0.25;
     let currentX = targetX;
     let currentY = targetY;
 
@@ -56,7 +58,7 @@ export function CursorSpotlight() {
       aria-hidden="true"
       className="cursor-ring-indicator pointer-events-none fixed left-0 top-0 z-50 hidden h-9 w-9 rounded-full border border-gallery-indigo/40 opacity-0 transition-opacity duration-300 md:block"
     >
-      <span className="absolute inset-2 rounded-full border border-gallery-amber/40" />
+      <span className="absolute inset-2.5 rounded-full border border-gallery-indigo/25" />
     </div>
   );
 }

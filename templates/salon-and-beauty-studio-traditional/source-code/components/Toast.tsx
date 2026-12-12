@@ -29,7 +29,7 @@ export function Toast({ toast, onDismiss }: ToastProps) {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-6 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6 z-50 max-w-sm w-[calc(100%-2rem)] rounded-2xl bg-ink text-canvas shadow-2xl px-5 py-4 flex items-start gap-3.5 transition-all duration-300"
+      className="fixed top-24 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6 z-50 max-w-sm w-[calc(100%-2rem)] rounded-2xl bg-ink text-canvas shadow-2xl px-5 py-4 flex items-start gap-3.5 transition-all duration-300"
     >
       <CheckCircle2 className="w-5 h-5 text-secondary shrink-0 mt-0.5" aria-hidden="true" />
       <div className="flex-1 min-w-0">

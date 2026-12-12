@@ -31,11 +31,17 @@ export function WhatsAppModal({ enquiry, onClose }: WhatsAppModalProps) {
   useEffect(() => {
     if (!enquiry) return;
     setCustomNote("");
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [enquiry, onClose]);
 
   if (!enquiry) return null;
@@ -63,47 +69,49 @@ export function WhatsAppModal({ enquiry, onClose }: WhatsAppModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="wa-modal-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full sm:max-w-lg bg-onyx border border-hairline text-ivory shadow-2xl p-6 sm:p-8 relative">
+      <div className="relative w-full rounded-t-3xl border border-hairline bg-onyx p-6 text-ivory shadow-2xl sm:max-w-lg sm:rounded-3xl sm:p-8">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close enquiry modal"
-          className="absolute top-5 right-5 p-2 border border-hairline text-ash hover:text-ivory hover:border-brass transition-colors"
+          className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-hairline text-ash transition-colors hover:border-brass hover:text-ivory"
         >
-          <X className="w-4 h-4" />
+          <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
-        <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.22em] uppercase text-brass mb-2">
-          <Sparkles className="w-3.5 h-3.5" />
+        <div className="mb-2 flex items-center gap-2 text-sm font-medium text-brass">
+          <Sparkles className="h-4 w-4" aria-hidden="true" />
           <span>Direct Atelier Concierge</span>
         </div>
 
         <h3
           id="wa-modal-title"
-          className="font-display text-2xl sm:text-3xl leading-tight pr-8"
+          className="pr-10 font-display text-2xl leading-tight sm:text-3xl"
         >
           {enquiry.title}
         </h3>
 
         {(enquiry.sku || enquiry.spec || enquiry.priceInr) && (
-          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-ash border-y border-hairline py-2.5">
-            {enquiry.sku && <span>SKU: {enquiry.sku}</span>}
+          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-y border-hairline py-3 text-sm text-ash tabular-nums">
+            {enquiry.sku && <span>Ref: {enquiry.sku}</span>}
             {enquiry.spec && <span>{enquiry.spec}</span>}
             {enquiry.priceInr && (
-              <span className="text-brass font-medium">{enquiry.priceInr}</span>
+              <span className="font-semibold text-brass">
+                {enquiry.priceInr}
+              </span>
             )}
           </div>
         )}
 
         <div className="mt-5 space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="block">
-              <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-ash mb-1.5">
+              <span className="mb-1.5 block text-sm font-medium text-ash">
                 Your Name (Optional)
               </span>
               <input
@@ -111,11 +119,11 @@ export function WhatsAppModal({ enquiry, onClose }: WhatsAppModalProps) {
                 value={clientName}
                 onChange={(e) => setClientName(e.target.value)}
                 placeholder="e.g. Ananya Deshmukh"
-                className="w-full bg-atelier border border-hairline px-3 py-2.5 text-sm text-ivory placeholder:text-ash/60 focus:border-brass focus:outline-none"
+                className="w-full rounded-xl border border-hairline bg-atelier px-3.5 py-2.5 text-sm text-ivory placeholder:text-ash/60 focus:border-brass focus:outline-none"
               />
             </label>
             <label className="block">
-              <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-ash mb-1.5">
+              <span className="mb-1.5 block text-sm font-medium text-ash">
                 City (Optional)
               </span>
               <input
@@ -123,16 +131,16 @@ export function WhatsAppModal({ enquiry, onClose }: WhatsAppModalProps) {
                 value={clientCity}
                 onChange={(e) => setClientCity(e.target.value)}
                 placeholder="e.g. Mumbai / Pune"
-                className="w-full bg-atelier border border-hairline px-3 py-2.5 text-sm text-ivory placeholder:text-ash/60 focus:border-brass focus:outline-none"
+                className="w-full rounded-xl border border-hairline bg-atelier px-3.5 py-2.5 text-sm text-ivory placeholder:text-ash/60 focus:border-brass focus:outline-none"
               />
             </label>
           </div>
 
           <div>
-            <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-ash mb-2">
+            <span className="mb-2 block text-sm font-medium text-ash">
               Consultation Preference
             </span>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
               {[
                 "Private Salon Viewing",
                 "Video Call Trial",
@@ -142,7 +150,7 @@ export function WhatsAppModal({ enquiry, onClose }: WhatsAppModalProps) {
                   key={option}
                   type="button"
                   onClick={() => setPreference(option)}
-                  className={`px-3 py-2 text-xs text-left border transition-colors ${
+                  className={`rounded-xl border px-3 py-2.5 text-left text-xs font-medium transition-colors ${
                     preference === option
                       ? "border-brass bg-brass/15 text-ivory"
                       : "border-hairline bg-atelier text-ash hover:text-ivory"
@@ -155,34 +163,34 @@ export function WhatsAppModal({ enquiry, onClose }: WhatsAppModalProps) {
           </div>
 
           <label className="block">
-            <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-ash mb-1.5">
-              Customisation / Sizing Note
+            <span className="mb-1.5 block text-sm font-medium text-ash">
+              Customisation or Sizing Note
             </span>
             <textarea
               rows={2}
               value={customNote}
               onChange={(e) => setCustomNote(e.target.value)}
-              placeholder="e.g. Bangle size 2.4, wedding date in November, or request live bullion breakup"
-              className="w-full bg-atelier border border-hairline px-3 py-2 text-sm text-ivory placeholder:text-ash/60 focus:border-brass focus:outline-none resize-none"
+              placeholder="e.g. Bangle size 2.4, wedding in November, or request live bullion breakup"
+              className="w-full resize-none rounded-xl border border-hairline bg-atelier px-3.5 py-2.5 text-sm text-ivory placeholder:text-ash/60 focus:border-brass focus:outline-none"
             />
           </label>
         </div>
 
-        <div className="mt-6 flex flex-col sm:flex-row gap-3">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 inline-flex items-center justify-center gap-2 bg-brass text-[#0D0B0C] font-medium text-sm tracking-wide px-5 py-3.5 hover:opacity-90 transition-opacity"
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-brass px-5 py-3.5 text-sm font-semibold text-brassInk transition-opacity hover:opacity-90"
           >
-            <MessageCircle className="w-4 h-4" />
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>Continue on WhatsApp</span>
-            <ArrowUpRight className="w-4 h-4" />
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-3.5 border border-hairline text-xs font-mono uppercase tracking-[0.16em] text-ash hover:text-ivory hover:border-brass transition-colors"
+            className="rounded-full border border-hairline px-5 py-3.5 text-sm font-medium text-ash transition-colors hover:border-brass hover:text-ivory"
           >
             Close
           </button>

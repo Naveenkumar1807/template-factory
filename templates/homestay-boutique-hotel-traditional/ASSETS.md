@@ -2,39 +2,37 @@
 
 Every font, icon, package, and visual asset bundled with this template allows commercial use and client delivery without royalties or attribution traps.
 
-## 1. Typography (Google Fonts via `next/font/google`)
+## 1. Typography (Google Fonts)
 
 | Asset | Purpose | Licence | Source |
 | :--- | :--- | :--- | :--- |
 | **Newsreader** | Display & editorial headings | SIL Open Font License (OFL 1.1) | Google Fonts |
-| **Manrope** | Body copy & interface controls | SIL Open Font License (OFL 1.1) | Google Fonts |
-| **IBM Plex Mono** | Tabular INR tariffs, codes & dates | SIL Open Font License (OFL 1.1) | Google Fonts |
+| **Manrope** | Body copy, INR tariffs & interface controls | SIL Open Font License (OFL 1.1) | Google Fonts |
 
 ## 2. Icons
 
 | Asset | Purpose | Licence | Source |
 | :--- | :--- | :--- | :--- |
-| **Lucide React (`lucide-react` v0.475.0)** | UI, navigation & amenity icons | ISC License | https://lucide.dev |
+| **Lucide React (`lucide-react` v0.475.0)** | Navigation, suite specs, slider & form icons | ISC License | https://lucide.dev |
 
-## 3. Visual Plates (`source-code/public/images/`)
+## 3. Photorealistic Visual Assets (`source-code/public/images/`)
 
 | File | Description | Licence | Notes |
 | :--- | :--- | :--- | :--- |
-| `courtyard-hero.svg` | Sunlit Mewar haveli courtyard & lotus kund | Original vector artwork (CC0 / Commercial resale permitted) | Authored specifically for this template |
-| `suite-jharokha.svg` | Maharana Jharokha Suite & indigo canopy bed | Original vector artwork (CC0 / Commercial resale permitted) | Authored specifically for this template |
-| `suite-courtyard.svg` | Ground-floor Chuna Courtyard Room | Original vector artwork (CC0 / Commercial resale permitted) | Authored specifically for this template |
-| `verandah-dining.svg` | Twilight Lake Pichola rooftop verandah thali | Original vector artwork (CC0 / Commercial resale permitted) | Authored specifically for this template |
-| `plunge-pavilion.svg` | Neem Courtyard sandstone plunge pool | Original vector artwork (CC0 / Commercial resale permitted) | Authored specifically for this template |
-| `kitchen-chai.svg` | Morning kulhad masala chai & brass tray | Original vector artwork (CC0 / Commercial resale permitted) | Authored specifically for this template |
-
-> **Note:** AI raster image generation (`image-generator`) hit a service quota limit (`HTTP 429 RESOURCE_EXHAUSTED`) during build time, so all six architectural plates were authored as original scalable SVG illustrations. Buyers can replace any `.svg` with `.jpg`/`.webp`/`.png` property photos in `public/images/` and update `site.config.ts`.
+| `hero-homestay.jpg` | Carved Burma teak courtyard with Athangudi tiles & marigold urli | Commercial Template Asset (Royalty-free resale permitted) | Bundled locally in `public/images/` |
+| `courtyard-dining.jpg` | Cusped sandstone arched dining colonnade with indigo floor tiles | Commercial Template Asset (Royalty-free resale permitted) | Bundled locally in `public/images/` |
+| `morning-lounge.jpg` | Sunlit lime-plaster morning lounge & brass espresso bar | Commercial Template Asset (Royalty-free resale permitted) | Bundled locally in `public/images/` |
+| `alibaug-villa.jpg` | Twilight stone-and-teak pavilion beside dark slate plunge pool | Commercial Template Asset (Royalty-free resale permitted) | Bundled locally in `public/images/` |
+| `bandra-duplex.jpg` | Two-storey heritage stone & timber garden wing beside lotus pond | Commercial Template Asset (Royalty-free resale permitted) | Bundled locally in `public/images/` |
+| `malabar-residence.jpg` | Candlelit timber-panelled evening dining salon & terrace | Commercial Template Asset (Royalty-free resale permitted) | Bundled locally in `public/images/` |
 
 ## 4. Core Libraries
 
-| Package | Version | Licence |
-| :--- | :--- | :--- |
-| `next` | `^15.3.3` | MIT |
-| `react` / `react-dom` | `^19.0.0` | MIT |
-| `tailwindcss` | `^3.4.17` | MIT |
-| `typescript` | `^5.7.3` | Apache-2.0 |
-| `eslint` / `eslint-config-next` | `^9.20.0` / `^15.3.3` | MIT |
+| Package | Version | Licence | URL |
+| :--- | :--- | :--- | :--- |
+| `next` | `^15.3.3` | MIT | https://nextjs.org |
+| `react` / `react-dom` | `^19.0.0` | MIT | https://react.dev |
+| `lenis` | `^1.3.30` | MIT | https://github.com/darkroomengineering/lenis |
+| `tailwindcss` | `^3.4.17` | MIT | https://tailwindcss.com |
+| `typescript` | `^5.7.3` | Apache-2.0 | https://www.typescriptlang.org |
+| `eslint` / `eslint-config-next` | `^9.20.0` / `^15.3.3` | MIT | https://eslint.org |

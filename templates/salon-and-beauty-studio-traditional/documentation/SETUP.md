@@ -39,14 +39,15 @@ Open `source-code/site.config.ts`. Every piece of copy, colour, pricing, contact
 
 ---
 
-## 3. Replacing Sample Illustrations with Your Own Photos
+## 3. Replacing Sample Photography with Your Own Photos
 
 1. Place your `.jpg`, `.webp`, or `.png` photography inside `source-code/public/images/`.
    - Recommended sizes:
-     - Hero plate: `800 × 1000` (portrait 4:5)
-     - Before & After pairs: `1000 × 700` (matching framing for both before and after)
-     - Stylist portraits: `600 × 720`
-     - Open Graph social preview: `1280 × 720`
+     - Hero background: `1344 × 756` (landscape 16:9)
+     - Service & gallery plates: `1152 × 864` (4:3) or `1024 × 1024` (1:1)
+     - Before & After pairs: matching framing for both before and after photos
+     - Stylist portraits: `896 × 1200` (portrait) or `1024 × 1024`
+     - Open Graph social preview: `1280 × 720` or `1344 × 756`
 2. Update the corresponding paths in `source-code/site.config.ts` (e.g. `"/images/my-hero.webp"`).
 
 ---

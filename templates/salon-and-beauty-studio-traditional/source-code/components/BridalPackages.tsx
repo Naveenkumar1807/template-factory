@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
-import { ArrowUpRight } from "lucide-react";
+import React, { useState } from "react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { siteConfig } from "@/site.config";
 import { formatInr } from "@/lib/theme";
 import { Reveal } from "@/components/Reveal";
@@ -12,9 +12,14 @@ interface BridalPackagesProps {
 
 export function BridalPackages({ onSelectPackage }: BridalPackagesProps) {
   const { bridalEditions } = siteConfig;
+  const [venueMode, setVenueMode] = useState<"studio" | "destination">("studio");
 
   const handleSelect = (pkgName: string) => {
-    onSelectPackage(pkgName);
+    const modeLabel =
+      venueMode === "destination"
+        ? `${pkgName} (Destination)`
+        : `${pkgName} (Studio)`;
+    onSelectPackage(modeLabel);
     const el = document.getElementById("booking");
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
@@ -25,98 +30,160 @@ export function BridalPackages({ onSelectPackage }: BridalPackagesProps) {
     <section
       id="bridal"
       aria-labelledby="bridal-title"
-      className="border-b border-border bg-plum text-[#FFFBF7]"
+      className="bg-surface/65 py-20 sm:py-24 lg:py-32"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 lg:py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <Reveal>
-          <div className="flex items-center gap-4 mb-5">
-            <span className="font-mono text-xs tracking-[0.2em] text-[#E6A84C]">
-              {bridalEditions.sectionIndex}
-            </span>
-            <span className="h-[1px] w-10 bg-white/25" aria-hidden="true" />
-            <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-white/75">
-              {bridalEditions.eyebrow}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-10 border-b border-white/20">
-            <div className="lg:col-span-6">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold tracking-wide text-accent mb-3">
+                {bridalEditions.eyebrow}
+              </p>
               <h2
                 id="bridal-title"
-                className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-tight text-[#FFFBF7]"
+                className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight text-ink"
               >
                 {bridalEditions.title}
               </h2>
-            </div>
-            <div className="lg:col-span-6">
-              <p className="text-sm sm:text-base text-white/80 leading-relaxed">
+              <p className="mt-4 text-base sm:text-lg text-muted leading-relaxed">
                 {bridalEditions.subtitle}
               </p>
             </div>
-          </div>
 
-          {/* 3-Column Editorial Trousseau Ledger */}
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 border border-white/20 divide-y lg:divide-y-0 lg:divide-x divide-white/20">
-            {bridalEditions.packages.map((pkg, idx) => (
-              <article
-                key={pkg.id}
-                className={`p-6 sm:p-8 flex flex-col justify-between gap-8 ${
-                  idx === 2 ? "bg-black/20" : "bg-transparent"
+            {/* Studio vs Destination Toggle */}
+            <div
+              role="group"
+              aria-label="Select bridal venue mode"
+              className="inline-flex p-1.5 rounded-full bg-card shadow-sm self-start lg:self-auto"
+            >
+              <button
+                type="button"
+                aria-pressed={venueMode === "studio"}
+                onClick={() => setVenueMode("studio")}
+                className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  venueMode === "studio"
+                    ? "bg-accent text-accentInk shadow-sm"
+                    : "text-muted hover:text-ink"
                 }`}
               >
-                <div className="space-y-5">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-[#E6A84C]">
-                      {pkg.editionTag}
-                    </span>
-                    <span className="font-mono text-xs text-white/70">
-                      0{idx + 1}
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 className="font-display text-2xl font-semibold text-[#FFFBF7]">
-                      {pkg.name}
-                    </h3>
-                    <p className="mt-2 font-mono text-xs tracking-wider uppercase text-white/70">
-                      {pkg.sessions}
-                    </p>
-                  </div>
-
-                  <p className="font-mono text-3xl font-semibold tabular-nums text-[#E6A84C]">
-                    {formatInr(pkg.priceInr)}
-                  </p>
-
-                  <p className="text-sm leading-relaxed text-white/80">
-                    {pkg.description}
-                  </p>
-
-                  <ul className="pt-4 border-t border-white/15 space-y-2.5 text-sm text-white/90">
-                    {pkg.inclusions.map((inc) => (
-                      <li key={inc} className="flex items-start gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="font-mono text-xs text-[#E6A84C] pt-0.5"
-                        >
-                          —
-                        </span>
-                        <span>{inc}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => handleSelect(pkg.name)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 border border-[#E6A84C] text-[#FFFBF7] hover:bg-[#E6A84C] hover:text-[#211816] font-mono text-xs uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E6A84C]"
-                >
-                  <span>Reserve Edition</span>
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </article>
-            ))}
+                {bridalEditions.studioLabel}
+              </button>
+              <button
+                type="button"
+                aria-pressed={venueMode === "destination"}
+                onClick={() => setVenueMode("destination")}
+                className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  venueMode === "destination"
+                    ? "bg-accent text-accentInk shadow-sm"
+                    : "text-muted hover:text-ink"
+                }`}
+              >
+                {bridalEditions.destinationLabel}
+              </button>
+            </div>
           </div>
+
+          <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+            {bridalEditions.packages.map((pkg) => {
+              const price =
+                venueMode === "destination"
+                  ? pkg.destinationPriceInr
+                  : pkg.studioPriceInr;
+              const isHighlighted = Boolean(pkg.highlighted);
+
+              return (
+                <article
+                  key={pkg.id}
+                  className={`rounded-3xl p-8 sm:p-9 flex flex-col justify-between gap-8 transition-transform duration-300 hover:-translate-y-1 ${
+                    isHighlighted
+                      ? "bg-ink text-canvas shadow-xl"
+                      : "bg-card text-ink shadow-sm"
+                  }`}
+                >
+                  <div className="space-y-5">
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className={`text-xs font-semibold uppercase tracking-wide ${
+                          isHighlighted ? "text-secondary" : "text-accent"
+                        }`}
+                      >
+                        {pkg.editionTag}
+                      </span>
+                      {isHighlighted && (
+                        <span className="px-3 py-1 rounded-full bg-accent text-accentInk text-xs font-semibold">
+                          Signature Choice
+                        </span>
+                      )}
+                    </div>
+
+                    <div>
+                      <h3 className="font-display text-2xl sm:text-3xl font-semibold">
+                        {pkg.name}
+                      </h3>
+                      <p
+                        className={`mt-1.5 text-sm font-medium ${
+                          isHighlighted ? "text-canvas/75" : "text-muted"
+                        }`}
+                      >
+                        {pkg.sessions}
+                      </p>
+                    </div>
+
+                    <p className="font-display text-4xl font-semibold tabular-nums">
+                      {formatInr(price)}
+                    </p>
+
+                    <p
+                      className={`text-base leading-relaxed ${
+                        isHighlighted ? "text-canvas/85" : "text-muted"
+                      }`}
+                    >
+                      {pkg.description}
+                    </p>
+
+                    <ul
+                      className={`pt-5 border-t space-y-3 text-sm sm:text-base ${
+                        isHighlighted
+                          ? "border-canvas/15 text-canvas/90"
+                          : "border-border/70 text-ink/90"
+                      }`}
+                    >
+                      {pkg.inclusions.map((inc) => (
+                        <li key={inc} className="flex items-start gap-2.5">
+                          <Check
+                            className={`w-4 h-4 shrink-0 mt-1 ${
+                              isHighlighted ? "text-secondary" : "text-accent"
+                            }`}
+                            aria-hidden="true"
+                          />
+                          <span>{inc}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handleSelect(pkg.name)}
+                    className={`w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                      isHighlighted
+                        ? "bg-accent text-accentInk hover:opacity-90"
+                        : "bg-surface text-ink hover:bg-accent hover:text-accentInk"
+                    }`}
+                  >
+                    <span>Reserve Edition</span>
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </article>
+              );
+            })}
+          </div>
+
+          {venueMode === "destination" && (
+            <p className="mt-6 text-sm text-muted text-center">
+              {bridalEditions.destinationNote}
+            </p>
+          )}
         </Reveal>
       </div>
     </section>

@@ -17,14 +17,14 @@ You only need to edit **`source-code/site.config.ts`** and replace files in **`s
 
 Inside `site.config.ts`, update:
 - **`brand`** — Workshop name, short mark, city, area, and GST display note.
-- **`theme`** — Light (`Daylight Wash Bay`) and Dark (`Midnight Detail Bay`) colour hex tokens.
-- **`contact`** — Phone number, WhatsApp number (international format without `+`, e.g. `919845074210`), address, hours, and Google Maps embed URL.
-- **`hero` & `marquee`** — Headline, subheadline, CTAs, and scrolling capability strips.
-- **`beforeAfter`** — Transformation case titles, metrics, and before/after photo paths.
-- **`packages`** — Your 4 core packages, durations, starting INR prices, warranty tags, and checklist items.
+- **`theme`** — Light (`Studio Alabaster`) and Dark (`Deep Asphalt`) colour hex tokens (`canvas`, `surface`, `card`, `textPrimary`, `textMuted`, `border`, and `accentPrimary` Corsa Coral).
+- **`contact`** — Phone number, WhatsApp number (international format without `+`, e.g. `919845074210`), email, address, hours, social handles, and Google Maps embed URL.
+- **`hero` & `trustStrip` & `marquee`** — Headline, subheadline, CTAs, single-row studio trust credentials, and scrolling marquee items.
+- **`packages` & `process`** — Your 4 detailing/mechanical packages (with per-vehicle-segment INR pricing and `.jpg` imagery) and 4 numbered bay process steps.
+- **`beforeAfter`** — Interactive Before/After transformation cases and the 5-photo rounded studio gallery for the keyboard-accessible lightbox.
+- **`reviews`** — Customer testimonials shown in the interactive testimonials slider.
 - **`priceList`** — Vehicle segments (`Hatchback`, `Sedan`, `Compact SUV / MPV`, `Full SUV / Luxury`, `Two-Wheeler`) and exact INR pricing rows.
-- **`booking`** — Available bay time windows, spots remaining, and pickup radius note.
-- **`reviews` & `faq`** — Local customer testimonials and workshop FAQs.
+- **`faq` & `booking`** — Common workshop FAQs, available bay time windows, spots remaining, and pickup radius note.
 
 ## 4. Replacing Images
 Drop your own `.jpg`, `.png`, or `.webp` photos into `source-code/public/images/`:

@@ -23,21 +23,34 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-hairline">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 border-b border-hairline/80 bg-obsidian/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6 lg:px-8">
         <a
           href="#top"
-          className="flex items-center gap-3 group shrink-0"
+          className="group flex shrink-0 items-center gap-3"
           aria-label={siteConfig.brand.name}
         >
-          <span className="w-8 h-8 border border-brass flex items-center justify-center font-display text-lg text-brass">
-            {siteConfig.brand.logoMonogram}
+          <span
+            aria-hidden="true"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-brass/50 bg-onyx text-brass transition-transform duration-300 group-hover:scale-105"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.4"
+            >
+              <polygon points="12 2 20 9 12 22 4 9" />
+              <polyline points="4 9 12 12 20 9" />
+              <line x1="12" y1="2" x2="12" y2="22" />
+            </svg>
           </span>
           <div className="flex flex-col">
-            <span className="font-display text-lg sm:text-xl tracking-[0.14em] uppercase leading-none text-ivory">
+            <span className="font-display text-xl font-semibold tracking-wide text-ivory sm:text-2xl">
               {siteConfig.brand.shortName}
             </span>
-            <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-ash mt-1 hidden sm:block">
+            <span className="hidden text-xs text-ash sm:block">
               {siteConfig.brand.city} · {siteConfig.brand.established}
             </span>
           </div>
@@ -45,20 +58,20 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-7"
+          className="hidden items-center gap-7 lg:flex"
         >
           {siteConfig.navigation.links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-xs font-mono uppercase tracking-[0.16em] text-ash hover:text-brass transition-colors whitespace-nowrap"
+              className="whitespace-nowrap text-sm font-medium text-ash transition-colors hover:text-brass"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={toggleMode}
@@ -67,22 +80,22 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
                 ? "Switch to light mode"
                 : "Switch to dark mode"
             }
-            className="p-2.5 border border-hairline text-ash hover:text-ivory hover:border-brass transition-colors"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-hairline text-ash transition-colors hover:border-brass hover:text-ivory"
             title={mounted && mode === "dark" ? "Light mode" : "Dark mode"}
           >
             {mounted && mode === "light" ? (
-              <Moon className="w-4 h-4" />
+              <Moon className="h-4 w-4" aria-hidden="true" />
             ) : (
-              <Sun className="w-4 h-4" />
+              <Sun className="h-4 w-4" aria-hidden="true" />
             )}
           </button>
 
           <button
             type="button"
             onClick={openGeneralEnquiry}
-            className="hidden sm:inline-flex items-center gap-2 bg-brass text-[#0D0B0C] px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.15em] hover:opacity-90 transition-opacity whitespace-nowrap"
+            className="hidden items-center gap-2 whitespace-nowrap rounded-full bg-brass px-5 py-2.5 text-sm font-semibold text-brassInk transition-opacity hover:opacity-90 sm:inline-flex"
           >
-            <MessageCircle className="w-3.5 h-3.5" />
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>{siteConfig.navigation.ctaLabel}</span>
           </button>
 
@@ -91,25 +104,29 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="lg:hidden p-2.5 border border-hairline text-ivory hover:border-brass transition-colors"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-hairline text-ivory transition-colors hover:border-brass lg:hidden"
           >
-            {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            {menuOpen ? (
+              <X className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Menu className="h-4 w-4" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
       {menuOpen && (
-        <div className="lg:hidden border-t border-hairline bg-onyx px-4 sm:px-8 py-6 space-y-5">
+        <div className="space-y-5 border-t border-hairline bg-onyx px-4 py-6 sm:px-6 lg:hidden">
           <nav
             aria-label="Mobile navigation"
-            className="flex flex-col space-y-3"
+            className="flex flex-col space-y-1"
           >
             {siteConfig.navigation.links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="py-2 border-b border-hairline/60 font-mono text-xs uppercase tracking-[0.18em] text-ivory hover:text-brass transition-colors"
+                className="border-b border-hairline/60 py-3 text-base font-medium text-ivory transition-colors hover:text-brass"
               >
                 {link.label}
               </a>
@@ -118,9 +135,9 @@ export function Navbar({ onOpenEnquiry }: NavbarProps) {
           <button
             type="button"
             onClick={openGeneralEnquiry}
-            className="w-full inline-flex items-center justify-center gap-2 bg-brass text-[#0D0B0C] px-5 py-3 font-mono text-xs font-medium uppercase tracking-[0.15em]"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brass px-5 py-3 text-sm font-semibold text-brassInk"
           >
-            <MessageCircle className="w-4 h-4" />
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>{siteConfig.navigation.ctaLabel}</span>
           </button>
         </div>

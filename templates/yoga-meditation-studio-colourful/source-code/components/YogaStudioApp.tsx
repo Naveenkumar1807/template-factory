@@ -1,13 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { Navbar } from "@/components/Navbar";
-import { ShalaHero } from "@/components/ShalaHero";
+import { HeroSection } from "@/components/HeroSection";
+import { TrustStrip } from "@/components/TrustStrip";
 import { StickyPracticeStory } from "@/components/StickyPracticeStory";
 import { ClassScheduleSection } from "@/components/ClassScheduleSection";
 import { InstructorLineage } from "@/components/InstructorLineage";
-import { RetreatPackages } from "@/components/RetreatPackages";
-import { SanghaTestimonials } from "@/components/SanghaTestimonials";
+import { ProcessSection } from "@/components/ProcessSection";
+import { GalleryLightbox } from "@/components/GalleryLightbox";
+import { TestimonialsSlider } from "@/components/TestimonialsSlider";
+import { PricingSection } from "@/components/PricingSection";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { VisitAndBookSection } from "@/components/VisitAndBookSection";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
@@ -17,14 +22,19 @@ export function YogaStudioApp() {
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
+      <SmoothScroll />
       <Navbar />
       <main>
-        <ShalaHero onSelectSession={setSelectedProgram} />
+        <HeroSection onSelectSession={setSelectedProgram} />
+        <TrustStrip />
         <StickyPracticeStory />
         <ClassScheduleSection onReserveClass={setSelectedProgram} />
         <InstructorLineage onSelectInstructor={setSelectedProgram} />
-        <RetreatPackages onSelectRetreat={setSelectedProgram} />
-        <SanghaTestimonials />
+        <ProcessSection />
+        <GalleryLightbox />
+        <TestimonialsSlider />
+        <PricingSection onSelectPlan={setSelectedProgram} />
+        <FaqAccordion />
         <VisitAndBookSection preselectedProgram={selectedProgram} />
       </main>
       <Footer />

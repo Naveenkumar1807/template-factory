@@ -1,37 +1,70 @@
 "use client";
 
 import React, { useState } from "react";
-import { Menu, MessageCircle, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { siteConfig } from "@/site.config";
-import { buildWhatsAppUrl } from "@/lib/format";
 import { useTheme } from "./ThemeProvider";
+
+export function BrandEmblem() {
+  return (
+    <svg
+      width="38"
+      height="38"
+      viewBox="0 0 40 40"
+      fill="none"
+      aria-hidden="true"
+      className="h-9 w-9 shrink-0"
+    >
+      <rect
+        x="1.5"
+        y="1.5"
+        width="37"
+        height="37"
+        rx="9"
+        className="fill-elevated stroke-hairline transition-colors group-hover:stroke-copper"
+        strokeWidth="1.5"
+      />
+      <path
+        d="M11 29V11H21.5M11 20H19.5"
+        className="stroke-ink"
+        strokeWidth="2.2"
+        strokeLinecap="square"
+      />
+      <path
+        d="M21 11L26.5 29L30.5 16"
+        className="stroke-copper"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export function Navbar() {
   const { mode, toggleMode } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-hairline bg-canvas/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        {/* Brand Monogram & Name */}
+    <header className="sticky top-0 z-40 border-b border-hairline/80 bg-canvas/85 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+        {/* Custom Architectural Emblem & Wordmark */}
         <a
           href="#"
-          className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
+          className="group flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-hairline bg-elevated font-mono text-sm font-bold tracking-tight text-copper transition-colors group-hover:border-copper">
-            {siteConfig.brand.monogram}
-          </span>
+          <BrandEmblem />
           <div className="min-w-0">
-            <span className="block font-display text-base font-bold tracking-tight text-ink sm:text-lg">
+            <span className="block font-display text-lg font-bold tracking-tight text-ink">
               {siteConfig.brand.name}
             </span>
-            <span className="block truncate font-mono text-[11px] uppercase tracking-wider text-muted">
+            <span className="block truncate text-xs text-muted">
               {siteConfig.brand.reraId}
             </span>
           </div>
         </a>
 
-        {/* Desktop Nav */}
+        {/* 5 Desktop Navigation Links */}
         <nav
           aria-label="Primary navigation"
           className="hidden items-center gap-7 lg:flex"
@@ -47,27 +80,25 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        {/* Actions: Theme Toggle + 1 CTA + Mobile Drawer Button */}
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={toggleMode}
             aria-label={
-              mode === "dark" ? "Switch to light blueprint mode" : "Switch to dark basalt mode"
+              mode === "dark" ? "Switch to light coastal mode" : "Switch to dark basalt mode"
             }
-            className="flex h-9 w-9 items-center justify-center rounded-md border border-hairline bg-surface text-muted transition-colors hover:border-copper hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-hairline bg-surface text-muted transition-colors hover:border-copper hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-copper"
           >
             {mode === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
           <a
-            href={buildWhatsAppUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-md border border-copper bg-copper px-3.5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-copper sm:inline-flex"
+            href="#enquiry"
+            className="hidden items-center gap-1.5 rounded-xl bg-copper px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-copper sm:inline-flex"
           >
-            <MessageCircle className="h-3.5 w-3.5" />
-            <span>{siteConfig.whatsapp.floatingLabel}</span>
+            <span>{siteConfig.navCtaLabel}</span>
+            <ArrowUpRight className="h-4 w-4" />
           </a>
 
           <button
@@ -75,39 +106,37 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label="Toggle mobile menu"
-            className="flex h-9 w-9 items-center justify-center rounded-md border border-hairline bg-surface text-ink lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-hairline bg-surface text-ink lg:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-hairline bg-surface px-4 py-4 lg:hidden"
+          className="border-t border-hairline bg-surface px-4 py-5 lg:hidden"
         >
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-1.5">
             {siteConfig.navigation.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-elevated"
+                className="rounded-xl px-3.5 py-2.5 text-base font-medium text-ink transition-colors hover:bg-elevated"
               >
                 {item.label}
               </a>
             ))}
             <a
-              href={buildWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#enquiry"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-md bg-copper px-4 py-2.5 text-sm font-semibold text-white"
+              className="mt-3 inline-flex items-center justify-center gap-2 rounded-xl bg-copper px-4 py-3 text-sm font-semibold text-white"
             >
-              <MessageCircle className="h-4 w-4" />
-              <span>{siteConfig.whatsapp.floatingLabel}</span>
+              <span>{siteConfig.navCtaLabel}</span>
+              <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
         </nav>

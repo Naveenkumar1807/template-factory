@@ -3,13 +3,16 @@
 import React, { useState } from "react";
 import { siteConfig, type VehicleCategoryId } from "@/site.config";
 import { Navbar } from "@/components/Navbar";
-import { HeroSplit } from "@/components/HeroSplit";
+import { HeroSection } from "@/components/HeroSection";
+import { TrustStrip } from "@/components/TrustStrip";
 import { KineticMarquee } from "@/components/KineticMarquee";
-import { BeforeAfterBay } from "@/components/BeforeAfterBay";
 import { ServicePackages } from "@/components/ServicePackages";
+import { ProcessSection } from "@/components/ProcessSection";
+import { BeforeAfterAndGallery } from "@/components/BeforeAfterAndGallery";
+import { TestimonialsSlider } from "@/components/TestimonialsSlider";
 import { PriceListSection } from "@/components/PriceListSection";
-import { SlotBookingDesk } from "@/components/SlotBookingDesk";
-import { GarageLocationFaq } from "@/components/GarageLocationFaq";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import { SlotBookingAndMap } from "@/components/SlotBookingAndMap";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 
@@ -24,16 +27,30 @@ export default function HomePage() {
     <div className="min-h-screen bg-canvas text-ink">
       <Navbar />
       <main id="main-content">
-        <HeroSplit />
+        <HeroSection />
+        <TrustStrip />
         <KineticMarquee />
-        <BeforeAfterBay />
-        <ServicePackages onSelectPackage={(id) => setSelectedPackageId(id)} />
-        <PriceListSection onBookWithVehicle={(v) => setSelectedVehicleId(v)} />
-        <SlotBookingDesk
+        <ServicePackages
+          selectedVehicleId={selectedVehicleId}
+          onVehicleChange={(vehicleId) => setSelectedVehicleId(vehicleId)}
+          onSelectPackage={(packageId, vehicleId) => {
+            setSelectedPackageId(packageId);
+            setSelectedVehicleId(vehicleId);
+          }}
+        />
+        <ProcessSection />
+        <BeforeAfterAndGallery />
+        <TestimonialsSlider />
+        <PriceListSection
+          selectedVehicleId={selectedVehicleId}
+          onSelectVehicle={(vehicleId) => setSelectedVehicleId(vehicleId)}
+          onBookWithVehicle={(vehicleId) => setSelectedVehicleId(vehicleId)}
+        />
+        <FaqAccordion />
+        <SlotBookingAndMap
           preselectedPackageId={selectedPackageId}
           preselectedVehicleId={selectedVehicleId}
         />
-        <GarageLocationFaq />
       </main>
       <Footer />
       <WhatsAppFloat />

@@ -1,44 +1,28 @@
 import type { Metadata } from "next";
-import { Syne, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import type { ReactNode } from "react";
 import "./globals.css";
 import { siteConfig } from "@/site.config";
 import { ThemeProvider } from "@/components/ThemeProvider";
-
-const syne = Syne({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-syne",
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
+import { ToastProvider } from "@/components/ToastProvider";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.seo.siteUrl),
   title: siteConfig.seo.title,
   description: siteConfig.seo.description,
   keywords: siteConfig.seo.keywords,
   openGraph: {
     title: siteConfig.seo.title,
     description: siteConfig.seo.description,
+    url: siteConfig.seo.siteUrl,
+    siteName: siteConfig.brand.name,
     type: "website",
     locale: "en_IN",
     images: [
       {
         url: siteConfig.seo.ogImage,
-        width: 1200,
-        height: 1600,
+        width: 1280,
+        height: 720,
         alt: siteConfig.brand.name,
       },
     ],
@@ -69,7 +53,7 @@ const themeInitScript = `
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: ReactNode;
 }>) {
   const { light, dark } = siteConfig.theme;
   const themeStyle = `
@@ -81,8 +65,7 @@ export default function RootLayout({
       --color-muted: ${light.muted};
       --color-border: ${light.border};
       --color-primary: ${light.primary};
-      --color-secondary: ${light.secondary};
-      --color-accent: ${light.accent};
+      --color-primary-soft: ${light.primarySoft};
     }
     .dark {
       --color-bg: ${dark.bg};
@@ -92,27 +75,58 @@ export default function RootLayout({
       --color-muted: ${dark.muted};
       --color-border: ${dark.border};
       --color-primary: ${dark.primary};
-      --color-secondary: ${dark.secondary};
-      --color-accent: ${dark.accent};
+      --color-primary-soft: ${dark.primarySoft};
     }
   `;
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: siteConfig.brand.name,
+    description: siteConfig.seo.description,
+    url: siteConfig.seo.siteUrl,
+    telephone: siteConfig.contact.phoneDisplay,
+    email: siteConfig.contact.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: siteConfig.contact.studioAddress,
+      addressLocality: "Mumbai",
+      addressRegion: "Maharashtra",
+      postalCode: "400001",
+      addressCountry: "IN",
+    },
+  };
+
   return (
-    <html
-      lang="en"
-      className={`${syne.variable} ${jakarta.variable} ${jetbrains.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap"
+        />
         <style dangerouslySetInnerHTML={{ __html: themeStyle }} />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
-      <body className="font-sans antialiased selection:bg-gallery-indigo/30 selection:text-gallery-text">
+      <body className="min-h-screen font-sans antialiased">
         <a href="#main-content" className="skip-to-content">
           Skip to main content
         </a>
         <ThemeProvider defaultMode={siteConfig.theme.defaultMode}>
-          {children}
+          <ToastProvider>
+            <SmoothScroll />
+            {children}
+          </ToastProvider>
         </ThemeProvider>
       </body>
     </html>

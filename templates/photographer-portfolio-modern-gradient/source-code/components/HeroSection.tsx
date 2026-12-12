@@ -1,103 +1,64 @@
 import Image from "next/image";
-import { ArrowDownRight, Aperture } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/site.config";
 
 export function HeroSection() {
-  const { hero, brand } = siteConfig;
+  const { hero } = siteConfig;
 
   return (
-    <section className="relative border-b border-gallery-border pb-14 pt-10 sm:pb-20 sm:pt-14 lg:pt-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Swiss top index rule */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-gallery-border pb-3">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gallery-muted">
-            {hero.indexLabel}
-          </p>
-          <p className="font-mono text-[11px] tracking-[0.14em] text-gallery-muted">
-            {brand.coordinateLabel}
-          </p>
-        </div>
+    <section className="relative pb-10 pt-6 sm:pb-14 sm:pt-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="indigo-ring-card relative overflow-hidden rounded-[2rem] bg-[#0A0B0E] shadow-2xl sm:rounded-[2.75rem]">
+          <div className="relative min-h-[540px] lg:min-h-[650px]">
+            {/* Full-width atmospheric editorial image stage */}
+            <Image
+              src={hero.image}
+              alt={hero.imageAlt}
+              fill
+              priority
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-cover object-center"
+            />
 
-        {/* Asymmetric 12-column Swiss Grid */}
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
-          {/* Left 7 Columns: Editorial Typography */}
-          <div className="lg:col-span-7">
-            <h1 className="font-display text-4xl font-extrabold uppercase leading-[0.94] tracking-tight text-gallery-text sm:text-6xl lg:text-[4.6rem]">
-              <span className="block">{hero.headlineLines[0]}</span>
-              <span className="gradient-prism-text block">{hero.headlineLines[1]}</span>
-              <span className="block">{hero.headlineLines[2]}</span>
-            </h1>
+            {/* Gradient atmospheric scrim for readable Swiss typography */}
+            <div
+              aria-hidden="true"
+              className="hero-scrim pointer-events-none absolute inset-0"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_22%,rgba(129,140,248,0.22),transparent_56%)]"
+            />
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-gallery-muted sm:text-lg">
-              {hero.subheadline}
-            </p>
+            {/* Asymmetric Swiss Editorial Content */}
+            <div className="relative z-10 grid min-h-[540px] grid-cols-1 items-end p-6 sm:p-12 lg:min-h-[650px] lg:grid-cols-12 lg:items-center lg:p-16">
+              <div className="lg:col-span-7">
+                <h1 className="font-display text-[2.65rem] font-extrabold leading-[0.96] tracking-tight text-[#F4F2EE] sm:text-6xl lg:text-[4.75rem]">
+                  {hero.headline}{" "}
+                  <span className="text-[#818CF8]">{hero.highlightWord}</span>
+                </h1>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href="#archive"
-                className="group inline-flex items-center gap-2.5 bg-gradient-to-r from-gallery-indigo via-gallery-violet to-gallery-amber px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-white shadow-sm transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gallery-indigo"
-              >
-                <span>{hero.primaryCta}</span>
-                <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-              </a>
+                <p className="mt-6 max-w-xl text-base leading-relaxed text-[#E2E0DB] sm:text-lg">
+                  {hero.subheadline}
+                </p>
 
-              <a
-                href="#booking"
-                className="inline-flex items-center gap-2 border border-gallery-border bg-gallery-surface px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-gallery-text transition-colors hover:border-gallery-indigo focus:outline-none focus-visible:ring-2 focus-visible:ring-gallery-indigo"
-              >
-                {hero.secondaryCta}
-              </a>
-            </div>
+                <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:items-center">
+                  <a
+                    href="#archive"
+                    className="indigo-btn inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-4 text-xs font-semibold uppercase tracking-[0.14em] shadow-lg transition hover:scale-[1.02] hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#818CF8]"
+                  >
+                    <span>{hero.primaryCta}</span>
+                    <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
 
-            <div className="mt-10 flex items-center gap-2.5 border-t border-gallery-border pt-4">
-              <Aperture className="h-4 w-4 shrink-0 text-gallery-amber" />
-              <p className="font-mono text-xs tracking-[0.06em] text-gallery-muted">
-                {hero.availabilityNote}
-              </p>
-            </div>
-          </div>
-
-          {/* Right 5 Columns: Staggered Dual-Frame Exhibition Stack */}
-          <div className="relative lg:col-span-5">
-            <div className="gradient-prism-border relative bg-gallery-surface p-2.5">
-              <div className="relative aspect-[3/4] w-full overflow-hidden bg-gallery-elevated">
-                <Image
-                  src={hero.primaryFrame.image}
-                  alt={hero.primaryFrame.alt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent p-4">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/90">
-                    {hero.primaryFrame.title}
-                  </p>
-                  <p className="mt-0.5 font-mono text-[10px] tracking-[0.12em] text-amber-300/90">
-                    {hero.primaryFrame.exif}
-                  </p>
+                  <a
+                    href="#booking"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-black/35 px-8 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#F4F2EE] backdrop-blur-md transition hover:border-[#818CF8] hover:bg-black/55 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#818CF8]"
+                  >
+                    <span>{hero.secondaryCta}</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
                 </div>
-              </div>
-            </div>
-
-            {/* Overlapping Secondary Wide Plate */}
-            <div className="mt-4 border border-gallery-border bg-gallery-elevated p-2 shadow-xl sm:ml-auto sm:-mt-16 sm:w-4/5 lg:-ml-12 lg:w-[85%]">
-              <div className="relative aspect-[16/9] w-full overflow-hidden">
-                <Image
-                  src={hero.secondaryFrame.image}
-                  alt={hero.secondaryFrame.alt}
-                  fill
-                  sizes="(max-width: 1024px) 90vw, 35vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="flex items-center justify-between gap-2 pt-2">
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-gallery-text">
-                  {hero.secondaryFrame.title}
-                </span>
-                <span className="font-mono text-[10px] text-gallery-muted">
-                  {hero.secondaryFrame.exif}
-                </span>
               </div>
             </div>
           </div>

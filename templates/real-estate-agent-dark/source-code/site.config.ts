@@ -38,16 +38,52 @@ export interface PropertyListing {
   amenities: string[];
 }
 
-export interface MicroMarket {
+export interface TrustCredential {
+  label: string;
+  value: string;
+}
+
+export interface ProcessStep {
+  step: string;
+  title: string;
+  description: string;
+  deliverable: string;
+}
+
+export interface GalleryItem {
   id: string;
+  title: string;
+  location: string;
+  caption: string;
+  image: string;
+  alt: string;
+  span?: "wide" | "tall" | "standard";
+}
+
+export interface TestimonialItem {
+  id: string;
+  quote: string;
+  clientName: string;
+  clientRole: string;
+  mandateType: string;
+  locality: string;
+}
+
+export interface AdvisoryTier {
+  id: string;
+  mode: "buy" | "lease";
   name: string;
-  corridor: string;
-  avgRatePerSqFt: number;
-  yoyGrowth: string;
-  rentalYield: string;
-  connectivity: string;
-  summary: string;
-  filterCategory: PropertyCategory;
+  feeLabel: string;
+  feeNote: string;
+  idealFor: string;
+  highlights: string[];
+  featured?: boolean;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
 }
 
 export interface BankRatePreset {
@@ -55,23 +91,14 @@ export interface BankRatePreset {
   rate: number;
 }
 
-export interface CovenantStep {
-  step: string;
-  title: string;
-  description: string;
-  deliverable: string;
-}
-
 export interface SiteConfig {
   brand: {
     name: string;
     legalName: string;
-    monogram: string;
     tagline: string;
     reraId: string;
     principalName: string;
     principalTitle: string;
-    principalBio: string;
     studioImage: string;
     studioImageAlt: string;
   };
@@ -93,7 +120,6 @@ export interface SiteConfig {
       textPrimary: string;
       textMuted: string;
       accentPrimary: string;
-      accentSecondary: string;
     };
     light: {
       canvas: string;
@@ -103,7 +129,6 @@ export interface SiteConfig {
       textPrimary: string;
       textMuted: string;
       accentPrimary: string;
-      accentSecondary: string;
     };
   };
   whatsapp: {
@@ -120,20 +145,32 @@ export interface SiteConfig {
     googleMapsLink: string;
   };
   navigation: { label: string; href: string }[];
+  navCtaLabel: string;
   hero: {
-    coordinateLine: string;
     headline: string;
     subheadline: string;
     primaryCta: string;
     secondaryCta: string;
     heroImage: string;
     heroImageAlt: string;
-    featuredMandateId: string;
-    deskLabel: string;
-    deskNote: string;
   };
-  microMarkets: MicroMarket[];
+  trustStrip: TrustCredential[];
   properties: PropertyListing[];
+  process: {
+    heading: string;
+    subheading: string;
+    steps: ProcessStep[];
+  };
+  gallery: {
+    heading: string;
+    subheading: string;
+    items: GalleryItem[];
+  };
+  testimonials: {
+    heading: string;
+    subheading: string;
+    items: TestimonialItem[];
+  };
   emiConfig: {
     heading: string;
     subheading: string;
@@ -148,7 +185,16 @@ export interface SiteConfig {
     registrationFeeInr: number;
     bankPresets: BankRatePreset[];
   };
-  covenantSteps: CovenantStep[];
+  advisoryPricing: {
+    heading: string;
+    subheading: string;
+    tiers: AdvisoryTier[];
+  };
+  faq: {
+    heading: string;
+    subheading: string;
+    items: FaqItem[];
+  };
   enquiryForm: {
     heading: string;
     subheading: string;
@@ -161,6 +207,8 @@ export interface SiteConfig {
     reraDisclaimer: string;
     copyright: string;
     quickLinks: { label: string; href: string }[];
+    corridorLinks: { label: string; href: string }[];
+    socialLinks: { label: string; href: string }[];
   };
 }
 
@@ -168,21 +216,18 @@ export const siteConfig: SiteConfig = {
   brand: {
     name: "Vastu & Form",
     legalName: "Vastu & Form Realty Advisory LLP",
-    monogram: "V&F",
     tagline: "Coastal Residences, Penthouses & Grade-A Mandates",
     reraId: "MahaRERA Reg: A51900048210",
     principalName: "Rohan Kulkarni",
     principalTitle: "Principal Mandate Advisor",
-    principalBio:
-      "14 years advising family offices, NRIs, and founders across Worli, Bandra, Malabar Hill, and Mandwa–Alibaug.",
     studioImage: "/images/worli-studio.jpg",
     studioImageAlt:
-      "Private dark basalt real estate advisory lounge with architectural building model and floorplans",
+      "Private dark basalt real estate advisory lounge with architectural scale model and blueprints",
   },
   seo: {
     title: "Vastu & Form Realty — Architectural Homes & Advisory in Mumbai",
     description:
-      "MahaRERA-registered boutique real estate brokerage in Worli & Bandra, Mumbai. Explore vetted sea-view residences, penthouses, Alibaug villas, and calculate home loan EMIs in INR.",
+      "MahaRERA-registered boutique real estate advisory in Worli & Bandra, Mumbai. Explore title-audited sea-view residences, penthouses, Alibaug villas, and model home loan EMIs in INR.",
     keywords: [
       "Mumbai luxury real estate",
       "Worli Sea Face penthouse",
@@ -206,7 +251,6 @@ export const siteConfig: SiteConfig = {
       textPrimary: "#EDF2F7",
       textMuted: "#94A3B8",
       accentPrimary: "#E07A48",
-      accentSecondary: "#5CA4A9",
     },
     light: {
       canvas: "#F3F5F7",
@@ -216,7 +260,6 @@ export const siteConfig: SiteConfig = {
       textPrimary: "#0E1520",
       textMuted: "#526175",
       accentPrimary: "#C55B2B",
-      accentSecondary: "#236B73",
     },
   },
   whatsapp: {
@@ -238,74 +281,38 @@ export const siteConfig: SiteConfig = {
   },
   navigation: [
     { label: "Mandates", href: "#mandates" },
-    { label: "EMI Desk", href: "#emi-calculator" },
-    { label: "Micro-Markets", href: "#micro-markets" },
-    { label: "Due Diligence", href: "#covenant" },
-    { label: "Enquire", href: "#enquiry" },
+    { label: "Process", href: "#process" },
+    { label: "Gallery", href: "#gallery" },
+    { label: "EMI & Fees", href: "#emi-and-fees" },
+    { label: "FAQ", href: "#faq" },
   ],
+  navCtaLabel: "Book Viewing",
   hero: {
-    coordinateLine: "19.0096° N · 72.8152° E · WORLI SEA FACE, MUMBAI",
     headline: "Architectural Homes Along Mumbai's Coastline.",
     subheadline:
-      "Title-audited sea-view residences, Bandra garden duplexes, Alibaug basalt villas, and BKC commercial floors—curated with transparent RERA carpet metrics.",
+      "Title-audited sea-view residences, Bandra garden duplexes, Alibaug basalt villas, and BKC commercial floors curated with verified MahaRERA carpet metrics.",
     primaryCta: "Explore Mandates",
-    secondaryCta: "Run EMI Desk",
+    secondaryCta: "Model Home Loan EMI",
     heroImage: "/images/hero-worli-tower.jpg",
     heroImageAlt:
       "Contemporary smoked-concrete coastal residential tower in Worli overlooking the Arabian Sea at dusk",
-    featuredMandateId: "worli-basalt-penthouse",
-    deskLabel: "Private Advisory Desk",
-    deskNote:
-      "Chauffeured site tours across South Mumbai & Bandra · Direct bank sanction desk.",
   },
-  microMarkets: [
+  trustStrip: [
     {
-      id: "worli",
-      name: "Worli Sea Face",
-      corridor: "Coastal Road & Sea Link",
-      avgRatePerSqFt: 56400,
-      yoyGrowth: "+11.4% YoY",
-      rentalYield: "3.1% Gross",
-      connectivity: "3 mins to Mumbai Coastal Road · 18 mins to BKC via Sea Link",
-      summary:
-        "Low-density oceanfront towers with unobstructed western sunset horizons and institutional OC-ready inventory.",
-      filterCategory: "Penthouses",
+      label: "Regulatory Credential",
+      value: "MahaRERA A51900048210",
     },
     {
-      id: "bandra",
-      name: "Pali Hill, Bandra",
-      corridor: "Quiet Boutique Lanes",
-      avgRatePerSqFt: 51800,
-      yoyGrowth: "+9.8% YoY",
-      rentalYield: "3.3% Gross",
-      connectivity: "14 mins to BKC · 22 mins to Terminal 2 International",
-      summary:
-        "Redeveloped boutique residences set beneath century-old rain trees, prized for walkability and privacy.",
-      filterCategory: "Sea-View Residences",
+      label: "Closed Mandate Volume",
+      value: "₹1,420+ Cr Advised",
     },
     {
-      id: "alibaug",
-      name: "Mandwa – Alibaug",
-      corridor: "Ro-Ro & Atal Setu",
-      avgRatePerSqFt: 16800,
-      yoyGrowth: "+16.2% YoY",
-      rentalYield: "4.6% Holiday",
-      connectivity: "20 mins speedboat or 55 mins Ro-Ro from Ferry Wharf · Atal Setu access",
-      summary:
-        "Freehold NA villa plots and laterite-concrete coastal pavilions built for year-round weekend residency.",
-      filterCategory: "Alibaug Villas",
+      label: "Core Micro-Markets",
+      value: "Worli · Bandra · Malabar Hill · Alibaug · BKC",
     },
     {
-      id: "bkc",
-      name: "Bandra-Kurla Complex",
-      corridor: "G-Block Financial Core",
-      avgRatePerSqFt: 39900,
-      yoyGrowth: "+10.6% YoY",
-      rentalYield: "6.4% Lease",
-      connectivity: "Direct Metro Line 3 Aqua station · 15 mins to Domestic Airport",
-      summary:
-        "LEED-Platinum Grade-A strata floors tailored for family offices, private equity desks, and design practices.",
-      filterCategory: "BKC Commercial",
+      label: "Title Assurance",
+      value: "100% Solicitor-Audited Inventory",
     },
   ],
   properties: [
@@ -503,10 +510,158 @@ export const siteConfig: SiteConfig = {
       ],
     },
   ],
+  process: {
+    heading: "Advisory Process, Built Like a Diligence Ledger",
+    subheading:
+      "Every acquisition follows four disciplined milestones from private brief calibration to sub-registrar key handover.",
+    steps: [
+      {
+        step: "01",
+        title: "Mandate Brief",
+        description:
+          "We calibrate RERA carpet targets, sun path, Vastu orientation, commute corridors, and society bylaws before screening inventory.",
+        deliverable: "Bespoke Search Charter",
+      },
+      {
+        step: "02",
+        title: "Off-Market Shortlist",
+        description:
+          "Access discreet developer allocations and unlisted South Mumbai or Alibaug mandates vetted against recent transaction registries.",
+        deliverable: "3–4 Curated Floorplates",
+      },
+      {
+        step: "03",
+        title: "Title & RERA Diligence",
+        description:
+          "Independent solicitor review of OC/CC certificates, 7/12 extracts, society share records, and MahaRERA escrow milestones.",
+        deliverable: "7-Day Legal Memo",
+      },
+      {
+        step: "04",
+        title: "Private Handover",
+        description:
+          "Pre-sanction bank coordination, stamp duty & TDS scheduling, sub-registrar execution, and architectural snag inspection.",
+        deliverable: "Registered Deed & Keys",
+      },
+    ],
+  },
+  gallery: {
+    heading: "Architectural Light, Basalt & Horizon Studies",
+    subheading:
+      "Inspect materials, proportions, and twilight sightlines across our represented residences and Worli advisory lounge.",
+    items: [
+      {
+        id: "gal-worli-tower",
+        title: "Worli Sea-Face Elevation",
+        location: "Worli, South Mumbai",
+        caption: "Board-formed smoked concrete tower overlooking the Arabian Sea and Coastal Road promenade.",
+        image: "/images/hero-worli-tower.jpg",
+        alt: "Contemporary smoked-concrete coastal residential tower in Worli overlooking the Arabian Sea at dusk",
+        span: "wide",
+      },
+      {
+        id: "gal-penthouse",
+        title: "Double-Height Basalt Living",
+        location: "Worli Sky Duplex",
+        caption: "22-foot clear ceiling height with acoustic black-steel glazing and warm anodized copper pendants.",
+        image: "/images/penthouse-seaface.jpg",
+        alt: "Double-height sea-facing penthouse living room in Worli with board-formed concrete ceiling and copper pendants",
+        span: "standard",
+      },
+      {
+        id: "gal-bandra",
+        title: "Pali Hill Courtyard Facade",
+        location: "Pali Hill, Bandra West",
+        caption: "Burma teak louver shading tucked beneath mature rain trees in a 9-residence enclave.",
+        image: "/images/bandra-duplex.jpg",
+        alt: "Boutique basalt and teak louver garden duplex in Pali Hill Bandra surrounded by rain trees at dusk",
+        span: "standard",
+      },
+      {
+        id: "gal-alibaug",
+        title: "Konkan Basalt Pavilion",
+        location: "Mandwa – Alibaug",
+        caption: "Single-storey courtyard villa framing a 40-foot basalt lap pool 12 minutes from Mandwa Jetty.",
+        image: "/images/alibaug-villa.jpg",
+        alt: "Modernist tropical courtyard villa in Alibaug with basalt infinity plunge pool and warm twilight lighting",
+        span: "wide",
+      },
+      {
+        id: "gal-bkc",
+        title: "G-Block Executive Atrium",
+        location: "Bandra-Kurla Complex",
+        caption: "LEED-Platinum commercial floorplate with anodized mullions and copper architectural baffles.",
+        image: "/images/bkc-commercial.jpg",
+        alt: "Grade-A commercial executive atrium in BKC Mumbai with dark anodized mullions and copper ceiling lighting",
+        span: "standard",
+      },
+      {
+        id: "gal-malabar",
+        title: "Back Bay Dining Horizon",
+        location: "Malabar Hill, Mumbai",
+        caption: "Corner legacy residence oriented toward Queen's Necklace harbour lights and evening sea breeze.",
+        image: "/images/malabar-residence.jpg",
+        alt: "Contemporary sea-facing apartment dining room in Malabar Hill overlooking city lights at night",
+        span: "standard",
+      },
+      {
+        id: "gal-studio",
+        title: "Worli Advisory Studio",
+        location: "Khan Abdul Gaffar Khan Road",
+        caption: "Private blueprint & scale-model briefing lounge where clients review title memos and floorplans.",
+        image: "/images/worli-studio.jpg",
+        alt: "Private dark basalt real estate advisory lounge with architectural building model and floorplans",
+        span: "wide",
+      },
+    ],
+  },
+  testimonials: {
+    heading: "Private Client Endorsements",
+    subheading:
+      "Discreet representation for founders, family offices, and returning NRI buyers across Mumbai and Alibaug.",
+    items: [
+      {
+        id: "test-1",
+        quote:
+          "Rohan’s diligence desk caught a society parking allocation discrepancy before we signed the MOU in Worli. We closed an off-market sea-facing duplex six weeks later with zero surprises.",
+        clientName: "Vikramaditya & Meera Rao",
+        clientRole: "Managing Partner, Private Credit Fund",
+        mandateType: "4 BHK Sky Duplex Acquisition",
+        locality: "Worli Sea Face",
+      },
+      {
+        id: "test-2",
+        quote:
+          "Buying in Alibaug from Singapore felt opaque until Vastu & Form laid out the 7/12 extracts, NA conversion order, and Ro-Ro access timelines in a single clean dossier.",
+        clientName: "Siddharth Narang",
+        clientRole: "NRI Investor & Technology Founder",
+        mandateType: "Freehold NA Courtyard Villa",
+        locality: "Mandwa – Alibaug",
+      },
+      {
+        id: "test-3",
+        quote:
+          "Their carpet-area benchmarking across Pali Hill saved us nearly ₹1.8 Cr in effective price per square foot. The entire HDFC private wealth sanction was closed before registration.",
+        clientName: "Dr. Kavita & Arjun Deshpande",
+        clientRole: "Surgical Specialist & Industrialist",
+        mandateType: "Vastu Garden Duplex",
+        locality: "Pali Hill, Bandra",
+      },
+      {
+        id: "test-4",
+        quote:
+          "We mandated them for a 3,600 sq.ft strata floor in BKC for our family office. Every acoustic, power redundancy, and Metro Aqua Line access detail was verified on site.",
+        clientName: "Nikhil Singhania",
+        clientRole: "Director, Singhania Family Office",
+        mandateType: "Grade-A Commercial Floor",
+        locality: "Bandra-Kurla Complex",
+      },
+    ],
+  },
   emiConfig: {
     heading: "Home Loan & Stamp Duty Desk",
     subheading:
-      "Model your monthly EMI in INR, test bank rate brackets, and estimate Maharashtra stamp duty before booking a site tour.",
+      "Model your monthly EMI in INR, test bank rate brackets, and estimate Maharashtra stamp duty before scheduling a viewing.",
     defaultPropertyLakhs: 1125,
     defaultDownPaymentPct: 20,
     defaultInterestRate: 8.65,
@@ -523,36 +678,136 @@ export const siteConfig: SiteConfig = {
       { label: "Axis NRI Desk · 8.95%", rate: 8.95 },
     ],
   },
-  covenantSteps: [
-    {
-      step: "01",
-      title: "Mandate & Brief Calibration",
-      description:
-        "We benchmark carpet-area value, sunlight orientation, Vastu alignment, and society rules before shortlisting 3–4 homes.",
-      deliverable: "Curated PDF Dossier",
-    },
-    {
-      step: "02",
-      title: "MahaRERA & Title Audit",
-      description:
-        "Independent solicitor check on 7/12 extracts, OC/CC status, society share certificates, and escrow compliance.",
-      deliverable: "7-Day Legal Memo",
-    },
-    {
-      step: "03",
-      title: "Home Loan & Stamp Desk",
-      description:
-        "Pre-sanction coordination with SBI, HDFC, or ICICI private wealth desks plus accurate stamp duty and TDS scheduling.",
-      deliverable: "Sanction & Tax Sheet",
-    },
-    {
-      step: "04",
-      title: "Registration & Handover",
-      description:
-        "End-to-end sub-registrar execution, society NOC closure, utility transfers, and snag inspection prior to key handover.",
-      deliverable: "Executed Deed & Keys",
-    },
-  ],
+  advisoryPricing: {
+    heading: "Transparent Mandate & Brokerage Structures",
+    subheading:
+      "Clear fee schedules with zero hidden developer kickbacks. Switch between acquisition and leasing mandates to prefill your brief.",
+    tiers: [
+      {
+        id: "buy-private",
+        mode: "buy",
+        name: "Private Acquisition Mandate",
+        feeLabel: "1.0% on Execution",
+        feeNote: "Standard residential resale & developer direct mandates above ₹4 Cr.",
+        idealFor: "Mumbai End-Users & Upgraders",
+        highlights: [
+          "RERA carpet-area & registry price benchmarking",
+          "Curated chauffeured viewings across 3–4 homes",
+          "Solicitor title check & society NOC closure",
+          "SBI / HDFC / ICICI home loan desk coordination",
+        ],
+        featured: true,
+      },
+      {
+        id: "buy-nri",
+        mode: "buy",
+        name: "NRI & Family Office Desk",
+        feeLabel: "1.25% Turnkey",
+        feeNote: "Full remote representation from live walkthroughs to POA registration.",
+        idealFor: "Overseas Indians & Multi-Asset Offices",
+        highlights: [
+          "Live 4K video walkthroughs & sun-path audits",
+          "FEMA, NRE/NRO & 1% / 20% TDS compliance desk",
+          "Power of Attorney & sub-registrar scheduling",
+          "Architectural snag audit prior to key handover",
+        ],
+      },
+      {
+        id: "buy-offmarket",
+        mode: "buy",
+        name: "Off-Market Trophy Search",
+        feeLabel: "₹2.5 L Retainer",
+        feeNote: "100% credited toward final advisory fee upon successful deed execution.",
+        idealFor: "Penthouses, Full Floors & Alibaug Estates",
+        highlights: [
+          "Direct outreach to unlisted Worli & Malabar Hill owners",
+          "7/12 & NA conversion verification in Mandwa–Alibaug",
+          "Confidential NDA-protected viewings",
+          "Dedicated 90-day principal advisor mandate",
+        ],
+      },
+      {
+        id: "lease-executive",
+        mode: "lease",
+        name: "Executive Residential Lease",
+        feeLabel: "1 Month Rent",
+        feeNote: "Payable once upon registered Leave & License execution.",
+        idealFor: "CXO Relocations & Diplomatic Tenancies",
+        highlights: [
+          "Society interview prep & corporate lease vetting",
+          "Lock-in, escalation & deposit protection clauses",
+          "Furniture inventory & handover condition report",
+          "E-registration at your residence or office",
+        ],
+        featured: true,
+      },
+      {
+        id: "lease-bkc",
+        mode: "lease",
+        name: "BKC & Commercial Strata Lease",
+        feeLabel: "1 Month Rent",
+        feeNote: "Structured commercial representation for offices & funds.",
+        idealFor: "Family Offices, PE Funds & Studios",
+        highlights: [
+          "Warm-shell fit-out rent-free period negotiation",
+          "CAM charge audit & DG backup SLA verification",
+          "Parking bay ratio & Metro access benchmarking",
+          "Custom 3+3 or 5+5 year lock-in structuring",
+        ],
+      },
+      {
+        id: "lease-portfolio",
+        mode: "lease",
+        name: "Portfolio Yield Management",
+        feeLabel: "Annual Retainer",
+        feeNote: "Custom fee for 2+ residences or NRI-owned Mumbai assets.",
+        idealFor: "Absentee Owners & Estate Trustees",
+        highlights: [
+          "Tenant screening & quarterly asset inspections",
+          "Society AGM representation & capex tracking",
+          "Annual rent escalation & renewal execution",
+          "Consolidated TDS & property tax ledger",
+        ],
+      },
+    ],
+  },
+  faq: {
+    heading: "Frequently Asked Questions",
+    subheading:
+      "Clear answers on MahaRERA verification, NRI repatriation rules, Maharashtra stamp duty, and private viewings.",
+    items: [
+      {
+        id: "faq-rera",
+        question: "How do you verify MahaRERA carpet area and title before recommending a home?",
+        answer:
+          "Every mandate undergoes a mandatory legal and technical check prior to listing. We reconcile the sanctioned plan RERA carpet area against the developer or society share certificate, verify Occupation Certificate (OC) or MahaRERA tranche status, and run an independent solicitor title search covering litigation and encumbrances.",
+      },
+      {
+        id: "faq-nri",
+        question: "Can NRIs or OCI cardholders purchase residences and Alibaug villas through your desk?",
+        answer:
+          "Yes. NRIs and OCI holders can freely acquire residential and commercial properties in India via NRE, NRO, or FCNR accounts under FEMA guidelines. For Alibaug villas, we exclusively shortlist properties with completed Non-Agricultural (NA) conversion and clear 7/12 extracts so OCI/NRI acquisition remains fully compliant.",
+      },
+      {
+        id: "faq-stamp-duty",
+        question: "What is the current Maharashtra stamp duty and women buyer concession?",
+        answer:
+          "In Mumbai (BMC jurisdiction), standard stamp duty is 6% (including 1% Metro cess) plus a ₹30,000 registration fee for properties above ₹30 Lakh. Sole women buyers qualify for a 1% stamp duty rebate (5% effective rate), subject to the 15-year transfer lock-in norm—both modes are built into our EMI & Stamp Duty calculator above.",
+      },
+      {
+        id: "faq-viewings",
+        question: "How are private site tours and off-market viewings arranged?",
+        answer:
+          "All tours are strictly by prior appointment to protect seller and resident privacy. Once you register a viewing brief, our principal advisor shares the PDF floorplan dossier and legal summary first, then arranges a chauffeured single-mandate tour or a live 4K video walkthrough for overseas clients.",
+      },
+      {
+        id: "faq-emi",
+        question: "Do you coordinate home loan pre-sanctions with Indian banks?",
+        answer:
+          "Yes. We work directly with private wealth and NRI mortgage desks at SBI, HDFC, ICICI, and Axis Bank to secure conditional pre-sanctions within 5–7 working days, helping you lock property pricing with certainty before MOU execution.",
+      },
+    ],
+  },
   enquiryForm: {
     heading: "Book a Private Site Tour or Mandate Briefing",
     subheading:
@@ -572,7 +827,7 @@ export const siteConfig: SiteConfig = {
     ],
     visitModes: [
       "Chauffeured In-Person Tour",
-      "Live Facetime / Video Walkthrough",
+      "Live Video Walkthrough",
       "Studio Blueprint Briefing (Worli)",
     ],
     submitLabel: "Register Private Enquiry",
@@ -580,13 +835,24 @@ export const siteConfig: SiteConfig = {
   footer: {
     reraDisclaimer:
       "Vastu & Form Realty Advisory LLP is registered under MahaRERA (Reg. No. A51900048210). Carpet area figures, sample pricing, and indicative bank rates are for architectural & financial planning purposes and subject to final developer/seller documentation.",
-    copyright: "© 2026 Vastu & Form Realty Advisory LLP. Built for Indian Real Estate.",
+    copyright: "© 2026 Vastu & Form Realty Advisory LLP. All rights reserved.",
     quickLinks: [
-      { label: "Property Mandates", href: "#mandates" },
-      { label: "EMI Calculator", href: "#emi-calculator" },
-      { label: "Micro-Markets", href: "#micro-markets" },
-      { label: "Due Diligence", href: "#covenant" },
-      { label: "Book Site Tour", href: "#enquiry" },
+      { label: "Mandates", href: "#mandates" },
+      { label: "Advisory Process", href: "#process" },
+      { label: "Architecture Gallery", href: "#gallery" },
+      { label: "EMI & Fee Desk", href: "#emi-and-fees" },
+      { label: "FAQ", href: "#faq" },
+    ],
+    corridorLinks: [
+      { label: "Worli Sea Face Penthouses", href: "#mandates" },
+      { label: "Pali Hill Garden Duplexes", href: "#mandates" },
+      { label: "Mandwa – Alibaug Villas", href: "#mandates" },
+      { label: "BKC Grade-A Floors", href: "#mandates" },
+    ],
+    socialLinks: [
+      { label: "WhatsApp Concierge", href: "https://wa.me/919820411890" },
+      { label: "Google Maps Studio", href: "https://www.google.com/maps/search/?api=1&query=Worli+Sea+Face+Mumbai+400018" },
+      { label: "Email Advisory Desk", href: "mailto:desk@vastuandform.example.in" },
     ],
   },
 };

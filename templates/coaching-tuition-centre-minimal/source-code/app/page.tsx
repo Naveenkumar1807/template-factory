@@ -4,13 +4,16 @@ import { useCallback, useState } from "react";
 import { siteConfig } from "@/site.config";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Navbar } from "@/components/Navbar";
-import { HeroBento } from "@/components/HeroBento";
-import { CoursesBento } from "@/components/CoursesBento";
+import { HeroSection } from "@/components/HeroSection";
+import { TrustStrip } from "@/components/TrustStrip";
+import { CoursesSection } from "@/components/CoursesSection";
 import { BatchTimetable } from "@/components/BatchTimetable";
-import { ResultsHonours } from "@/components/ResultsHonours";
-import { FacultyMethod } from "@/components/FacultyMethod";
-import { DemoBookingSection } from "@/components/DemoBookingSection";
-import { FaqSection } from "@/components/FaqSection";
+import { ProcessSection } from "@/components/ProcessSection";
+import { ResultsAndGallery } from "@/components/ResultsAndGallery";
+import { TestimonialsSlider } from "@/components/TestimonialsSlider";
+import { PricingSection } from "@/components/PricingSection";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import { DemoBookingAndMap } from "@/components/DemoBookingAndMap";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 
@@ -42,18 +45,21 @@ export default function HomePage() {
       <ScrollProgress />
       <Navbar />
       <main id="main-content">
-        <HeroBento />
-        <CoursesBento onSelectCourse={handleSelectCourse} />
+        <HeroSection />
+        <TrustStrip />
+        <CoursesSection onSelectCourse={handleSelectCourse} />
         <BatchTimetable onSelectBatch={handleSelectBatch} />
-        <ResultsHonours />
-        <FacultyMethod />
-        <DemoBookingSection
+        <ProcessSection />
+        <ResultsAndGallery />
+        <TestimonialsSlider />
+        <PricingSection onSelectCourse={handleSelectCourse} />
+        <FaqAccordion />
+        <DemoBookingAndMap
           selectedCourseId={selectedCourseId}
           selectedBatchId={selectedBatchId}
           onCourseChange={handleSelectCourse}
           onBatchChange={setSelectedBatchId}
         />
-        <FaqSection />
       </main>
       <Footer />
       <WhatsAppFloat />

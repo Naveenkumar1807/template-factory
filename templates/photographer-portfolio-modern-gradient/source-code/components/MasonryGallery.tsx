@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Expand } from "lucide-react";
 import { siteConfig, type GalleryCategory, type GalleryItem } from "@/site.config";
 import { LightboxModal } from "@/components/LightboxModal";
+import { Reveal } from "@/components/Reveal";
 
 const aspectClassMap: Record<GalleryItem["aspect"], string> = {
   "3/4": "aspect-[3/4]",
@@ -15,12 +16,17 @@ const aspectClassMap: Record<GalleryItem["aspect"], string> = {
 };
 
 interface MasonryGalleryProps {
+  activeCategory: GalleryCategory;
+  onCategoryChange: (category: GalleryCategory) => void;
   onSelectShootCategory: (category: string) => void;
 }
 
-export function MasonryGallery({ onSelectShootCategory }: MasonryGalleryProps) {
+export function MasonryGallery({
+  activeCategory,
+  onCategoryChange,
+  onSelectShootCategory,
+}: MasonryGalleryProps) {
   const { gallerySection } = siteConfig;
-  const [activeCategory, setActiveCategory] = useState<GalleryCategory>("All");
   const [lightboxId, setLightboxId] = useState<string | null>(null);
 
   const filteredItems = useMemo(() => {
@@ -33,7 +39,8 @@ export function MasonryGallery({ onSelectShootCategory }: MasonryGalleryProps) {
 
   const handlePrev = () => {
     if (filteredItems.length === 0 || activeIndex < 0) return;
-    const prevIdx = (activeIndex - 1 + filteredItems.length) % filteredItems.length;
+    const prevIdx =
+      (activeIndex - 1 + filteredItems.length) % filteredItems.length;
     setLightboxId(filteredItems[prevIdx].id);
   };
 
@@ -51,70 +58,72 @@ export function MasonryGallery({ onSelectShootCategory }: MasonryGalleryProps) {
   };
 
   return (
-    <section id="archive" className="border-b border-gallery-border py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Swiss Header + Category Filter */}
-        <div className="grid grid-cols-1 gap-6 border-b border-gallery-border pb-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gallery-amber">
-              {gallerySection.indexLabel}
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-gallery-text sm:text-5xl">
-              {gallerySection.heading}
-            </h2>
-          </div>
+    <section id="archive" className="py-20 sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <Reveal>
+          <div className="grid grid-cols-1 gap-6 border-b border-gallery-border pb-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-6">
+              <h2 className="font-display text-3xl font-bold tracking-tight text-gallery-text sm:text-5xl">
+                {gallerySection.heading}
+              </h2>
+            </div>
 
-          <div className="lg:col-span-6">
-            <p className="text-sm leading-relaxed text-gallery-muted sm:text-base">
-              {gallerySection.subheading}
-            </p>
-            <div
-              role="tablist"
-              aria-label="Filter gallery by discipline"
-              className="mt-5 flex flex-wrap gap-2"
-            >
-              {gallerySection.categories.map((cat) => {
-                const count =
-                  cat === "All"
-                    ? gallerySection.items.length
-                    : gallerySection.items.filter((i) => i.category === cat).length;
-                const isActive = activeCategory === cat;
+            <div className="lg:col-span-6">
+              <p className="text-base leading-relaxed text-gallery-muted sm:text-lg">
+                {gallerySection.subheading}
+              </p>
 
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveCategory(cat)}
-                    className={`px-3.5 py-2 font-mono text-xs uppercase tracking-[0.14em] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gallery-indigo ${
-                      isActive
-                        ? "bg-gradient-to-r from-gallery-indigo to-gallery-amber text-white"
-                        : "border border-gallery-border bg-gallery-surface text-gallery-muted hover:border-gallery-indigo hover:text-gallery-text"
-                    }`}
-                  >
-                    {cat} <span className="opacity-70">({count})</span>
-                  </button>
-                );
-              })}
+              <div
+                role="tablist"
+                aria-label="Filter gallery by discipline"
+                className="mt-6 flex flex-wrap gap-2"
+              >
+                {gallerySection.categories.map((cat) => {
+                  const count =
+                    cat === "All"
+                      ? gallerySection.items.length
+                      : gallerySection.items.filter((i) => i.category === cat)
+                          .length;
+                  const isActive = activeCategory === cat;
+
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => onCategoryChange(cat)}
+                      className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-gallery-indigo ${
+                        isActive
+                          ? "indigo-btn shadow-md"
+                          : "border border-gallery-border bg-gallery-surface text-gallery-muted hover:border-gallery-indigo hover:text-gallery-text"
+                      }`}
+                    >
+                      {cat} <span className="opacity-75">({count})</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* True CSS Multi-Column Masonry Grid */}
-        <div className="mt-10 columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3">
-          {filteredItems.map((item, idx) => (
+        <div className="mt-12 columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3">
+          {filteredItems.map((item) => (
             <article
               key={item.id}
-              className="group break-inside-avoid border border-gallery-border bg-gallery-surface p-2.5 transition-colors hover:border-gallery-indigo"
+              className="group break-inside-avoid overflow-hidden rounded-3xl bg-gallery-surface/65 p-3 transition-transform duration-300 hover:-translate-y-1"
             >
               <button
                 type="button"
                 onClick={() => setLightboxId(item.id)}
-                className="relative block w-full overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gallery-indigo"
+                className="relative block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gallery-indigo"
                 aria-label={`Open ${item.title} in lightbox`}
               >
-                <div className={`relative w-full overflow-hidden bg-gallery-elevated ${aspectClassMap[item.aspect]}`}>
+                <div
+                  className={`relative w-full overflow-hidden rounded-2xl bg-gallery-elevated ${aspectClassMap[item.aspect]}`}
+                >
                   <Image
                     src={item.image}
                     alt={item.alt}
@@ -123,36 +132,31 @@ export function MasonryGallery({ onSelectShootCategory }: MasonryGalleryProps) {
                     className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                   />
 
-                  {/* Hover Darkroom Gradient Overlay */}
-                  <div className="pointer-events-none absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-black/85 via-black/20 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-amber-300">
-                        PLATE {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <span className="flex h-7 w-7 items-center justify-center border border-white/30 bg-black/50 text-white">
-                        <Expand className="h-3.5 w-3.5" />
+                  <div className="pointer-events-none absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-black/80 via-black/15 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <div className="flex items-center justify-end">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-black/50 text-white backdrop-blur-md">
+                        <Expand className="h-4 w-4" aria-hidden="true" />
                       </span>
                     </div>
 
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-indigo-200">
-                        {item.exif.camera} · {item.exif.settings}
+                      <p className="text-xs font-medium text-white/90">
+                        {item.details.medium}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                {/* Swiss Caption Strip */}
-                <div className="flex items-baseline justify-between gap-3 pt-3">
+                <div className="flex items-baseline justify-between gap-3 px-1.5 pt-3.5 pb-1">
                   <div>
-                    <h3 className="font-display text-base font-semibold leading-snug text-gallery-text">
+                    <h3 className="font-display text-lg font-bold leading-snug text-gallery-text">
                       {item.title}
                     </h3>
-                    <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.12em] text-gallery-muted">
+                    <p className="mt-0.5 text-sm text-gallery-muted">
                       {item.location}
                     </p>
                   </div>
-                  <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-gallery-indigo">
+                  <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.12em] text-gallery-indigo">
                     {item.category}
                   </span>
                 </div>
@@ -164,6 +168,8 @@ export function MasonryGallery({ onSelectShootCategory }: MasonryGalleryProps) {
 
       <LightboxModal
         item={activeItem}
+        currentIndex={activeIndex}
+        totalCount={filteredItems.length}
         onClose={() => setLightboxId(null)}
         onPrev={handlePrev}
         onNext={handleNext}

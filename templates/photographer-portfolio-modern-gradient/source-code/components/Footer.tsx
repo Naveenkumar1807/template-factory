@@ -4,29 +4,34 @@ export function Footer() {
   const { brand, navigation, contact, footer } = siteConfig;
 
   return (
-    <footer className="bg-gallery-bg py-12">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 border-b border-gallery-border pb-10 md:grid-cols-12">
+    <footer
+      id="site-footer"
+      className="border-t border-gallery-border bg-gallery-surface/75 py-14 sm:py-16"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 gap-10 border-b border-gallery-border pb-10 md:grid-cols-12">
           <div className="md:col-span-6">
-            <p className="font-display text-xl font-bold uppercase tracking-[0.12em] text-gallery-text">
+            <p className="font-display text-2xl font-bold tracking-tight text-gallery-text">
               {brand.name}
             </p>
-            <p className="mt-2 max-w-md text-sm text-gallery-muted">{brand.tagline}</p>
-            <p className="mt-4 font-mono text-[11px] tracking-[0.14em] text-gallery-muted">
-              {brand.coordinateLabel}
+            <p className="mt-3 max-w-md text-base leading-relaxed text-gallery-muted">
+              {brand.tagline}
+            </p>
+            <p className="mt-4 text-sm font-medium text-gallery-indigo">
+              {brand.locationLabel} · {brand.established}
             </p>
           </div>
 
           <div className="md:col-span-3">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gallery-amber">
-              INDEX
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gallery-indigo">
+              Explore
             </p>
-            <ul className="mt-3 space-y-2">
-              {navigation.map((item) => (
+            <ul className="mt-4 space-y-2.5">
+              {navigation.links.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="font-mono text-xs uppercase tracking-[0.14em] text-gallery-muted hover:text-gallery-text"
+                    className="text-sm font-medium text-gallery-muted transition hover:text-gallery-text"
                   >
                     {item.label}
                   </a>
@@ -36,12 +41,15 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gallery-indigo">
-              DISPATCH
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gallery-indigo">
+              Studio Desk
             </p>
-            <ul className="mt-3 space-y-2 font-mono text-xs text-gallery-muted">
+            <ul className="mt-4 space-y-2.5 text-sm text-gallery-muted">
               <li>
-                <a href={`mailto:${contact.email}`} className="hover:text-gallery-text">
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="transition hover:text-gallery-text"
+                >
                   {contact.email}
                 </a>
               </li>
@@ -51,7 +59,7 @@ export function Footer() {
                   href={contact.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-gallery-text"
+                  className="transition hover:text-gallery-text"
                 >
                   {contact.instagramHandle}
                 </a>
@@ -60,7 +68,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-6 font-mono text-[11px] text-gallery-muted">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-8 text-sm text-gallery-muted">
           <p>{footer.copyright}</p>
           <p>{footer.note}</p>
         </div>

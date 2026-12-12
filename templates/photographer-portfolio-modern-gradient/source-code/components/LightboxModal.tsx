@@ -7,6 +7,8 @@ import type { GalleryItem } from "@/site.config";
 
 interface LightboxModalProps {
   item: GalleryItem | null;
+  currentIndex: number;
+  totalCount: number;
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
@@ -15,6 +17,8 @@ interface LightboxModalProps {
 
 export function LightboxModal({
   item,
+  currentIndex,
+  totalCount,
   onClose,
   onPrev,
   onNext,
@@ -49,17 +53,16 @@ export function LightboxModal({
       onClick={onClose}
     >
       <div
-        className="relative grid max-h-[92vh] w-full max-w-6xl grid-cols-1 overflow-y-auto border border-white/15 bg-[#0e1016] text-[#f4f2ee] lg:grid-cols-12"
+        className="relative grid max-h-[92vh] w-full max-w-6xl grid-cols-1 overflow-y-auto rounded-3xl border border-white/15 bg-[#0e1016] text-[#f4f2ee] shadow-2xl lg:grid-cols-12"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close Button */}
         <button
           type="button"
           onClick={onClose}
           aria-label="Close lightbox"
-          className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center border border-white/20 bg-black/70 text-white transition-colors hover:border-white focus:outline-none focus-visible:ring-2 focus-visible:ring-gallery-indigo"
+          className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white transition hover:border-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#818CF8]"
         >
-          <X className="h-4 w-4" />
+          <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
         {/* Image Stage */}
@@ -78,62 +81,75 @@ export function LightboxModal({
             type="button"
             onClick={onPrev}
             aria-label="Previous photograph"
-            className="absolute left-3 top-1/2 -translate-y-1/2 border border-white/20 bg-black/60 p-2.5 text-white transition-colors hover:bg-black"
+            className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-black/65 p-3 text-white transition hover:bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#818CF8]"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
 
           <button
             type="button"
             onClick={onNext}
             aria-label="Next photograph"
-            className="absolute right-3 top-1/2 -translate-y-1/2 border border-white/20 bg-black/60 p-2.5 text-white transition-colors hover:bg-black"
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-black/65 p-3 text-white transition hover:bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-[#818CF8]"
           >
-            <ChevronRight className="h-5 w-5" />
+            <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Plate Metadata Sidebar */}
+        {/* Metadata Sidebar */}
         <div className="flex flex-col justify-between border-t border-white/10 p-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:p-8">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-indigo-300">
-              {item.category} · {item.year}
-            </p>
-            <h3 className="mt-2 font-display text-2xl font-bold leading-tight text-white">
+            <div className="flex items-center justify-between gap-2 pr-10">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#818CF8]">
+                {item.category} · {item.year}
+              </p>
+              <p className="text-xs font-medium text-white/60">
+                {currentIndex + 1} / {totalCount}
+              </p>
+            </div>
+
+            <h3 className="mt-3 font-display text-2xl font-bold leading-tight text-white">
               {item.title}
             </h3>
 
-            <p className="mt-2 flex items-center gap-1.5 font-mono text-xs text-white/70">
-              <MapPin className="h-3.5 w-3.5 text-amber-400" />
+            <p className="mt-2 flex items-center gap-1.5 text-sm text-white/75">
+              <MapPin className="h-4 w-4 text-[#818CF8]" aria-hidden="true" />
               <span>{item.location}</span>
             </p>
 
-            <p className="mt-5 text-sm leading-relaxed text-white/80">
+            <p className="mt-5 text-base leading-relaxed text-white/80">
               {item.caption}
             </p>
 
-            {/* Technical EXIF Table */}
             <div className="mt-6 border-t border-white/10 pt-5">
-              <p className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">
-                <Camera className="h-3.5 w-3.5 text-indigo-400" />
-                <span>Technical Plate EXIF</span>
+              <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-white/60">
+                <Camera className="h-4 w-4 text-[#818CF8]" aria-hidden="true" />
+                <span>Camera & Medium</span>
               </p>
-              <dl className="space-y-2.5 font-mono text-xs">
+              <dl className="space-y-2.5 text-sm">
                 <div className="flex justify-between gap-4 border-b border-white/5 pb-2">
-                  <dt className="text-white/50">CAMERA</dt>
-                  <dd className="text-right text-white">{item.exif.camera}</dd>
+                  <dt className="text-white/55">Camera</dt>
+                  <dd className="text-right font-medium text-white">
+                    {item.details.camera}
+                  </dd>
                 </div>
                 <div className="flex justify-between gap-4 border-b border-white/5 pb-2">
-                  <dt className="text-white/50">OPTIC</dt>
-                  <dd className="text-right text-white">{item.exif.lens}</dd>
+                  <dt className="text-white/55">Optic</dt>
+                  <dd className="text-right font-medium text-white">
+                    {item.details.lens}
+                  </dd>
                 </div>
                 <div className="flex justify-between gap-4 border-b border-white/5 pb-2">
-                  <dt className="text-white/50">EXPOSURE</dt>
-                  <dd className="text-right text-white">{item.exif.settings}</dd>
+                  <dt className="text-white/55">Exposure</dt>
+                  <dd className="text-right font-medium text-white">
+                    {item.details.exposure}
+                  </dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-white/50">MEDIUM</dt>
-                  <dd className="text-right text-amber-300">{item.exif.stock}</dd>
+                  <dt className="text-white/55">Medium</dt>
+                  <dd className="text-right font-medium text-[#A5B4FC]">
+                    {item.details.medium}
+                  </dd>
                 </div>
               </dl>
             </div>
@@ -142,7 +158,7 @@ export function LightboxModal({
           <button
             type="button"
             onClick={() => onEnquire(item)}
-            className="mt-8 w-full bg-gradient-to-r from-indigo-500 via-violet-500 to-amber-500 px-5 py-3.5 font-mono text-xs uppercase tracking-[0.16em] text-white transition-opacity hover:opacity-95"
+            className="mt-8 w-full rounded-full bg-[#818CF8] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0A0B0E] transition hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             Enquire Similar Commission
           </button>

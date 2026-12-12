@@ -3,36 +3,35 @@
 - **Product ID:** P010
 - **Product Name:** Photographer Portfolio
 - **Slug:** `photographer-portfolio-modern-gradient`
-- **Design Style:** Modern Gradient (`asymmetric Swiss grid` + Darkroom Silver & Malabar Indigo + `cursor-follow` lens spotlight)
-- **Target Market:** India (pricing in INR, cities: Mumbai, Goa, Jaipur, Udaipur, New Delhi)
+- **Design Style:** Modern Gradient (`asymmetric Swiss grid` + Malabar Indigo `#3B4CCA` / `#818CF8` + archival paper `#F7F5F2` / darkroom obsidian `#0A0B0E` + `cursor-follow` ambient spotlight)
+- **Target Market:** India (pricing in INR, cities: Mumbai, Goa, Jaipur, Udaipur, New Delhi, Bengaluru)
 
-## What Was Built
+## What Was Built (Commercial 11-Section Upgrade)
 1. **Single-Source Configuration (`source-code/site.config.ts`)**:
-   - All studio copy, coordinates, navigation, SEO & OpenGraph metadata, light & dark palette tokens, 7 masonry gallery plates with EXIF metadata, 3 commission packages in INR (`₹48,000`, `₹1,65,000`, `₹3,10,000`) + 4 add-ons, client notes, press list, booking form options, WhatsApp number/message, and Google Maps embed URL.
-2. **Design & Components (`source-code/app/` & `source-code/components/`)**:
-   - `app/layout.tsx` & `app/globals.css`: Google Fonts (`Syne`, `Plus Jakarta Sans`, `JetBrains Mono`), FOUC-free dark/light theme initializer, skip-to-content link, and Darkroom Silver & Malabar Indigo CSS variables & mesh gradient utilities.
-   - `components/CursorSpotlight.tsx`: Signature `cursor-follow` darkroom gradient spotlight and subtle viewfinder ring (respects `prefers-reduced-motion` and fine pointers).
-   - `components/Header.tsx`: Sticky Swiss header with monogram, navigation, Dark/Light mode toggle, and mobile drawer.
-   - `components/HeroSection.tsx`: Asymmetric 12-column Swiss grid with `Syne` display typography and staggered dual-frame showcase with live EXIF captions.
-   - `components/MasonryGallery.tsx` & `components/LightboxModal.tsx`: Responsive CSS multi-column masonry grid (`3/4`, `4/3`, `2/3`, `16/9`, `1/1`), discipline filter tabs (`All`, `Weddings`, `Editorial`, `Architecture`, `Portraits`), hover EXIF overlay, and keyboard-navigable lightbox (`Esc`, `←`, `→`).
-   - `components/AboutSection.tsx`: Studio practice narrative, numbered craft pillars, and camera/optical kit inventory.
-   - `components/PackagesSection.tsx`: Tiered INR commission packages + optional archival add-ons that pre-select the chosen tier in the booking form.
-   - `components/TestimonialsSection.tsx`: Asymmetric editorial pull-quotes and publications strip.
-   - `components/BookingSection.tsx`: Interactive booking enquiry form with client-side validation, confirmation summary, direct pre-filled WhatsApp brief button, studio hours/address, and Google Maps embed.
-   - `components/WhatsAppButton.tsx` & `components/Footer.tsx`: Floating WhatsApp CTA and archival index footer.
-3. **Bespoke Assets (`source-code/public/images/`)**:
-   - 8 AI-generated commercial-safe photography visuals (`hero-udaipur-arch.jpg`, `gallery-goa-monsoon.jpg`, `gallery-wedding-details.jpg`, `gallery-mumbai-editorial.jpg`, `gallery-jaipur-dusk.jpg`, `gallery-portrait-silhouette.jpg`, `gallery-stepwell-light.jpg`, `studio-craft-stilllife.jpg`).
-4. **Documentation & Package Files**:
-   - `README.md`, `ASSETS.md`, `CHANGELOG.md`, `LICENSE`, `metadata.json`, `documentation/SETUP.md`, `documentation/gumroad-description.md`.
+   - Centralizes all brand details, SEO/OpenGraph tags, light & dark palette tokens (Malabar Indigo `#3B4CCA` light / `#818CF8` dark), 5 header navigation links, hero stage, trust strip publications & stats, 4 featured commission series, 4 numbered studio process steps, 8 masonry gallery plates with camera/medium metadata, 4 client/editor testimonials, 6 INR commission tiers across `Elopement & Editorial` and `Multi-Day Celebrations` modes + 4 archival add-ons, 5 FAQ items, validated booking form options, WhatsApp handoff config, and Mumbai studio Google Maps embed URL.
+2. **Typography & Offline-Safe Fonts (`source-code/app/layout.tsx`, `app/globals.css`, `tailwind.config.ts`)**:
+   - Strict 2-font system: **Syne** (display) + **Plus Jakarta Sans** (body), loaded via `<link rel="stylesheet">` from Google Fonts so offline builds never fail trying to fetch fonts at compile time.
+   - Removed all `font-mono` / `JetBrains Mono` classes and tiny EXIF monospace badges.
+   - Includes FOUC-free dark/light mode script, `ProfessionalService` JSON-LD structured data, accessible skip-to-content link, `SmoothScroll` (Lenis), and `ToastProvider`.
+3. **Complete 11-Section Landing Page Blueprint (`source-code/components/`)**:
+   - `Header.tsx`: Sticky blurred Swiss navbar with custom aperture SVG emblem, 5 links, light/dark toggle, 1 CTA button, and Escape-dismissible mobile drawer.
+   - `HeroSection.tsx`: Full-width atmospheric editorial stage featuring `hero-udaipur-arch.jpg` with subtle gradient scrim, 1 `Syne` headline, 1 sub-line, and 2 CTAs (zero stat boxes or EXIF badges inside the hero).
+   - `TrustStrip.tsx`: Single-row editorial publications and studio commission count.
+   - `FeaturedStories.tsx`: 4 curated commission series with large rounded `.jpg` imagery, mobile horizontal snap slider, asymmetric Swiss desktop grid, and click-through filtering to the Masonry Archive.
+   - `ProcessSection.tsx`: 4 numbered workflow steps (`01` Creative Treatment, `02` Location & Light Scout, `03` Analog & Digital Capture, `04` Archival Delivery) paired with `studio-craft-stilllife.jpg`.
+   - `MasonryGallery.tsx` & `LightboxModal.tsx`: Filterable masonry archive (`All`, `Weddings`, `Editorial`, `Architecture`, `Portraits`) with keyboard-accessible lightbox (`Escape`, `ArrowLeft`, `ArrowRight`) and direct commission prefill.
+   - `TestimonialsSlider.tsx`: Interactive couple & creative director quote slider with next/prev controls and slide tabs.
+   - `PackagesSection.tsx`: Transparent INR tiers with `Elopement & Editorial` / `Multi-Day Celebrations` toggle, Toast feedback, booking prefill, and archival add-ons strip.
+   - `FaqAccordion.tsx`: Accessible accordion covering destination travel, turnaround timelines, 120mm film workflow, print rights, and booking retainers.
+   - `BookingSection.tsx`: Final CTA band + validated commission booking form + Toast confirmation + pre-filled WhatsApp handoff + Kala Ghoda Mumbai studio info and Google Maps embed.
+   - `Footer.tsx` (`#site-footer`), footer-aware `WhatsAppButton.tsx`, `CursorSpotlight.tsx`, and `Reveal.tsx` (all respecting `prefers-reduced-motion`).
 
 ## Verification & Checks
-- **`21st` MCP lookup:** Denied by permission policy (`user denied permission for mcp(21st/search)`). Components were authored from scratch adhering to `rules.md` Design DNA.
-- **`bash scripts/check.sh photographer-portfolio-modern-gradient`:** **FAILED** during `npm install` (`npm error code ENOTFOUND registry.npmjs.org`) because the terminal sandbox blocks outbound network access, and retrying with `BypassSandbox: true` was denied by unattended permission policy.
-- **`npm run lint`, `npx tsc --noEmit`, `npm run build`:** Not executed because `node_modules` could not be installed offline inside the sandbox.
-- **Dev server & Preview Screenshots (`preview/cover.png`, `desktop.png`, `tablet.png`, `mobile.png`):** Not captured because Next.js dependencies (`node_modules`) could not be installed and neither Chromium/Playwright CLI nor an approved browser MCP session was available.
+- **`npm run lint` (`next lint`):** Passed with exit code 0 (zero errors, zero warnings after suppressing `@next/next/no-page-custom-font` for the App Router `<link>` stylesheet).
+- **`npx tsc --noEmit`:** Passed with exit code 0.
+- **`npm run build` (`next build`):** Passed with exit code 0 (`/` static route compiled cleanly).
+- **Lighthouse & Preview Screenshots:** Not tested in this upgrade run; existing `preview/` assets or screenshot capture require a separate headless browser run.
 
 ## Known Limitations
-- Dependencies in `source-code/package.json` have not yet been installed, compiled, linted, or type-checked in this offline sandbox.
-- Visual verification and `preview/` screenshots (`cover.png`, `desktop.png`, `tablet.png`, `mobile.png`) have not been generated yet.
-- `dist/photographer-portfolio-modern-gradient-v1.0.0.zip` was not built because `scripts/check.sh` failed at `npm install`.
-- Booking form is frontend-only (validates input, displays confirmation, and opens a pre-filled WhatsApp message via `wa.me`; no backend database/email API).
+- Booking form is frontend-only (validates input, triggers an accessible Toast notification + inline confirmation, and builds a pre-filled WhatsApp brief via `wa.me`; no backend email/CRM API).
+- Lighthouse scores and live browser screenshots were not run during this build verification pass.

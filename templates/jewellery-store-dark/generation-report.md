@@ -2,51 +2,51 @@
 
 ## 1. Architecture & Design Plan
 
-- **Brand Concept:** **Tarasha Atelier** — Heritage Polki, 22K BIS-Hallmarked Gold & Architectural Solitaires in Kala Ghoda, Mumbai (with festive Akshaya Tritiya & Bridal Trousseau privileges).
+- **Brand Concept:** **Tarasha Atelier** — Heritage Polki, 22K BIS-Hallmarked Gold & Architectural Solitaires in Kala Ghoda, Mumbai (with seasonal Akshaya Tritiya & Bridal Trousseau privileges).
 - **Design DNA:**
-  - **Layout:** `editorial magazine` (asymmetric 12-column editorial cover spread, broadsheet festive privilege ledger, filterable collection showcase with featured lead piece + staggered magazine gallery, two-chapter lookbook, BIS 916 HUID craft covenant, and Kala Ghoda showroom footer with Google Maps embed).
-  - **Typography:** `Bodoni Moda` (editorial display serif) + `Plus Jakarta Sans` (body & UI sans) + `Space Mono` (SKU codes, BIS 916 specs, gram weights, and tabular INR pricing).
-  - **Palette:** *Kala Ghoda Obsidian & Makrana Marble* — Dark-first obsidian (`#0D0B0C` / `#161214`) with warm ivory (`#F5EFEA`), brushed 22K antique brass (`#D4A373`), and Jaipur garnet (`#A63A3A`); Light mode switches to Makrana warm marble (`#F9F6F2`) with charcoal ink (`#1A1617`) and burnished brass (`#9A6430`).
-  - **Signature Interaction:** `scroll-linked reveal` (`ScrollReveal` IntersectionObserver fade/glide + top `ScrollProgressBar`, with `prefers-reduced-motion` support).
+  - **Layout:** `editorial magazine` — Complete 11-section landing page with generous whitespace (`py-20` to `py-32`), large rounded `.jpg` editorial plates, minimal borders, and asymmetric magazine spreads.
+  - **Typography (2 Fonts Max):** `Bodoni Moda` (high-contrast editorial display serif) + `Plus Jakarta Sans` (body copy, UI controls, and `tabular-nums` INR pricing & gram weights). All monospace/Space Mono labels removed.
+  - **Palette:** *Kala Ghoda Obsidian & Makrana Marble* — Dark-first obsidian (`#0D0B0C` canvas, `#161214` smoked onyx surface, `#1E181B` espresso atelier card, `#F5EFEA` warm ivory silk, `#A89C96` ash taupe) with **Brushed Antique Brass** (`#D4A373` dark / `#9E6B38` light) as the single main accent, plus Makrana Marble light mode (`#F9F6F2` canvas, `#F1ECE4` linen, `#FFFFFF` card, `#1A1617` charcoal ink).
+  - **Signature Interaction:** `scroll-linked reveal` (`Reveal` IntersectionObserver fade/glide + subtle top `ScrollProgressBar` + `SmoothScroll` via `lenis`, all respecting `prefers-reduced-motion`).
 
 ### File Structure (`source-code/`)
-- `site.config.ts` — Single source of truth for brand details, dark/light theme hex tokens, SEO metadata, WhatsApp concierge settings, showroom address & Google Maps embed URL, festive offers, 6 collection pieces, 2 lookbook chapters, and craft covenant pillars.
-- `app/layout.tsx` — Root App Router layout injecting dynamic CSS variables from `site.config.ts`, dark-mode initialization script, skip-to-content link, and Open Graph SEO metadata.
-- `app/globals.css` — Google Fonts import (`Bodoni Moda`, `Plus Jakarta Sans`, `Space Mono`), Tailwind CSS layers, and `.reveal-base` scroll-reveal transitions.
+- `site.config.ts` — Single source of truth for brand details, dark/light theme hex tokens, SEO metadata, WhatsApp concierge settings, showroom address & Google Maps embed URL, trust credentials, 6 collection pieces, 4 bespoke craft steps, 3 lookbook spreads, 4 collector testimonials, toggleable Bridal Trousseau / Everyday Fine tiers & festive offers, 5 FAQs, booking form options, and footer links.
+- `app/layout.tsx` — Root App Router layout injecting dynamic CSS variables from `site.config.ts`, dark-mode initialization script, skip-to-content link, and Open Graph + Twitter SEO metadata.
+- `app/globals.css` — Google Fonts import (`Bodoni Moda`, `Plus Jakarta Sans`), Tailwind CSS layers, `.no-scrollbar` utility, and `prefers-reduced-motion` rules.
 - `app/page.tsx` — Entry page rendering `JewelleryStorePage`.
-- `components/` — `ThemeProvider.tsx`, `ScrollReveal.tsx`, `Navbar.tsx`, `HeroSpread.tsx`, `FestiveOffers.tsx`, `CollectionShowcase.tsx`, `LookbookSection.tsx`, `CraftChronicle.tsx`, `ShowroomFooter.tsx`, `WhatsAppModal.tsx`, `WhatsAppFab.tsx`, `JewelleryStorePage.tsx`.
-- `public/images/` — 8 original studio jewellery & goldsmith workbench photographs (`.jpg`) generated specifically for this template.
+- `components/` (11-section architecture + utilities):
+  1. `Navbar.tsx` — Sticky blurred header with custom geometric SVG gem emblem, 5 links, dark/light toggle, WhatsApp Concierge CTA, and accessible mobile drawer.
+  2. `HeroSection.tsx` — Full-width atmospheric hero featuring `hero-polki-editorial.jpg`, one `Bodoni Moda` headline, one sub-line, and two CTAs (zero edition stamps or stat boxes).
+  3. `TrustStrip.tsx` — Single-row BIS 916 HUID, IGI & SGL diamond certification, 100% gold value exchange, and insured vault delivery credentials.
+  4. `CollectionShowcase.tsx` — Filterable archive (`All`, `Bridal Polki`, `22K Gold`, `Solitaire Diamonds`, `Temple & Heritage`) with lead editorial showcase, rounded `.jpg` cards, mobile horizontal snap slider with scroll controls, and WhatsApp enquiry modal trigger.
+  5. `ProcessSection.tsx` — 4 numbered bespoke craft steps (`01 Private Sketching`, `02 Gemstone Selection`, `03 Jadau & Setting`, `04 Hallmarked Handover`).
+  6. `LookbookLightbox.tsx` — Asymmetric editorial lookbook spreads with piece breakdowns, styling enquiry trigger, and keyboard-accessible lightbox (`Escape`, `ArrowLeft`, `ArrowRight`).
+  7. `TestimonialsSlider.tsx` — Interactive bridal & heirloom collector testimonials slider with prev/next buttons and slide tabs.
+  8. `PricingAndFestiveOffers.tsx` — Commissioning tiers & festive making-charge offers in INR with **Bridal Trousseau / Everyday Fine** toggle, booking form prefill, and direct WhatsApp claim trigger.
+  9. `FaqAccordion.tsx` — Accessible FAQ accordion (`aria-expanded`, `aria-controls`) covering BIS HUID verification, polki billing, custom sizing, insured delivery, and 45-day gold rate protection.
+  10. `ShowroomBookingAndMap.tsx` — Validated Private Salon Viewing booking form (Name, 10-digit Phone, Date, Format, Prefilled Tier) with Toast notification, WhatsApp handoff, and Google Maps `<iframe>` embed.
+  11. `ShowroomFooter.tsx` (`#site-footer`) + `WhatsAppFab.tsx` (footer-aware `IntersectionObserver` floating button) + `WhatsAppModal.tsx` + `Toast.tsx` + `SmoothScroll.tsx` + `Reveal.tsx` + `ThemeProvider.tsx`.
+- `public/images/` — 8 original studio jewellery & goldsmith workbench photographs (`.jpg`).
 
 ---
 
 ## 2. What Was Built & Verified
 
-- **All Features Implemented:**
-  - Editorial magazine cover hero with inset portrait plate and direct piece WhatsApp trigger.
-  - Seasonal festive privileges ledger (`PRIVILEGE 01`–`03`) with one-click WhatsApp offer claim.
-  - Collection showcase with live category filter tabs (`All`, `Bridal Polki`, `22K Gold`, `Solitaire Diamonds`, `Temple & Heritage`), gram weights, BIS purity specs, INR prices, and `Enquire on WhatsApp` modal.
-  - Two-chapter editorial lookbook with clickable SKU piece breakdowns and full-look styling enquiry.
-  - BIS 916 HUID craft covenant ledger (`01`–`04`).
-  - Kala Ghoda flagship salon section with live Google Maps `<iframe>` embed, directions link, and floating WhatsApp concierge button.
-  - Persistent Dark/Light theme switcher (`Kala Ghoda Obsidian` / `Makrana Marble`).
-- **Quality Gates (`bash scripts/check.sh jewellery-store-dark`):**
-  - `npm ci`: **PASSED** (360 packages installed from cache).
+- **All 11 Blueprint Sections & Interactive Features Implemented:**
+  - Removed all `font-mono` / `Space Mono` classes and tiny uppercase ledger labels; unified typography on `Bodoni Moda` + `Plus Jakarta Sans`.
+  - Added `SmoothScroll` (Lenis 1.3.30), `TrustStrip`, `ProcessSection`, `LookbookLightbox` (keyboard Escape/ArrowLeft/ArrowRight), `TestimonialsSlider`, `PricingAndFestiveOffers` (with Bridal Trousseau / Everyday Fine toggle & booking prefill), `FaqAccordion`, `ShowroomBookingAndMap` (validated form + Toast + WhatsApp handoff + Google Maps embed), and footer-aware `WhatsAppFab`.
+- **Quality Gates (Run After Final Edit inside `source-code/`):**
   - `npm run lint`: **PASSED** (`No ESLint warnings or errors`).
   - `npx tsc --noEmit`: **PASSED** (0 TypeScript errors).
-  - `npm run build`: **PASSED** (`/` static prerendered, `19.1 kB` route, `122 kB` First Load JS).
-  - Secret scan: **PASSED** (no `.env*` files or secrets found).
-- **Local Server Verification:**
-  - `npm run start -- -p 3000` started cleanly (`Ready in 213ms`).
+  - `npm run build`: **PASSED** (`/` static prerendered, `25 kB` route, `136 kB` First Load JS, `103 kB` shared).
 
 ---
 
 ## 3. Known Limitations & Gaps
 
-1. **Automated Screenshots & Visual QA Not Completed (`preview/`):**
-   - `playwright/browser_navigate` was denied by tool permissions, and access to `localhost:3000` was declined at the browser access prompt during the browser subagent run. As a result, `preview/cover.png`, `preview/desktop.png`, `preview/tablet.png`, and `preview/mobile.png` could not be captured automatically and live visual rendering at `1280px`, `768px`, and `360px` was not inspected in a browser.
-2. **`21st` MCP Unavailable:**
-   - `21st/find` was denied by tool permissions; all UI sections and components were custom-built from scratch to match the Design DNA.
-3. **External Runtime Dependencies:**
-   - Google Fonts (`Bodoni Moda`, `Plus Jakarta Sans`, `Space Mono`) and the Google Maps `<iframe>` require client internet connectivity at runtime.
-4. **Static Client-Side Concierge (No Backend):**
-   - Collection pricing is curated via `site.config.ts` (not connected to a live MCX/IBJA bullion rate API), and WhatsApp enquiries compose a `https://wa.me/...` URL client-side without persisting leads to a database.
+1. **Automated Screenshots & Lighthouse Not Run in This Session:**
+   - Visual browser screenshots (`preview/`) and Lighthouse audits were not executed in this pass (`not tested`).
+2. **External Runtime Dependencies:**
+   - Google Fonts (`Bodoni Moda`, `Plus Jakarta Sans`) and the Google Maps `<iframe>` require client internet connectivity at runtime.
+3. **Static Client-Side Concierge (No Backend):**
+   - Collection pricing is curated via `site.config.ts` (not connected to a live MCX/IBJA bullion rate API), and both the WhatsApp Concierge modal and Private Viewing form compose `https://wa.me/...` handoff links client-side without persisting leads to a database.

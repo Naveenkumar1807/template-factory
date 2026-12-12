@@ -35,7 +35,7 @@ export function BentoTile({
     <div
       ref={tileRef}
       onMouseMove={handleMouseMove}
-      className={`bento-tile rounded-xl border border-hairline bg-surface ${className}`}
+      className={`bento-tile rounded-2xl border border-hairline bg-surface ${className}`}
       {...rest}
     >
       <div className="relative z-10 h-full">{children}</div>

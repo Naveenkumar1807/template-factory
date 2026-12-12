@@ -6,15 +6,15 @@ Every font, icon package, framework dependency, and photograph bundled in `real-
 
 | Font Family | Usage | Licence | Source |
 | :--- | :--- | :--- | :--- |
-| Bricolage Grotesque | Architectural display headings | SIL Open Font License 1.1 | Google Fonts |
-| Public Sans | Body copy, filters & enquiry form UI | SIL Open Font License 1.1 | Google Fonts |
-| Fira Mono | INR Crores/Lakhs pricing, EMI readouts & MahaRERA IDs | SIL Open Font License 1.1 | Google Fonts |
+| Bricolage Grotesque | Architectural display headings & quote typography | SIL Open Font License 1.1 | Google Fonts |
+| Public Sans | Body copy, tabular INR pricing, filters & form UI | SIL Open Font License 1.1 | Google Fonts |
 
 ## 2. Icons & Software Dependencies
 
 | Package | Purpose | Licence |
 | :--- | :--- | :--- |
-| `lucide-react` (`^0.475.0`) | UI, navigation, calculator, WhatsApp & map icons | ISC License |
+| `lenis` (`^1.3.30`) | Smooth scrolling with `prefers-reduced-motion` guard | MIT License |
+| `lucide-react` (`^0.475.0`) | UI, navigation, calculator, lightbox, WhatsApp & map icons | ISC License |
 | `next` (`^15.3.3`) | React App Router framework | MIT License |
 | `react` / `react-dom` (`^19.0.0`) | UI rendering runtime | MIT License |
 | `tailwindcss` (`^3.4.17`) | Utility-first CSS framework | MIT License |

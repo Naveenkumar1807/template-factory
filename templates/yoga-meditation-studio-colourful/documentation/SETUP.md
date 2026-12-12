@@ -15,21 +15,21 @@ Visit `http://localhost:3000`.
 ## 3. Customising Content (`site.config.ts`)
 You do **not** need to edit React components to launch your studio site. Open `source-code/site.config.ts`:
 1. **Brand & SEO (`brand`, `seo`):** Set your shala name, city, tagline, OpenGraph image, and keywords.
-2. **Colours (`theme.light`, `theme.dark`):** Adjust `canvas`, `surface`, `card`, `ink`, `muted`, `border`, and the 4 accent hues (`saffron`, `magenta`, `peacock`, `turmeric`) for both Morning Shala (light) and Sandhya Dhyana (dark) modes.
+2. **Colours (`theme.light`, `theme.dark`):** Adjust `canvas`, `surface`, `card`, `ink`, `muted`, `border`, `saffron`, and `onSaffron` for both Morning Shala (light) and Sandhya Dhyana (dark) modes.
 3. **WhatsApp & Location (`contact`):**
    - Set `whatsappNumber` in international digits without `+` (for India: `9198XXXXXXXX`).
    - Update `addressLines`, `timings`, and `googleMapsEmbedUrl` (from Google Maps -> Share -> Embed a map -> copy the `src` URL).
-4. **Classes & Passes (`scheduleSection`):** Add or edit `sessions` (day tags, time, instructor, room, INR drop-in rate) and `passes`.
-5. **Instructors (`instructorsSection`):** Update `instructors` bios, lineages, languages, and portrait paths.
-6. **Retreats (`retreatsSection`):** Edit retreat dates, Twin-Share & Private Single INR pricing, daily flow, and inclusions.
+4. **Classes & Passes (`scheduleSection`, `pricingSection`):** Add or edit `sessions` (day tags, time, instructor, room, INR drop-in rate), `studioPasses`, and `retreats`.
+5. **Instructors & Gallery (`instructorsSection`, `gallerySection`):** Update `instructors` bios, lineages, languages, sanctuary backdrops, and gallery photography.
 
 ## 4. Replacing Images (`public/images/`)
-Drop your studio photos or SVG illustrations inside `source-code/public/images/` and update the matching paths in `site.config.ts`:
+Drop your studio photos inside `source-code/public/images/` and update the matching paths in `site.config.ts`:
 - `hero-shala.jpg` (recommended 16:9 landscape, e.g. `1600x900`)
-- `pranayama-hall.jpg` (recommended 4:3)
-- `sound-ritual.svg` (or `.jpg`)
-- `coorg-retreat.svg`, `rishikesh-retreat.svg`, `gokarna-retreat.svg`
-- `instructor-*.svg` (or `.jpg`)
+- `pranayama-hall.jpg`
+- `sound-ritual.jpg`
+- `botanical-ritual.jpg`
+- `sanctuary-courtyard.jpg`
+- `abhyanga-restorative.jpg`
 
 ## 5. Deploying to Vercel
 1. Push `source-code/` to a GitHub, GitLab, or Bitbucket repository.
