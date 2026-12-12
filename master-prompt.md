@@ -17,6 +17,41 @@ You are building a premium, sellable website template. Read `templates/<slug>/br
 
 Never invent licences. If unsure about an asset's licence, do not use it.
 
+## LANDING PAGE BLUEPRINT (mandatory)
+
+Build a FULL landing page, not a dashboard. Required sections in order:
+
+1. Navbar: logo, 4-5 links, one CTA button, sticky with blur
+2. Hero: full-width, ONE big headline, one sub-line, two buttons max,
+   one large background image/video/art. No stat cards, no boxes in the hero.
+3. Trust strip: logos / numbers / ratings in one clean row
+4. Services or Packages: 3-6 items with large imagery, a slider on mobile
+5. How it works: 3-4 numbered steps
+6. Gallery with lightbox
+7. Testimonials slider
+8. Pricing or Packages comparison (if it fits the business)
+9. FAQ accordion
+10. Final CTA band + enquiry form (validated) + Google Maps
+11. Footer with links, contact, socials
+
+DESIGN RULES:
+
+- Max 2 fonts (one display, one body). Body text 16-18px. No tiny monospace labels.
+- One main accent colour plus neutrals. Do NOT use a different colour per card.
+- Generous whitespace: sections have 96-128px vertical padding on desktop.
+- Large rounded images, few borders, few boxes. Prefer full-width sections.
+- Each section has one clear heading, one sub-line, and one focus.
+- Motion: reveal-on-scroll, hover lift on cards, Lenis smooth scroll.
+  Respect prefers-reduced-motion.
+- Floating WhatsApp button must not cover content (offset it, hide on the footer).
+
+SELF-REVIEW (before finishing):
+
+- Take desktop, tablet and mobile screenshots.
+- Check each: nothing clipped or overlapping, text readable, spacing even,
+  images not stretched, buttons not covering content.
+- Fix problems and re-check ONCE. List anything still wrong in generation-report.md.
+
 ## UI ENHANCEMENT & LICENSING RULES (mandatory)
 
 APPROVED LIBRARIES (permissive licences only: MIT, ISC, Apache-2.0, OFL):

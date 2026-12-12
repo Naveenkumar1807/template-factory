@@ -1,5 +1,5 @@
 {
-  "name": "Nila Trails — Travel Agency (Pastel)",
+  "name": "Vihaan Voyages — Travel Agency (Pastel)",
   "slug": "travel-agency-pastel",
   "product_id": "P013",
   "category": "Travel & Stay",
@@ -13,6 +13,7 @@
     "Next.js 15 (App Router)",
     "TypeScript",
     "Tailwind CSS",
+    "Lenis Smooth Scroll",
     "Lucide React"
   ]
 }

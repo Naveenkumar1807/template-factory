@@ -1,87 +1,87 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-bg: #faf7f2;
-  --color-surface: #f2ece4;
-  --color-card: #ffffff;
-  --color-ink: #1e242b;
-  --color-muted: #5d6670;
-  --color-border: #e5ddd2;
-  --color-accent: #c95d49;
-  --color-accent-ink: #ffffff;
-  --color-accent-soft: #fbe7e2;
-  --color-pastel-mint: #dcece4;
-  --color-pastel-mint-ink: #1f4b3c;
-  --color-pastel-sky: #dceaf7;
-  --color-pastel-sky-ink: #1b466b;
-  --color-pastel-butter: #f9eed2;
-  --color-pastel-butter-ink: #5c4112;
-  --color-pastel-lavender: #eae3f6;
-  --color-pastel-lavender-ink: #3f2f60;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --color-bg: #F7F6F2;
+  --color-surface: #EEEDE7;
+  --color-card: #FFFFFF;
+  --color-ink: #17181C;
+  --color-muted: #5B5E68;
+  --color-border: #E2E0D8;
+  --color-accent: #5B5EA6;
+  --color-accent-ink: #FFFFFF;
+  --color-accent-soft: #E4E5F7;
+  --color-accent-pastel: #C8CAEF;
 }
 
 .dark {
-  --color-bg: #13161b;
-  --color-surface: #1b2028;
-  --color-card: #232934;
-  --color-ink: #f4efea;
-  --color-muted: #a8b0ba;
-  --color-border: #323a47;
-  --color-accent: #f0a393;
-  --color-accent-ink: #1c1414;
-  --color-accent-soft: #3a2628;
-  --color-pastel-mint: #1f352e;
-  --color-pastel-mint-ink: #a6dfc7;
-  --color-pastel-sky: #1d3044;
-  --color-pastel-sky-ink: #a8d1f5;
-  --color-pastel-butter: #38301e;
-  --color-pastel-butter-ink: #f3d89b;
-  --color-pastel-lavender: #2b243b;
-  --color-pastel-lavender-ink: #cfc1f2;
+  --color-bg: #0B0C0F;
+  --color-surface: #13151A;
+  --color-card: #191C23;
+  --color-ink: #F2F1EC;
+  --color-muted: #9EA3AE;
+  --color-border: #262A34;
+  --color-accent: #BFC2F2;
+  --color-accent-ink: #11131A;
+  --color-accent-soft: #212438;
+  --color-accent-pastel: #C8CAEF;
 }
 
 html {
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  scroll-behavior: auto;
 }
 
 body {
   background-color: var(--color-bg);
   color: var(--color-ink);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  text-rendering: optimizeLegibility;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Subtle paper grain border treatment for bento postcards */
-.bento-card {
-  border: 1px solid var(--color-border);
-  border-radius: 1.5rem;
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 240ms ease;
+@media (min-width: 768px) {
+  body {
+    font-size: 17px;
+  }
 }
 
-.bento-card:hover {
-  transform: translateY(-2px);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.reveal-base {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
 }

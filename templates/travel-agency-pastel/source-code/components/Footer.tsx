@@ -1,36 +1,36 @@
 import React from "react";
-import { Compass, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/site.config";
-import { buildWhatsAppUrl } from "@/lib/format";
 
 export function Footer() {
   return (
-    <footer className="mt-10 border-t border-border bg-surface">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+    <footer
+      id="site-footer"
+      className="border-t border-border bg-surface/80 py-16 lg:py-20"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <div className="flex items-center gap-2.5">
-              <Compass className="h-5 w-5 text-accent" aria-hidden="true" />
-              <span className="font-display text-xl font-semibold text-ink">
-                {siteConfig.brand.name}
-              </span>
-            </div>
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
+            <p className="font-display text-2xl font-semibold tracking-tight text-ink">
+              {siteConfig.brand.name}
+            </p>
+            <p className="mt-3 max-w-sm text-base leading-relaxed text-muted">
               {siteConfig.footer.note}
             </p>
-            <p className="mt-3 font-mono text-[11px] text-muted">
-              {siteConfig.brand.coordinatesLabel}
+            <p className="mt-4 text-sm text-muted">
+              {siteConfig.brand.established}
             </p>
           </div>
 
-          <div className="md:col-span-4">
-            <h3 className="font-mono text-xs uppercase tracking-widest text-muted">Explore</h3>
-            <ul className="mt-3 grid grid-cols-2 gap-2 text-sm">
-              {siteConfig.footer.links.map((link) => (
+          <div className="md:col-span-3">
+            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-ink">
+              Explore
+            </h3>
+            <ul className="mt-4 space-y-3">
+              {siteConfig.navigation.links.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-ink transition-colors hover:text-accent hover:underline"
+                    className="text-base text-muted transition-colors hover:text-ink"
                   >
                     {link.label}
                   </a>
@@ -39,28 +39,49 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-3">
-            <h3 className="font-mono text-xs uppercase tracking-widest text-muted">
-              Instant Concierge
+          <div className="md:col-span-4">
+            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-ink">
+              Studio & Contact
             </h3>
-            <p className="mt-3 text-xs leading-relaxed text-muted">
-              {siteConfig.contact.addressLine1}, {siteConfig.contact.addressLine2}
-            </p>
-            <a
-              href={buildWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-xs font-medium text-accent-ink transition-opacity hover:opacity-90"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              <span>WhatsApp Desk</span>
-            </a>
+            <ul className="mt-4 space-y-3 text-base text-muted">
+              <li>{siteConfig.enquirySection.studioLocation.address}</li>
+              <li>
+                <a
+                  href={`mailto:${siteConfig.brand.email}`}
+                  className="hover:text-ink"
+                >
+                  {siteConfig.brand.email}
+                </a>
+              </li>
+              <li>{siteConfig.brand.phoneDisplay}</li>
+            </ul>
+
+            <div className="mt-6 flex flex-wrap gap-4">
+              {siteConfig.footer.socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target={social.href.startsWith("http") ? "_blank" : undefined}
+                  rel={
+                    social.href.startsWith("http")
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
+                  className="text-sm font-medium text-accent hover:underline"
+                >
+                  {social.label}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col justify-between gap-2 border-t border-border pt-6 text-xs text-muted sm:flex-row">
-          <p>{siteConfig.footer.copyright}</p>
-          <p>{siteConfig.brand.licenseNote}</p>
+        <div className="mt-14 flex flex-col gap-3 border-t border-border pt-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} {siteConfig.brand.name}. All rights
+            reserved.
+          </p>
+          <p>{siteConfig.footer.licenseNote}</p>
         </div>
       </div>
     </footer>

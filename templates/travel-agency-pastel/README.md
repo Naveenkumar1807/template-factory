@@ -1,16 +1,12 @@
-# Nila Trails — Pastel Travel Agency Website Template
+# Vihaan Voyages — Travel Agency Website Template (Pastel)
 
-A bespoke, responsive Next.js (App Router) + TypeScript + Tailwind CSS website template designed for Indian boutique travel agencies, mountain outfitters, and curated slow-travel collectives.
+An architectural, editorial-grade Next.js + TypeScript + Tailwind CSS landing page template crafted for Indian travel studios, boutique tour operators, and slow-travel agencies.
 
-Built around a **Pastel Bento Grid** design language (*Morning Postcard* light mode + *Twilight Train* dark mode), `Fraunces` + `Outfit` + `IBM Plex Mono` typography, and a **Sticky Storytelling** tour itinerary explorer.
-
-## Key Features
-- **Single-Config Customisation (`site.config.ts`)**: Edit all brand text, light & dark pastel colour palettes, destination postcards, tour packages, day-by-day itineraries, INR prices, WhatsApp numbers, Google Maps embed URLs, and SEO metadata in one file.
-- **Asymmetric Bento Destinations Mosaic**: Filterable by region (`Himalayas`, `Coast & Backwaters`, `Heritage & Desert`, `Northeast & Hills`) with quick postcard notes modal and 1-click enquiry pre-fill.
-- **Sticky Storytelling Tour Packages**: Pinned route summary, inclusions/exclusions/stay tabs, INR per-person pricing, and expandable day-by-day itinerary timeline.
-- **Interactive Trip Enquiry & WhatsApp Handoff**: Validated trip brief form with traveller counter, INR budget selector, trip mood pills, confirmation reference, and pre-filled WhatsApp message launch.
-- **Google Maps Studio Embed & Floating WhatsApp Concierge**: Ready out of the box from `site.config.ts`.
-- **Accessible & Fast**: Keyboard navigable, `prefers-reduced-motion` compliant, semantic landmarks, and zero external stock photo dependencies.
+## Highlights
+- **11-Section Editorial Blueprint:** Sticky blurred navbar, full-width atmospheric hero, trust strip, filterable circuits with mobile slider & day-by-day itinerary dialog, 4-step planning process, lightbox gallery, testimonial slider, couple/group INR pricing comparison, accessible FAQ accordion, validated trip enquiry form + Google Maps embed, and footer.
+- **Morning Chalk & Nocturne Horizon Themes:** Smooth light and dark mode toggle with one unified pastel iris accent plus stone neutrals.
+- **Single-File Customisation (`site.config.ts`):** Update brand identity, colours, circuits, day-by-day itineraries, pricing, testimonials, FAQs, WhatsApp number, and Google Maps embed URL in one place.
+- **Smooth Scroll & Accessibility:** Lenis smooth scrolling (honouring `prefers-reduced-motion`), keyboard-accessible lightbox/modals/accordions, semantic landmarks, and a floating WhatsApp concierge button that hides automatically over the footer.
 
 ## Quick Start
 
@@ -20,6 +16,11 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000) to preview the template locally.
 
-See [documentation/SETUP.md](documentation/SETUP.md) for customisation and Vercel/Netlify deployment instructions.
+## Customising Content & Visuals
+1. Open `source-code/site.config.ts` to edit all copy, INR tariffs, itineraries, WhatsApp number, and Google Maps embed URL.
+2. Update `source-code/app/globals.css` CSS variables and `source-code/site.config.ts` `colors` if you wish to change the accent or surface palette.
+3. Replace the original SVG landscape artwork in `source-code/public/images/` with your own photography or illustrations.
+
+See [documentation/SETUP.md](./documentation/SETUP.md) for full configuration and deployment instructions.

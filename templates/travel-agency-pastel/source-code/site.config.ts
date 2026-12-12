@@ -1,928 +1,935 @@
-/**
- * Nila Trails — Travel Agency Template Configuration
- *
- * Edit ONLY this file (`site.config.ts`) and replace images in `public/images/`
- * to customise all text, colours, destinations, tour packages, itineraries,
- * pricing, WhatsApp details, Google Maps embed, and SEO tags.
- */
-
-export type PastelTone = "rose" | "mint" | "sky" | "butter" | "lavender";
-
-export interface DestinationItem {
-  id: string;
-  name: string;
-  state: string;
-  region: "Himalayas" | "Coast & Backwaters" | "Heritage & Desert" | "Northeast & Hills";
-  tagline: string;
-  description: string;
-  bestSeason: string;
-  elevationOrClimate: string;
-  durationLabel: string;
-  startingPriceInr: number;
-  image: string;
-  imageAlt: string;
-  tone: PastelTone;
-  featured?: boolean;
-  highlights: string[];
-  linkedPackageId: string;
-}
+export type RegionKey =
+  | "All"
+  | "Himalayas"
+  | "Coast & Backwaters"
+  | "Heritage & Stones"
+  | "Northeast";
 
 export interface ItineraryDay {
-  day: number;
+  day: string;
   title: string;
-  route: string;
   stay: string;
   meals: string;
   summary: string;
-  highlights: string[];
 }
 
-export interface TourPackage {
+export interface TravelCircuit {
   id: string;
-  code: string;
-  name: string;
-  destination: string;
+  slug: string;
+  title: string;
+  region: Exclude<RegionKey, "All">;
+  location: string;
   duration: string;
-  nights: number;
-  days: number;
+  season: string;
+  elevationOrPace: string;
   pricePerPersonInr: number;
-  originalPriceInr?: number;
   groupSize: string;
-  pace: "Slow & Reflective" | "Balanced Explorer" | "High-Altitude Scenic";
-  bestMonths: string;
-  tone: PastelTone;
   image: string;
   imageAlt: string;
-  summary: string;
-  waypoints: string[];
+  shortDescription: string;
+  highlights: string[];
   inclusions: string[];
-  exclusions: string[];
-  stayNote: string;
   itinerary: ItineraryDay[];
 }
 
-export interface TravelStyleTile {
-  id: string;
-  code: string;
+export interface ProcessStep {
+  number: string;
   title: string;
-  subtitle: string;
-  tone: PastelTone;
-  detail: string;
-  span?: "wide" | "normal";
+  description: string;
 }
 
-export interface TravellerStory {
+export interface GalleryItem {
+  id: string;
+  title: string;
+  region: string;
+  caption: string;
+  note: string;
+  image: string;
+  alt: string;
+  featured?: boolean;
+}
+
+export interface TestimonialItem {
   id: string;
   quote: string;
   author: string;
-  city: string;
-  tripTaken: string;
-  month: string;
-  tone: PastelTone;
+  origin: string;
+  circuit: string;
+  rating: string;
+}
+
+export interface PricingTier {
+  id: string;
+  name: string;
+  subtitle: string;
+  couplePriceInr: number;
+  groupPriceInr: number;
+  unitLabel: string;
+  highlighted?: boolean;
+  features: string[];
+  ctaLabel: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
 }
 
 export const siteConfig = {
   brand: {
-    name: "Nila Trails",
-    tagline: "Slow Journeys & Curated Indian Escapes",
-    monogram: "NT",
-    coordinatesLabel: "18.5362° N · 73.8940° E — PUNE STUDIO",
-    established: "Est. 2019 · Koregaon Park, Pune",
-    licenseNote: "Sample itineraries, homestay names, and INR fares are illustrative placeholders editable in site.config.ts.",
+    name: "Vihaan Voyages",
+    tagline: "Slow Indian Circuits & Bespoke Stays",
+    city: "Fort Kochi, Kerala",
+    email: "concierge@vihaanvoyages.example",
+    phoneDisplay: "+91 98470 00142",
+    established: "Est. 2019 · Fort Kochi",
   },
 
   seo: {
-    title: "Nila Trails — Boutique Indian Travel Agency & Curated Slow Journeys",
+    title: "Vihaan Voyages — Slow Indian Circuits & Curated Travel Studio",
     description:
-      "Handcrafted small-group and private Indian itineraries across Spiti, Kerala Backwaters, Rajasthan, and Meghalaya. Transparent INR pricing and dedicated WhatsApp trip concierge.",
-    keywords: [
-      "boutique travel agency India",
-      "Spiti Valley tour package",
-      "Kerala backwaters itinerary",
-      "Rajasthan heritage slow travel",
-      "Meghalaya curated trips",
-      "Pune travel studio",
-    ],
-    siteUrl: "https://nilatrails.example.in",
+      "Bespoke and small-group Indian journeys across Spiti, Ladakh, Fort Kochi, Hampi, Meghalaya, and Udaipur. Transparent INR pricing and dedicated WhatsApp concierge.",
+    siteUrl: "https://vihaanvoyages.example",
     locale: "en_IN",
   },
 
-  /**
-   * Colour tokens for Light Mode ("Morning Postcard") and Dark Mode ("Twilight Train").
-   * Mapped to CSS custom properties in ThemeProvider & globals.css.
-   */
   colors: {
     light: {
-      bg: "#FAF7F2",
-      surface: "#F2ECE4",
+      name: "Morning Chalk",
+      background: "#F7F6F2",
+      surface: "#EEEDE7",
       card: "#FFFFFF",
-      ink: "#1E242B",
-      muted: "#5D6670",
-      border: "#E5DDD2",
-      accent: "#C95D49",
+      ink: "#17181C",
+      muted: "#5B5E68",
+      border: "#E2E0D8",
+      accent: "#5B5EA6",
       accentInk: "#FFFFFF",
-      accentSoft: "#FBE7E2",
-      pastelMint: "#DCECE4",
-      pastelMintInk: "#1F4B3C",
-      pastelSky: "#DCEAF7",
-      pastelSkyInk: "#1B466B",
-      pastelButter: "#F9EED2",
-      pastelButterInk: "#5C4112",
-      pastelLavender: "#EAE3F6",
-      pastelLavenderInk: "#3F2F60",
+      accentSoft: "#E4E5F7",
+      accentPastel: "#C8CAEF",
     },
     dark: {
-      bg: "#13161B",
-      surface: "#1B2028",
-      card: "#232934",
-      ink: "#F4EFEA",
-      muted: "#A8B0BA",
-      border: "#323A47",
-      accent: "#F0A393",
-      accentInk: "#1C1414",
-      accentSoft: "#3A2628",
-      pastelMint: "#1F352E",
-      pastelMintInk: "#A6DFC7",
-      pastelSky: "#1D3044",
-      pastelSkyInk: "#A8D1F5",
-      pastelButter: "#38301E",
-      pastelButterInk: "#F3D89B",
-      pastelLavender: "#2B243B",
-      pastelLavenderInk: "#CFC1F2",
+      name: "Nocturne Horizon",
+      background: "#0B0C0F",
+      surface: "#13151A",
+      card: "#191C23",
+      ink: "#F2F1EC",
+      muted: "#9EA3AE",
+      border: "#262A34",
+      accent: "#BFC2F2",
+      accentInk: "#11131A",
+      accentSoft: "#212438",
+      accentPastel: "#C8CAEF",
     },
   },
 
-  navigation: [
-    { label: "Destinations", href: "#destinations" },
-    { label: "Tour Packages", href: "#packages" },
-    { label: "Our Approach", href: "#approach" },
-    { label: "Stories", href: "#stories" },
-    { label: "Enquire", href: "#enquire" },
-  ],
+  navigation: {
+    links: [
+      { label: "Circuits", href: "#circuits" },
+      { label: "Process", href: "#process" },
+      { label: "Gallery", href: "#gallery" },
+      { label: "Pricing", href: "#pricing" },
+      { label: "Enquire", href: "#enquire" },
+    ],
+    ctaLabel: "Plan a Trip",
+    ctaHref: "#enquire",
+  },
 
   hero: {
-    kicker: "POSTMARKED ACROSS 14 INDIAN STATES",
-    headline: "Unhurried journeys shaped like handwritten postcards.",
-    subheadline:
-      "We design small-batch and private Indian trips around family-run heritage stays, scenic rail & mountain routes, and local storytellers—never rushed 6 AM bus checklists.",
+    headline: "Slow Indian journeys, architecturally paced.",
+    subline:
+      "Private and small-group circuits from Fort Kochi to high-altitude Spiti, designed with local hosts, transparent INR quotes, and unhurried days.",
     primaryCta: {
-      label: "Explore Tour Packages",
-      href: "#packages",
+      label: "Explore Circuits",
+      href: "#circuits",
     },
     secondaryCta: {
-      label: "Customise a Trip",
+      label: "Start Custom Brief",
       href: "#enquire",
     },
-    heroArt: {
-      image: "/images/hero-compass.svg",
-      alt: "Pastel postcard illustration showing Himalayan peaks, sun, river wave, and air mail stamp",
-      caption: "Autumn–Spring Window Open · 2026 Departures",
-    },
-    featuredDeparture: {
-      tag: "NEXT SMALL GROUP · 8 SEATS LEFT",
-      title: "Spiti Mud-House & Monastery Trail",
-      dates: "14 – 21 May · Ex-Chandigarh",
-      priceInr: 42500,
-      href: "#packages",
-    },
-    moodTiles: [
-      { label: "Max Group Size", value: "10 Travellers", tone: "mint" as PastelTone },
-      { label: "Avg. Stay Rating", value: "Boutique Homestays", tone: "lavender" as PastelTone },
-      { label: "Concierge Desk", value: "24/7 WhatsApp", tone: "butter" as PastelTone },
+    backgroundImage: "/images/hero-horizon.svg",
+    backgroundAlt:
+      "Layered pastel iris and deep slate mountain horizon silhouette at twilight",
+  },
+
+  trustStrip: {
+    partners: [
+      "Kochi Heritage Stays",
+      "Himalayan Mountain Guild",
+      "Deccan Walks Collective",
+      "Responsible Travel India",
+    ],
+    metrics: [
+      { value: "4.9 / 5", label: "Traveller satisfaction" },
+      { value: "140+", label: "Private circuits hosted" },
+      { value: "18", label: "Regional storytellers" },
+      { value: "100%", label: "Transparent INR quotes" },
     ],
   },
 
-  destinationsSection: {
-    kicker: "01 / CURATED POSTCARDS",
-    title: "Where the map slows down",
-    subtitle:
-      "Filter by terrain or click any postcard to inspect seasonal notes and jump straight to a matching itinerary or custom quote.",
+  circuitsSection: {
+    heading: "Curated circuits & regional routes",
+    subline:
+      "Filter by landscape or open any circuit for its complete day-by-day itinerary, stays, and per-person INR tariff.",
     regions: [
       "All",
       "Himalayas",
       "Coast & Backwaters",
-      "Heritage & Desert",
-      "Northeast & Hills",
-    ] as const,
+      "Heritage & Stones",
+      "Northeast",
+    ] as RegionKey[],
+    items: [
+      {
+        id: "spiti-ridge",
+        slug: "spiti-ridge-circuit",
+        title: "Spiti Monastery & High Ridge",
+        region: "Himalayas",
+        location: "Shimla · Sangla · Kaza · Chandratal",
+        duration: "8 Days / 7 Nights",
+        season: "May – October",
+        elevationOrPace: "Up to 4,270 m",
+        pricePerPersonInr: 46500,
+        groupSize: "2 – 8 Guests",
+        image: "/images/spiti-valley.svg",
+        imageAlt: "Pastel dusk peaks and terraced Himalayan monastery silhouette in Spiti",
+        shortDescription:
+          "Gradual acclimatisation via Kinnaur into Kaza's cliffside monasteries, fossil hamlets, and glacial camp.",
+        highlights: [
+          "Gradual Shimla-to-Kaza altitude curve to prevent mountain sickness",
+          "Homestay supper with apple-orchard hosts in Kalpa",
+          "Sunset walk above Key Monastery and Langza fossil plateau",
+        ],
+        inclusions: [
+          "Private 4x4 SUV with experienced mountain driver",
+          "7 nights in verified heritage & mud-brick homestays",
+          "Daily breakfast, dinner, and Inner Line Permit paperwork",
+        ],
+        itinerary: [
+          {
+            day: "Day 01",
+            title: "Chandigarh to Narkanda Pine Ridge",
+            stay: "Timberstone Lodge, Narkanda",
+            meals: "Dinner",
+            summary:
+              "Morning pickup from Chandigarh and unhurried climb through deodar forests with an evening orchard walk.",
+          },
+          {
+            day: "Day 02",
+            title: "Kinnaur Valley & Kalpa Terrace",
+            stay: "Kinnaur Heritage Homestay",
+            meals: "Breakfast & Dinner",
+            summary:
+              "Follow the Sutlej gorge into Sangla and Kalpa for unobstructed views of the Kinnaur Kailash massif.",
+          },
+          {
+            day: "Day 03",
+            title: "Nako Lake & Tabo Mud Monastery",
+            stay: "Nako Hearth Guesthouse",
+            meals: "Breakfast & Dinner",
+            summary:
+              "Cross the confluence at Khab into cold-desert terrain, visiting the 10th-century murals at Tabo.",
+          },
+          {
+            day: "Day 04",
+            title: "Dhankar Cliffside & Arrival in Kaza",
+            stay: "Spiti Chalk House, Kaza",
+            meals: "Breakfast & Dinner",
+            summary:
+              "Mid-morning ascent to Dhankar Monastery overlooking the Pin–Spiti river confluence before settling into Kaza.",
+          },
+          {
+            day: "Day 05",
+            title: "Key Gompa, Kibber & Langza",
+            stay: "Spiti Chalk House, Kaza",
+            meals: "Breakfast & Dinner",
+            summary:
+              "Attend early morning chants at Key Monastery and explore high-altitude villages of Langza and Hikkim.",
+          },
+          {
+            day: "Day 06",
+            title: "Kunzum La to Chandratal Camp",
+            stay: "Moon Lake Eco Tents",
+            meals: "Breakfast & Dinner",
+            summary:
+              "Cross Kunzum Pass with prayer flags fluttering above the valley and walk the crescent shore of Chandratal.",
+          },
+          {
+            day: "Day 07",
+            title: "Atal Tunnel Descent to Manali",
+            stay: "Old Manali Stone Cottage",
+            meals: "Breakfast & Dinner",
+            summary:
+              "Drive along the Chandra river valley through the Atal Tunnel for an easy riverside evening in Old Manali.",
+          },
+          {
+            day: "Day 08",
+            title: "Departure Transfer to Bhuntar / Chandigarh",
+            stay: "Checkout",
+            meals: "Breakfast",
+            summary:
+              "Relaxed morning coffee in apple country followed by a timed drop to airport or railhead.",
+          },
+        ],
+      },
+      {
+        id: "kochi-backwaters",
+        slug: "kochi-kumarakom-slow-coast",
+        title: "Fort Kochi & Quiet Backwaters",
+        region: "Coast & Backwaters",
+        location: "Fort Kochi · Kumarakom · Varkala",
+        duration: "6 Days / 5 Nights",
+        season: "September – March",
+        elevationOrPace: "Coastal Slow Pace",
+        pricePerPersonInr: 38900,
+        groupSize: "2 – 6 Guests",
+        image: "/images/kerala-backwaters.svg",
+        imageAlt: "Serene Kerala backwaters horizon with traditional kettuvallam silhouette",
+        shortDescription:
+          "Portuguese-era courtyards in Fort Kochi paired with sunrise shikara canals and clifftop chalk paths in Varkala.",
+        highlights: [
+          "Private spice-warehouse and Jew Town architecture walk",
+          "Dawn narrow-canal canoe ride through Kuttanad villages",
+          "Authentic Sadya lunch served in a traditional tharavad home",
+        ],
+        inclusions: [
+          "Chauffeur-driven Innova Crysta across all coastal legs",
+          "Boutique courtyard villas and 1 private eco-kettuvallam night",
+          "Curated heritage walks, backwater canoe, and breakfast daily",
+        ],
+        itinerary: [
+          {
+            day: "Day 01",
+            title: "Fort Kochi Courtyard Arrival",
+            stay: "Bastion Lime Courtyard, Fort Kochi",
+            meals: "Welcome High Tea",
+            summary:
+              "Check into a restored 19th-century merchant house and stroll Princess Street toward the Chinese fishing nets.",
+          },
+          {
+            day: "Day 02",
+            title: "Mattancherry Spice Lanes & Art Spaces",
+            stay: "Bastion Lime Courtyard, Fort Kochi",
+            meals: "Breakfast & Local Lunch",
+            summary:
+              "Guided morning walk through pepper warehouses, contemporary galleries, and an evening Kathakali green-room preview.",
+          },
+          {
+            day: "Day 03",
+            title: "Kumarakom Lagoon & Private Kettuvallam",
+            stay: "Private Timber Houseboat",
+            meals: "All Meals Onboard",
+            summary:
+              "Board a solar-assisted single-bedroom houseboat gliding past paddy bunds and village toddy shops.",
+          },
+          {
+            day: "Day 04",
+            title: "Sunrise Shikara & Varkala Red Cliffs",
+            stay: "Cliffside Chalk Villa, Varkala",
+            meals: "Breakfast",
+            summary:
+              "Explore narrow coconut-lined canals at dawn before driving south to Varkala's quiet North Cliff.",
+          },
+          {
+            day: "Day 05",
+            title: "Mangrove Kayaking & Ayurvedic Unwind",
+            stay: "Cliffside Chalk Villa, Varkala",
+            meals: "Breakfast & Dinner",
+            summary:
+              "Morning paddle on Paravur backwaters followed by an unhurried afternoon overlooking the Arabian Sea.",
+          },
+          {
+            day: "Day 06",
+            title: "Trivandrum Airport Transfer",
+            stay: "Checkout",
+            meals: "Breakfast",
+            summary:
+              "Morning filter coffee by the sea and smooth 75-minute transfer to Trivandrum International Airport.",
+          },
+        ],
+      },
+      {
+        id: "hampi-deccan",
+        slug: "hampi-badami-stone-heritage",
+        title: "Hampi Boulders & Deccan Stones",
+        region: "Heritage & Stones",
+        location: "Badami · Pattadakal · Hampi",
+        duration: "5 Days / 4 Nights",
+        season: "October – February",
+        elevationOrPace: "Heritage Walk Pace",
+        pricePerPersonInr: 31500,
+        groupSize: "2 – 8 Guests",
+        image: "/images/hampi-boulders.svg",
+        imageAlt: "Granite boulder stacks and Vijayanagara stone mandapa at dawn in Hampi",
+        shortDescription:
+          "Trace Chalukyan rock-cut caves and Vijayanagara granite monoliths with architectural historians at sunrise.",
+        highlights: [
+          "Sunrise coracle crossing on the Tungabhadra river",
+          "Private historian-led walk through Vittala & Royal Enclosure",
+          "Bespoke boulder-hill picnic overlooking Matanga Hill",
+        ],
+        inclusions: [
+          "AC sedan/SUV from Hubballi or Bengaluru rail/air hub",
+          "4 nights in design-led heritage lodges",
+          "Licensed ASI architectural guide and daily breakfast",
+        ],
+        itinerary: [
+          {
+            day: "Day 01",
+            title: "Badami Sandstone Cliffs & Agastya Tank",
+            stay: "Badami Courtyard Lodge",
+            meals: "Dinner",
+            summary:
+              "Arrive via Hubballi and climb the 6th-century Chalukyan cave temples glowing warm amber before dusk.",
+          },
+          {
+            day: "Day 02",
+            title: "Aihole, Pattadakal & Drive to Hampi",
+            stay: "Tungabhadra Boulder Retreat",
+            meals: "Breakfast & Dinner",
+            summary:
+              "Trace the cradle of Indian temple architecture at Aihole and UNESCO-listed Pattadakal en route to Hampi.",
+          },
+          {
+            day: "Day 03",
+            title: "Hampi Sacred Centre & Sunrise Coracle",
+            stay: "Tungabhadra Boulder Retreat",
+            meals: "Breakfast",
+            summary:
+              "Dawn walk up Hemakuta Hill, Virupaksha bazaar ruins, and a quiet afternoon sketching among riverside boulders.",
+          },
+          {
+            day: "Day 04",
+            title: "Vittala Chariot & Anegundi Village",
+            stay: "Tungabhadra Boulder Retreat",
+            meals: "Breakfast & Farewell Supper",
+            summary:
+              "Explore the stone musical pillars of Vittala Temple before crossing to Anegundi's banana-fibre craft studios.",
+          },
+          {
+            day: "Day 05",
+            title: "Return Transfer via Hubballi / Hospet",
+            stay: "Checkout",
+            meals: "Breakfast",
+            summary:
+              "Leisurely breakfast overlooking palm groves and private transfer for onward flights or Vande Bharat rail.",
+          },
+        ],
+      },
+      {
+        id: "meghalaya-clouds",
+        slug: "meghalaya-living-bridges-trail",
+        title: "Meghalaya Mist & Living Bridges",
+        region: "Northeast",
+        location: "Shillong · Cherrapunji · Mawlynnong",
+        duration: "6 Days / 5 Nights",
+        season: "October – April",
+        elevationOrPace: "Moderate Trail Pace",
+        pricePerPersonInr: 41200,
+        groupSize: "2 – 8 Guests",
+        image: "/images/meghalaya-mist.svg",
+        imageAlt: "Cascading waterfalls, mist bands, and living root bridge silhouette in Meghalaya",
+        shortDescription:
+          "Walk through cloud-wrapped Khasi ridges, emerald limestone pools, and centuries-old living root bridges.",
+        highlights: [
+          "Early-access descent to Nongriat Double-Decker Root Bridge",
+          "Acoustic Khasi folk evening hosted in Shillong",
+          "Crystal-clear Umngot river canoeing near Shnongpdeng",
+        ],
+        inclusions: [
+          "Private SUV from Guwahati with local Khasi driver-guide",
+          "5 nights in pine-timber lodges and community cottages",
+          "Guided treks, boat fees, and daily breakfast",
+        ],
+        itinerary: [
+          {
+            day: "Day 01",
+            title: "Guwahati to Shillong Pine Highlands",
+            stay: "Laitumkhrah Timber Villa, Shillong",
+            meals: "Dinner",
+            summary:
+              "Drive past Umiam Lake into Shillong for a relaxed café walk and curated Khasi tasting dinner.",
+          },
+          {
+            day: "Day 02",
+            title: "Laitlum Canyon & Sacred Mawphlang Forest",
+            stay: "Laitumkhrah Timber Villa, Shillong",
+            meals: "Breakfast & Lunch",
+            summary:
+              "Morning walk through the ancient Mawphlang sacred grove followed by sweeping ridge views at Laitlum.",
+          },
+          {
+            day: "Day 03",
+            title: "Sohra Plateaus & Nohkalikai Mist",
+            stay: "Sohra Ridge Cottages",
+            meals: "Breakfast & Dinner",
+            summary:
+              "Explore limestone caverns and Wei Sawdong waterfalls along the dramatic edge of the Cherrapunji plateau.",
+          },
+          {
+            day: "Day 04",
+            title: "Nongriat Living Root Bridge Trek",
+            stay: "Sohra Ridge Cottages",
+            meals: "Breakfast & Trail Lunch",
+            summary:
+              "Descend stone steps with a village naturalist to the bio-engineered root bridges and turquoise Rainbow Falls.",
+          },
+          {
+            day: "Day 05",
+            title: "Shnongpdeng Clear Waters & Mawlynnong",
+            stay: "Khasi Courtyard Stay",
+            meals: "Breakfast & Dinner",
+            summary:
+              "Kayak on transparent river waters at Shnongpdeng and spend the evening in quiet Mawlynnong village.",
+          },
+          {
+            day: "Day 06",
+            title: "Scenic Return to Guwahati Airport",
+            stay: "Checkout",
+            meals: "Breakfast",
+            summary:
+              "Morning walk through bamboo pathways and direct afternoon transfer back to Guwahati Airport.",
+          },
+        ],
+      },
+      {
+        id: "ladakh-mirror",
+        slug: "ladakh-sham-pangong-passes",
+        title: "Ladakh Passes & Mirror Lakes",
+        region: "Himalayas",
+        location: "Leh · Sham Valley · Nubra · Pangong",
+        duration: "7 Days / 6 Nights",
+        season: "June – September",
+        elevationOrPace: "High-Altitude Paced",
+        pricePerPersonInr: 49800,
+        groupSize: "2 – 8 Guests",
+        image: "/images/ladakh-passes.svg",
+        imageAlt: "High-altitude mirror lake and crisp mountain pass geometry in Ladakh",
+        shortDescription:
+          "Acclimatisation-first Ladakh circuit linking apricot-lined Sham Valley, Nubra dunes, and quiet Pangong shores.",
+        highlights: [
+          "48-hour Leh and Sham Valley oxygen acclimatisation window",
+          "Private butter-tea morning at Thiksey & Hemis monasteries",
+          "Stargazing session beside Pangong Tso at 4,225 m",
+        ],
+        inclusions: [
+          "Private Innova/Xylo with medical oxygen cylinder onboard",
+          "6 nights in boutique earthen-plaster Ladakh stays",
+          "Restricted Area Permits, daily breakfast, and dinner",
+        ],
+        itinerary: [
+          {
+            day: "Day 01",
+            title: "Leh Arrival & Mandatory Rest",
+            stay: "Stok Earthen Retreat, Leh",
+            meals: "Dinner",
+            summary:
+              "Quiet airport pickup, herbal kahwa welcome, and zero strenuous activity to acclimatise comfortably.",
+          },
+          {
+            day: "Day 02",
+            title: "Sham Valley, Alchi & Basgo Ruins",
+            stay: "Ule Apricot Homestead",
+            meals: "Breakfast & Dinner",
+            summary:
+              "Gentle lower-altitude drive along the Indus to 11th-century Alchi frescoes and apricot orchards.",
+          },
+          {
+            day: "Day 03",
+            title: "Return via Lamayuru Moonland to Leh",
+            stay: "Stok Earthen Retreat, Leh",
+            meals: "Breakfast & Dinner",
+            summary:
+              "Visit cliff-perched Lamayuru Monastery and Leh's old town mud-brick restoration quarter.",
+          },
+          {
+            day: "Day 04",
+            title: "Khardung La into Nubra Valley",
+            stay: "Hunder Dune Pavilion",
+            meals: "Breakfast & Dinner",
+            summary:
+              "Cross Khardung La pass into the Shyok–Nubra confluence with quiet evening walks on silver sand dunes.",
+          },
+          {
+            day: "Day 05",
+            title: "Turtuk Border Hamlet & Shyok Gorge",
+            stay: "Pangong Shore Cabins",
+            meals: "Breakfast & Dinner",
+            summary:
+              "Morning visit to Balti heritage lanes in Turtuk or Diskit before taking the dramatic Shyok route to Pangong.",
+          },
+          {
+            day: "Day 06",
+            title: "Sunrise at Pangong & Chang La Return",
+            stay: "Stok Earthen Retreat, Leh",
+            meals: "Breakfast & Farewell Ladakhi Meal",
+            summary:
+              "Watch morning indigo shift to pastel turquoise across the lake before descending Chang La back to Leh.",
+          },
+          {
+            day: "Day 07",
+            title: "Leh Airport Departure",
+            stay: "Checkout",
+            meals: "Breakfast",
+            summary:
+              "Early morning transfer to Kushok Bakula Rimpochee Airport for scenic mountain flights out.",
+          },
+        ],
+      },
+      {
+        id: "udaipur-aravalli",
+        slug: "udaipur-jawai-aravalli-lakes",
+        title: "Udaipur Courtyards & Aravalli Lakes",
+        region: "Heritage & Stones",
+        location: "Udaipur · Devigarh · Jawai",
+        duration: "5 Days / 4 Nights",
+        season: "October – March",
+        elevationOrPace: "Leisure Heritage",
+        pricePerPersonInr: 44000,
+        groupSize: "2 – 6 Guests",
+        image: "/images/udaipur-courtyard.svg",
+        imageAlt: "Minimalist Rajasthani arched courtyard pavilion beside Aravalli lake waters",
+        shortDescription:
+          "White-lime lakefront havelis in Udaipur balanced with granite leopard hills and quiet rural stepwells.",
+        highlights: [
+          "Private sunset rowboat across Lake Pichola",
+          "Early-morning artisan walk through Old City miniature ateliers",
+          "Naturalist-led dusk safari across Jawai granite outcrops",
+        ],
+        inclusions: [
+          "Private luxury SUV across Udaipur and Jawai",
+          "4 nights in restored lakefront haveli & granite tented lodge",
+          "Guided heritage walks, Jawai drive, and daily breakfast",
+        ],
+        itinerary: [
+          {
+            day: "Day 01",
+            title: "Udaipur Old Quarter & Rooftop Dusk",
+            stay: "Lal Ghat Haveli, Udaipur",
+            meals: "Welcome Dinner",
+            summary:
+              "Arrive in Udaipur and settle into a tranquil lakeside courtyard away from busy market traffic.",
+          },
+          {
+            day: "Day 02",
+            title: "City Palace, Stepwells & Pichola Boat",
+            stay: "Lal Ghat Haveli, Udaipur",
+            meals: "Breakfast",
+            summary:
+              "Early architectural tour before crowds gather, followed by hidden stepwells and a private evening boat ride.",
+          },
+          {
+            day: "Day 03",
+            title: "Ranakpur Marble Pillars to Jawai Hills",
+            stay: "Jawai Granite Camp",
+            meals: "Breakfast & Dinner",
+            summary:
+              "Pause at the intricate 15th-century marble halls of Ranakpur en route to the peaceful hills of Jawai.",
+          },
+          {
+            day: "Day 04",
+            title: "Granite Outcrop Safari & Shepherd Tea",
+            stay: "Jawai Granite Camp",
+            meals: "Breakfast, Picnic & Dinner",
+            summary:
+              "Dawn and dusk 4x4 drives through Rabari pastoral landscapes searching for Jawai's wild leopards.",
+          },
+          {
+            day: "Day 05",
+            title: "Return to Udaipur Airport",
+            stay: "Checkout",
+            meals: "Breakfast",
+            summary:
+              "Unrushed breakfast in the Aravalli hills and comfortable 2.5-hour transfer back to Dabok Airport.",
+          },
+        ],
+      },
+    ] as TravelCircuit[],
   },
 
-  destinations: [
-    {
-      id: "spiti-kinnaur",
-      name: "Spiti & Kinnaur",
-      state: "Himachal Pradesh",
-      region: "Himalayas",
-      tagline: "High-altitude monasteries, apricot orchards & mud-brick homestays",
-      description:
-        "Gradual acclimatisation through Sangla and Kalpa before crossing into Spiti’s moonscapes, Key Monastery, and fossil villages.",
-      bestSeason: "May – Oct",
-      elevationOrClimate: "3,800 m avg",
-      durationLabel: "8 Days",
-      startingPriceInr: 42500,
-      image: "/images/spiti-postcard.svg",
-      imageAlt: "Pastel postcard illustration of Key Monastery nestled below snowy Spiti peaks",
-      tone: "sky",
-      featured: true,
-      highlights: [
-        "Stargazing at Langza & Komic",
-        "Hikkim post office postcard drop",
-        "Home-cooked Thukpa & sea-buckthorn tea",
-      ],
-      linkedPackageId: "spiti-postcard",
-    },
-    {
-      id: "alleppey-kumarakom",
-      name: "Alleppey & Kumarakom",
-      state: "Kerala",
-      region: "Coast & Backwaters",
-      tagline: "Quiet canals, toddy-tapper canoes & heritage spice bungalows",
-      description:
-        "Trade crowded highway cruises for dawn country-boat paddles, Munroe Island backwaters, and Fort Kochi art walks.",
-      bestSeason: "Oct – Mar",
-      elevationOrClimate: "Tropical Lagoon",
-      durationLabel: "6 Days",
-      startingPriceInr: 36800,
-      image: "/images/kerala-postcard.svg",
-      imageAlt: "Pastel postcard illustration of a wooden Kerala houseboat framed by palms",
-      tone: "mint",
-      highlights: [
-        "Private kettuvallam overnight stay",
-        "Syrian Christian courtyard lunch",
-        "Dawn birding at Kumarakom",
-      ],
-      linkedPackageId: "kerala-slow-canals",
-    },
-    {
-      id: "udaipur-shekhawati",
-      name: "Udaipur & Shekhawati",
-      state: "Rajasthan",
-      region: "Heritage & Desert",
-      tagline: "Painted fresco havelis, stepwells & quiet Aravalli lakes",
-      description:
-        "Beyond the tourist circuits: restored 18th-century merchant havelis, private boat crossings at dusk, and block-print ateliers.",
-      bestSeason: "Oct – Feb",
-      elevationOrClimate: "Dry Heritage",
-      durationLabel: "7 Days",
-      startingPriceInr: 48900,
-      image: "/images/udaipur-postcard.svg",
-      imageAlt: "Pastel postcard illustration of Udaipur lakeside arches and palace domes",
-      tone: "rose",
-      highlights: [
-        "Mandawa fresco walk with archivist",
-        "Badi Lake sunset tea",
-        "2-night restored stepwell haveli",
-      ],
-      linkedPackageId: "rajasthan-havelis",
-    },
-    {
-      id: "meghalaya-roots",
-      name: "Meghalaya Cloud Trails",
-      state: "Meghalaya",
-      region: "Northeast & Hills",
-      tagline: "Living root bridges, bamboo canyons & Khasi village kitchens",
-      description:
-        "Trek limestone ridges in Nongriat, kayak crystal-clear Umngot waters, and sleep in timber cabins above misty valleys.",
-      bestSeason: "Oct – Apr",
-      elevationOrClimate: "1,490 m Mist",
-      durationLabel: "6 Days",
-      startingPriceInr: 39400,
-      image: "/images/meghalaya-postcard.svg",
-      imageAlt: "Pastel postcard illustration of a living root bridge and misty waterfall in Meghalaya",
-      tone: "lavender",
-      featured: true,
-      highlights: [
-        "Double-decker root bridge trek",
-        "Mawphlang sacred grove walk",
-        "Khasi smoked-tea tasting",
-      ],
-      linkedPackageId: "meghalaya-mist",
-    },
-    {
-      id: "coorg-kabini",
-      name: "Coorg & Kabini Estates",
-      state: "Karnataka",
-      region: "Coast & Backwaters",
-      tagline: "Shade-grown Arabica estates, monsoon mist & river safaris",
-      description:
-        "Wake up inside 120-year-old Kodava planters’ cottages with bean-to-cup walks and gentle backwater coracle rides.",
-      bestSeason: "Sep – Mar",
-      elevationOrClimate: "1,100 m Coffee Hills",
-      durationLabel: "5 Days",
-      startingPriceInr: 32500,
-      image: "/images/coorg-postcard.svg",
-      imageAlt: "Pastel postcard illustration of a heritage Coorg coffee estate bungalow",
-      tone: "butter",
-      highlights: [
-        "Single-estate coffee cupping",
-        "Kodava pandi curry & akki roti table",
-        "Guided Nagarhole buffer trail",
-      ],
-      linkedPackageId: "kerala-slow-canals",
-    },
-    {
-      id: "pondicherry-chettinad",
-      name: "Pondicherry & Chettinad",
-      state: "Tamil Nadu & Puducherry",
-      region: "Heritage & Desert",
-      tagline: "Ochre French villas, Athangudi tile workshops & filter coffee",
-      description:
-        "Cycle down bougainvillea-draped White Town boulevards before heading south to Karaikudi’s palatial Burma-teak mansions.",
-      bestSeason: "Nov – Feb",
-      elevationOrClimate: "Coastal Breeze",
-      durationLabel: "5 Days",
-      startingPriceInr: 31200,
-      image: "/images/pondicherry-postcard.svg",
-      imageAlt: "Pastel postcard illustration of a Pondicherry French Quarter limewash villa",
-      tone: "butter",
-      highlights: [
-        "Handmade Athangudi tile studio",
-        "Dawn promenade heritage cycling",
-        "7-course Chettinad banana-leaf feast",
-      ],
-      linkedPackageId: "rajasthan-havelis",
-    },
-    {
-      id: "zanskar-ladakh",
-      name: "Sham Valley & Zanskar",
-      state: "Ladakh",
-      region: "Himalayas",
-      tagline: "Apricot lanes, solar-heated homestays & turquoise confluence",
-      description:
-        "A gentle Ladakh circuit keeping altitudes below 3,700 m—connecting Alchi’s 11th-century murals with quiet Nubra sand dunes.",
-      bestSeason: "Jun – Sep",
-      elevationOrClimate: "3,500 m Valley",
-      durationLabel: "7 Days",
-      startingPriceInr: 46500,
-      image: "/images/ladakh-postcard.svg",
-      imageAlt: "Pastel postcard illustration of Ladakh snow peaks and a white chorten",
-      tone: "sky",
-      highlights: [
-        "Alchi monastery mural tour",
-        "Ladakhi apricot orchard stay",
-        "Pangong sunrise camp",
-      ],
-      linkedPackageId: "spiti-postcard",
-    },
-  ] as DestinationItem[],
-
-  packagesSection: {
-    kicker: "02 / SIGNATURE ITINERARIES",
-    title: "Day-by-day plans built with breathing room",
-    subtitle:
-      "Select a curated route below. The left summary stays pinned while you read each day’s drive, stay, and local table.",
+  processSection: {
+    heading: "How your journey takes shape",
+    subline:
+      "Four calm, transparent stages from initial conversation to on-ground support across India.",
+    steps: [
+      {
+        number: "01",
+        title: "Share your pace & dates",
+        description:
+          "Tell us where you want to go, how long you have, and whether you prefer slow mornings, mountain trails, or culinary walks.",
+      },
+      {
+        number: "02",
+        title: "Architectural route blueprint",
+        description:
+          "Within 24 hours we send a custom day-by-day itinerary with exact drive times, altitude curves, and verified stays.",
+      },
+      {
+        number: "03",
+        title: "Single-sheet INR clarity",
+        description:
+          "One clean tariff covering vehicle, permits, stays, and local storytellers — zero hidden surcharges or surprise add-ons.",
+      },
+      {
+        number: "04",
+        title: "Dedicated WhatsApp desk",
+        description:
+          "Throughout your trip, a single Kochi-based trip coordinator handles live weather reroutes, table bookings, and check-ins.",
+      },
+    ] as ProcessStep[],
   },
 
-  packages: [
-    {
-      id: "spiti-postcard",
-      code: "PKG-HIM-08",
-      name: "Spiti Valley High-Altitude Postcard",
-      destination: "Shimla · Sangla · Tabo · Kaza · Chandratal",
-      duration: "8 Days / 7 Nights",
-      nights: 7,
-      days: 8,
-      pricePerPersonInr: 42500,
-      originalPriceInr: 46000,
-      groupSize: "6 – 10 Travellers",
-      pace: "High-Altitude Scenic",
-      bestMonths: "May to October",
-      tone: "sky",
-      image: "/images/spiti-postcard.svg",
-      imageAlt: "Spiti Valley postcard artwork",
-      summary:
-        "A carefully paced ascent via Kinnaur so your body acclimatises naturally before spending four unhurried days across Tabo, Kaza, Langza, and Chandratal.",
-      waypoints: ["Chandigarh", "Sangla", "Kalpa", "Tabo", "Kaza", "Chandratal", "Manali"],
-      inclusions: [
-        "7 nights in handpicked mud-houses & heritage mountain lodges",
-        "Daily breakfast & home-cooked Ladakhi/Spitian dinners",
-        "Experienced mountain-certified Tempo Traveller / Innova Crysta",
-        "Oxygen cylinder, oximeter & local Spiti storyteller host",
-        "All monastery entry permits & Chandratal camp fees",
-      ],
-      exclusions: [
-        "Flights or trains to Chandigarh and departure from Manali/Chandigarh",
-        "Lunches en route & personal cafe stops",
-        "Travel insurance covering high-altitude trekking",
-      ],
-      stayNote: "Family-run solar-heated mud homes in Kaza & Langza with attached modern baths.",
-      itinerary: [
-        {
-          day: 1,
-          title: "Chandigarh to Narkanda Pine Ridges",
-          route: "Chandigarh → Narkanda (175 km · 5 hrs)",
-          stay: "Timber Orchard Lodge, Narkanda",
-          meals: "Dinner included",
-          summary:
-            "Morning pickup from Chandigarh railway station/airport. Climb gradually past Shimla’s cedar forests to a quiet apple-orchard lodge.",
-          highlights: ["Hatu Peak sunset walk", "Welcome herbal kahwa circle"],
-        },
-        {
-          day: 2,
-          title: "Kinnaur Gorge & Sangla Valley",
-          route: "Narkanda → Sangla (165 km · 6 hrs)",
-          stay: "Baspa Riverside Cottages",
-          meals: "Breakfast & Dinner",
-          summary:
-            "Follow the Sutlej river into Kinnaur’s dramatic cliffside roads and settle beside the snow-fed Baspa river.",
-          highlights: ["Chitkul last-village stroll", "Kamru wooden fort courtyard"],
-        },
-        {
-          day: 3,
-          title: "Nako Lake & 1,000-Year-Old Tabo Murals",
-          route: "Sangla → Nako → Tabo (180 km · 6.5 hrs)",
-          stay: "Spiti Mud Heritage Homestay, Tabo",
-          meals: "Breakfast & Dinner",
-          summary:
-            "Cross the Khab confluence where green hills give way to ochre cliffs. Afternoon visit to Tabo Monastery’s earthen mud-wall frescoes.",
-          highlights: ["Nako willow-lined lake walk", "Tabo sunset butter-lamp prayer"],
-        },
-        {
-          day: 4,
-          title: "Dhankar Cliff Monastery & Pin Valley",
-          route: "Tabo → Dhankar → Mudh → Kaza (95 km · 4 hrs)",
-          stay: "Boutique Adobe Inn, Kaza",
-          meals: "Breakfast & Dinner",
-          summary:
-            "Morning drive up to Dhankar perched dramatically above the Spiti–Pin confluence, followed by a relaxed lunch in Pin Valley.",
-          highlights: ["Pin Valley ibex lookout", "Sea-buckthorn tasting in Kaza"],
-        },
-        {
-          day: 5,
-          title: "Key Monastery, Kibber & Chicham Bridge",
-          route: "Kaza local circuit (55 km · Easy pace)",
-          stay: "Boutique Adobe Inn, Kaza",
-          meals: "Breakfast & Dinner",
-          summary:
-            "Slow morning with monks’ tea at Key Monastery overlooking the braided river plain, plus Asia’s highest suspension bridge at Chicham.",
-          highlights: ["Key Monastery rooftop panorama", "Free evening at Kaza bakery"],
-        },
-        {
-          day: 6,
-          title: "Postcards from Hikkim & Langza Fossils",
-          route: "Kaza → Langza → Komic → Hikkim (60 km)",
-          stay: "Village Mud Homestay, Langza",
-          meals: "Breakfast & Dinner",
-          summary:
-            "Stamp and mail handwritten postcards from the world’s highest post office at Hikkim (4,440 m) and dine beside a wood-fired tandoor.",
-          highlights: ["Hikkim post office drop", "Milky Way stargazing session"],
-        },
-        {
-          day: 7,
-          title: "Kunzum Pass to Crescent Chandratal Lake",
-          route: "Langza → Kunzum La → Chandratal (115 km · 5 hrs)",
-          stay: "Comfort Glamping Tents, Batal",
-          meals: "Breakfast & Dinner",
-          summary:
-            "Cross Kunzum La (4,551 m) fluttering with prayer flags and hike the gentle ridge beside sapphire Chandratal Lake.",
-          highlights: ["2 km lake-shore walk", "Hot soup under alpine stars"],
-        },
-        {
-          day: 8,
-          title: "Atal Tunnel Descent to Manali",
-          route: "Chandratal → Atal Tunnel → Manali (115 km · 5 hrs)",
-          stay: "Drop-off by 3:00 PM",
-          meals: "Breakfast included",
-          summary:
-            "Descend through Lahaul’s dramatic valley and cross the Atal Tunnel into Old Manali for farewell filter coffee before onward departures.",
-          highlights: ["Sissu waterfall stop", "Old Manali farewell brunch"],
-        },
-      ],
-    },
-    {
-      id: "kerala-slow-canals",
-      code: "PKG-KER-06",
-      name: "Kerala Backwaters & Spice Estates",
-      destination: "Fort Kochi · Kumarakom · Alleppey · Marari",
-      duration: "6 Days / 5 Nights",
-      nights: 5,
-      days: 6,
-      pricePerPersonInr: 36800,
-      originalPriceInr: 39500,
-      groupSize: "2 – 8 Travellers",
-      pace: "Slow & Reflective",
-      bestMonths: "October to March",
-      tone: "mint",
-      image: "/images/kerala-postcard.svg",
-      imageAlt: "Kerala backwaters postcard artwork",
-      summary:
-        "From Portuguese-era spice warehouses in Fort Kochi to silent dawn shikaras in Kumarakom and a barefoot coastal cottage in Marari.",
-      waypoints: ["Kochi", "Fort Kochi", "Kumarakom", "Alleppey", "Mararikulam"],
-      inclusions: [
-        "5 nights across heritage Kochi mansions, private houseboat & beach villas",
-        "All breakfasts plus 3 curated regional dinners (Sadya & Syrian Christian table)",
-        "Private AC sedan with English-speaking local chauffeur",
-        "Dawn country-canoe excursion through narrow Kuttanad canals",
-        "Guided Fort Kochi spice & Jewish Town heritage walk",
-      ],
-      exclusions: [
-        "Domestic flights to/from Cochin International Airport",
-        "Ayurvedic spa treatments (can be pre-booked on request)",
-        "Personal beverages & tips",
-      ],
-      stayNote: "Zero-plastic certified wooden kettuvallam + solar-powered coastal bungalows.",
-      itinerary: [
-        {
-          day: 1,
-          title: "Landing in Fort Kochi’s Rain-Tree Lanes",
-          route: "COK Airport → Fort Kochi (42 km · 1.5 hrs)",
-          stay: "Bastion Courtyard Hotel, Fort Kochi",
-          meals: "Welcome refreshments",
-          summary:
-            "Check into a limewashed colonial townhouse steps from Chinese fishing nets, followed by an unhurried evening gallery stroll.",
-          highlights: ["Chinese fishing nets at sunset", "Kathakali backstage make-up viewing"],
-        },
-        {
-          day: 2,
-          title: "Mattancherry Spices & Jew Town",
-          route: "Fort Kochi heritage circuit (Walking & Tuk-tuk)",
-          stay: "Bastion Courtyard Hotel, Fort Kochi",
-          meals: "Breakfast & Traditional Lunch",
-          summary:
-            "Breathe in cardamom and black pepper along Ginger Street before lunch at a family-run heritage kitchen.",
-          highlights: ["Mattancherry mural walk", "Pepper-roast culinary demo"],
-        },
-        {
-          day: 3,
-          title: "Vembanad Lake & Spice Garden Bungalow",
-          route: "Fort Kochi → Kumarakom (65 km · 2 hrs)",
-          stay: "Backwater Heritage Homestay, Kumarakom",
-          meals: "Breakfast & Home-cooked Dinner",
-          summary:
-            "Arrive at a four-room homestead tucked behind nutmeg and jackfruit trees. Afternoon hammock time and lakeside toddy-tapping intro.",
-          highlights: ["Kumarakom bird sanctuary walk", "Appam & stew home dinner"],
-        },
-        {
-          day: 4,
-          title: "Dawn Canoe & Private Kettuvallam Sail",
-          route: "Kumarakom → Alleppey Canals (Slow sail)",
-          stay: "Private 1/2-Bedroom Timber Houseboat",
-          meals: "All Meals on Board",
-          summary:
-            "Glide silently in a wooden country canoe through 6-foot-wide village waterways before boarding your private houseboat at noon.",
-          highlights: ["Fresh karimeen pollichathu lunch", "Starlit deck anchored in paddy fields"],
-        },
-        {
-          day: 5,
-          title: "Barefoot Mornings at Marari Cove",
-          route: "Alleppey → Mararikulam (18 km · 35 mins)",
-          stay: "Marari Palm Cottages",
-          meals: "Breakfast & Coastal Dinner",
-          summary:
-            "Disembark after a lazy breakfast and head to quiet Marari beach—perfect for reading, cycling, or an optional Abhyanga massage.",
-          highlights: ["Coir-weaving village visit", "Sunset catamaran shore walk"],
-        },
-        {
-          day: 6,
-          title: "Filter Coffee & Kochi Departure",
-          route: "Mararikulam → COK Airport (72 km · 2 hrs)",
-          stay: "Checkout 11:00 AM",
-          meals: "Breakfast included",
-          summary:
-            "Morning dip and coastal breakfast before your private transfer back to Cochin Airport.",
-          highlights: ["Fresh spice-pack souvenir box"],
-        },
-      ],
-    },
-    {
-      id: "rajasthan-havelis",
-      code: "PKG-RAJ-07",
-      name: "Udaipur, Bundi & Painted Havelis",
-      destination: "Jaipur · Shekhawati · Bundi · Udaipur",
-      duration: "7 Days / 6 Nights",
-      nights: 6,
-      days: 7,
-      pricePerPersonInr: 48900,
-      groupSize: "2 – 8 Travellers",
-      pace: "Balanced Explorer",
-      bestMonths: "October to February",
-      tone: "rose",
-      image: "/images/udaipur-postcard.svg",
-      imageAlt: "Udaipur palace arches postcard artwork",
-      summary:
-        "Skip highway megahotels for intimate restored havelis, stepwell towns like Bundi, artisan workshops, and quiet Aravalli lake corners.",
-      waypoints: ["Jaipur", "Mandawa", "Bundi", "Chittorgarh", "Udaipur"],
-      inclusions: [
-        "6 nights in restored 18th & 19th-century boutique havelis",
-        "Daily Rajasthani & continental breakfast",
-        "Private AC SUV + curated walking historians in Mandawa & Udaipur",
-        "Bagru natural-dye block printing hands-on session",
-        "Private Lake Pichola sunset boat transfer",
-      ],
-      exclusions: [
-        "Flights/trains into Jaipur & out of Udaipur",
-        "Monument camera fees & personal shopping",
-        "Lunches & dinners unless listed",
-      ],
-      stayNote: "Heritage properties curated for courtyard architecture & warm host families.",
-      itinerary: [
-        {
-          day: 1,
-          title: "Pink City Courtyards & Stepwell Dusk",
-          route: "Jaipur arrival & Old City walk",
-          stay: "Dera Haveli, Bani Park, Jaipur",
-          meals: "Welcome high-tea",
-          summary:
-            "Check into a leafy heritage bungalow and explore Jaipur’s quieter bazaar alleys and Panna Meena ka Kund before dusk.",
-          highlights: ["Amber stepwell dusk visit", "Hand-pulled masala chai tasting"],
-        },
-        {
-          day: 2,
-          title: "Bagru Block Printing & Shekhawati Frescoes",
-          route: "Jaipur → Mandawa (170 km · 3.5 hrs)",
-          stay: "Painted Merchant Haveli, Mandawa",
-          meals: "Breakfast & Courtyard Dinner",
-          summary:
-            "Spend the morning printing your own indigo scarf with master Chippa artisans before driving to Shekhawati’s open-air art towns.",
-          highlights: ["Natural-dye studio workshop", "Lantern-lit haveli dinner"],
-        },
-        {
-          day: 3,
-          title: "Open-Air Gallery of Nawalgarh",
-          route: "Mandawa → Nawalgarh → Bundi (290 km · 5 hrs)",
-          stay: "Lakefront Haveli, Bundi",
-          meals: "Breakfast included",
-          summary:
-            "Morning guided walk through Nawalgarh’s 19th-century painted murals, then journey south to sleepy, blue-washed Bundi.",
-          highlights: ["Podar Haveli museum", "Nawal Sagar evening reflection"],
-        },
-        {
-          day: 4,
-          title: "Bundi’s Forgotten Stepwells & Taragarh",
-          route: "Bundi local heritage loop",
-          stay: "Lakefront Haveli, Bundi",
-          meals: "Breakfast included",
-          summary:
-            "Discover Raniji ki Baori’s carved pillars and miniature painting studios untouched by mass tour groups.",
-          highlights: ["Chitrashala palace frescoes", "Local miniature artist tea"],
-        },
-        {
-          day: 5,
-          title: "Arrival in White-Walled Udaipur",
-          route: "Bundi → Chittorgarh → Udaipur (265 km · 5 hrs)",
-          stay: "Lake Pichola Boutique Inn",
-          meals: "Breakfast included",
-          summary:
-            "Stop briefly at Chittorgarh’s hilltop ramparts before arriving in Udaipur in time for rooftop golden hour over Lake Pichola.",
-          highlights: ["City Palace outer promenade", "Rooftop Mewari thali evening"],
-        },
-        {
-          day: 6,
-          title: "Badi Lake Cycling & Craft Guilds",
-          route: "Udaipur countryside (Half-day guided)",
-          stay: "Lake Pichola Boutique Inn",
-          meals: "Breakfast & Farewell Dinner",
-          summary:
-            "Morning cycle around tranquil Badi Lake followed by an open afternoon for pottery studios or lakeside reading.",
-          highlights: ["Bahubali Hills morning view", "Private Lake Pichola sunset boat"],
-        },
-        {
-          day: 7,
-          title: "Udaipur Departure",
-          route: "Haveli → Maharana Pratap Airport (24 km)",
-          stay: "Checkout 11:00 AM",
-          meals: "Breakfast included",
-          summary:
-            "Unhurried breakfast overlooking the ghats before your airport transfer.",
-          highlights: ["Handcrafted souvenir map"],
-        },
-      ],
-    },
-    {
-      id: "meghalaya-mist",
-      code: "PKG-MEG-06",
-      name: "Meghalaya Cloud Forests & Bridges",
-      destination: "Shillong · Mawphlang · Nongriat · Shnongpdeng",
-      duration: "6 Days / 5 Nights",
-      nights: 5,
-      days: 6,
-      pricePerPersonInr: 39400,
-      groupSize: "4 – 10 Travellers",
-      pace: "Balanced Explorer",
-      bestMonths: "October to April",
-      tone: "lavender",
-      image: "/images/meghalaya-postcard.svg",
-      imageAlt: "Meghalaya living root bridge postcard artwork",
-      summary:
-        "A mindful Northeast circuit blending Shillong’s vinyl & cafe culture, sacred Khasi groves, Nongriat’s root bridges, and clear Umngot waters.",
-      waypoints: ["Guwahati", "Shillong", "Mawphlang", "Cherrapunji", "Nongriat", "Shnongpdeng"],
-      inclusions: [
-        "5 nights in Shillong heritage cottages, canyon eco-lodges & village homestays",
-        "Daily breakfast + 3 Khasi & Jaintia community meals",
-        "Dedicated Innova Crysta & certified Khasi mountain guide",
-        "Nongriat trek support & Umngot kayaking permit",
-        "Sacred Grove guided storytelling session",
-      ],
-      exclusions: [
-        "Flights to/from Guwahati Airport (GAU)",
-        "Personal trek gear & rain ponchos",
-        "Lunches during transit days",
-      ],
-      stayNote: "Community-owned homestays in Tyrna & eco-cabins perched above Sohra ridges.",
-      itinerary: [
-        {
-          day: 1,
-          title: "Umiam Lake & Shillong’s Pine Cafes",
-          route: "Guwahati → Umiam → Shillong (105 km · 3 hrs)",
-          stay: "Pinewood Heritage Cottage, Shillong",
-          meals: "Evening Tea & Snacks",
-          summary:
-            "Cross the Brahmaputra hills past Umiam Lake into Shillong. Spend the evening discovering Police Bazaar acoustic cafes.",
-          highlights: ["Umiam viewpoint coffee", "Laitumkhrah vinyl cafe evening"],
-        },
-        {
-          day: 2,
-          title: "Mawphlang Sacred Forest & Sohra Cliffs",
-          route: "Shillong → Mawphlang → Cherrapunji (70 km)",
-          stay: "Mist Ridge Eco-Cabins, Sohra",
-          meals: "Breakfast & Dinner",
-          summary:
-            "Walk inside an 800-year-old Khasi sacred grove where nothing may be removed, then watch clouds drift across Sohra’s canyons.",
-          highlights: ["Sacred grove folklore walk", "Nohkalikai canyon sunset"],
-        },
-        {
-          day: 3,
-          title: "Descent to Nongriat Living Root Bridges",
-          route: "Tyrna → Nongriat (3,200 stone steps · Guided)",
-          stay: "Serene Village Homestay, Nongriat",
-          meals: "Breakfast & Village Dinner",
-          summary:
-            "Take your time descending past suspension bridges to sleep in Nongriat village beside emerald turquoise pools.",
-          highlights: ["Double-decker root bridge", "Rainbow Falls afternoon dip"],
-        },
-        {
-          day: 4,
-          title: "Bamboo Trails & Shnongpdeng Riverbank",
-          route: "Nongriat ascent → Mawlynnong → Shnongpdeng (110 km)",
-          stay: "Umngot Riverside Cottages",
-          meals: "Breakfast & Riverside Dinner",
-          summary:
-            "Climb up cool morning steps, pause at Mawlynnong’s skywalks, and reach crystal-clear Umngot river by dusk.",
-          highlights: ["Mawlynnong bamboo sky-deck", "Riverside bonfire dinner"],
-        },
-        {
-          day: 5,
-          title: "Glass-Clear Kayaking & Krang Suri",
-          route: "Shnongpdeng → Krang Suri → Shillong (135 km)",
-          stay: "Pinewood Heritage Cottage, Shillong",
-          meals: "Breakfast included",
-          summary:
-            "Morning kayak over visible riverbed pebbles before visiting turquoise Krang Suri falls in Jaintia Hills.",
-          highlights: ["Umngot transparent river kayak", "Krang Suri boulder cave trail"],
-        },
-        {
-          day: 6,
-          title: "Guwahati Return",
-          route: "Shillong → GAU Airport (120 km · 3.5 hrs)",
-          stay: "Checkout 9:30 AM",
-          meals: "Breakfast included",
-          summary:
-            "Stop for fresh Assam & Meghalaya single-origin tea packs along the highway before your afternoon flight.",
-          highlights: ["Single-origin tea stop"],
-        },
-      ],
-    },
-  ] as TourPackage[],
-
-  approachSection: {
-    kicker: "03 / WHY TRAVELLERS STAY WITH US",
-    title: "Built for people who hate hurried tour buses",
-    subtitle:
-      "Every Nila Trails trip includes transparent INR pricing, slow-day buffers, and direct access to a real trip designer.",
-    tiles: [
+  gallerySection: {
+    heading: "Field notes & landscape studies",
+    subline:
+      "Click any study to inspect route notes, elevation windows, and seasonal light across our favourite circuits.",
+    items: [
       {
-        id: "homestays",
-        code: "STAY · 01",
-        title: "Family-run stays, never cookie-cutter chains",
-        subtitle: "82% of our partner stays are locally owned mud-homes, havelis & estate bungalows.",
-        detail: "Verified personally every season for warmth, clean baths, and honest regional kitchens.",
-        tone: "rose",
-        span: "wide",
+        id: "gal-spiti",
+        title: "Key Monastery Ridge",
+        region: "Spiti Valley · Himachal Pradesh",
+        caption: "4,166 m · Crisp June twilight over the Spiti riverbed",
+        note: "Best photographed between 18:15 and 18:45 IST from the northern hairpin trail.",
+        image: "/images/spiti-valley.svg",
+        alt: "Minimalist vector landscape of Spiti monastery perched above twilight peaks",
+        featured: true,
       },
       {
-        id: "pricing",
-        code: "FARE · 02",
-        title: "Transparent INR quotes",
-        subtitle: "Zero hidden permit surcharges or forced shopping stops.",
-        detail: "Full day-wise cost sheet shared before you pay a rupee.",
-        tone: "mint",
+        id: "gal-kerala",
+        title: "Kuttanad Dawn Canals",
+        region: "Kumarakom · Kerala",
+        caption: "Sea level · Silent morning paddles before ferry traffic",
+        note: "Narrow wooden vallams navigate 4-metre village waterways at 06:30 IST.",
+        image: "/images/kerala-backwaters.svg",
+        alt: "Serene backwater reflections with houseboat and coconut palm silhouettes",
       },
       {
-        id: "concierge",
-        code: "DESK · 03",
-        title: "24/7 WhatsApp trip desk",
-        subtitle: "Live weather reroutes & train/flight nudges from Pune.",
-        detail: "Real humans on call from touchdown to homecoming.",
-        tone: "sky",
+        id: "gal-hampi",
+        title: "Hemakuta Monoliths",
+        region: "Hampi · Karnataka",
+        caption: "467 m · Balanced granite boulders at first light",
+        note: "Winter dawn mist clears around 07:10 IST, illuminating Chalukyan stone pavilions.",
+        image: "/images/hampi-boulders.svg",
+        alt: "Granite boulders and Vijayanagara stone mandapa artwork in Hampi",
       },
       {
-        id: "pacing",
-        code: "PACE · 04",
-        title: "2+ nights per stop rule",
-        subtitle: "Unpack once, sleep late, and leave room for spontaneous chai.",
-        detail: "No 5 AM hotel hops unless you are catching a mountain pass.",
-        tone: "butter",
+        id: "gal-meghalaya",
+        title: "Nongriat Cloud Gorge",
+        region: "East Khasi Hills · Meghalaya",
+        caption: "1,180 m · Bio-engineered Ficus elastica root arches",
+        note: "Post-monsoon October brings emerald plunge pools and clear canyon views.",
+        image: "/images/meghalaya-mist.svg",
+        alt: "Waterfall canyon and living root bridge silhouette in Meghalaya",
       },
       {
-        id: "impact",
-        code: "EARTH · 05",
-        title: "Refill-first & zero-plastic kits",
-        subtitle: "Steel flasks and local guide cooperatives on every departure.",
-        detail: "100% of local storyteller fees go straight to community hosts.",
-        tone: "lavender",
-        span: "wide",
+        id: "gal-ladakh",
+        title: "Pangong Mirror Horizon",
+        region: "Changthang · Ladakh",
+        caption: "4,225 m · Shifting indigo-to-pastel water reflections",
+        note: "Stay overnight at Spangmik or Man for calm morning light without day-tripper rush.",
+        image: "/images/ladakh-passes.svg",
+        alt: "High-altitude Ladakh mountain pass and still mirror lake illustration",
+        featured: true,
       },
-    ] as TravelStyleTile[],
+      {
+        id: "gal-udaipur",
+        title: "Pichola Lime Arches",
+        region: "Udaipur · Rajasthan",
+        caption: "600 m · Quiet courtyard arches above Aravalli waters",
+        note: "Private wooden boats depart Lal Ghat an hour before sunset.",
+        image: "/images/udaipur-courtyard.svg",
+        alt: "Minimalist arched heritage courtyard overlooking Aravalli lake waters",
+      },
+    ] as GalleryItem[],
   },
 
-  storiesSection: {
-    kicker: "04 / POSTCARDS BACK HOME",
-    title: "Notes from recent journeys",
-    stories: [
+  testimonialsSection: {
+    heading: "Notes from recent travellers",
+    subline:
+      "Honest reflections from couples, families, and solo architects who travelled India at a calmer cadence.",
+    items: [
       {
-        id: "story-1",
+        id: "t-1",
         quote:
-          "Our Kaza mud-house host taught us how to make thukpa while snow drifted outside. Having two buffer mornings meant nobody felt altitude rush.",
-        author: "Aarav & Meera Kulkarni",
-        city: "Mumbai",
-        tripTaken: "Spiti 8-Day Postcard",
-        month: "June Departure",
-        tone: "sky",
+          "Vihaan Voyages paced our Spiti climb so thoughtfully that neither of my parents felt altitude fatigue. Every homestay felt hand-picked rather than pulled from a catalogue.",
+        author: "Ananya & Siddharth Menon",
+        origin: "Bengaluru",
+        circuit: "Spiti Monastery & High Ridge · 8 Days",
+        rating: "5.0 / 5",
       },
       {
-        id: "story-2",
+        id: "t-2",
         quote:
-          "The dawn country-boat ride through Kumarakom’s narrow canals was magic—no loud engines, just kingfishers and fresh appams waiting onshore.",
+          "No rushed museum checklists. Having a historian walk us through Hampi at 6:15 AM before anyone else arrived completely changed how we experienced the Deccan.",
         author: "Rohan Deshmukh",
-        city: "Bengaluru",
-        tripTaken: "Kerala Backwaters",
-        month: "November Private Trip",
-        tone: "mint",
+        origin: "Mumbai",
+        circuit: "Hampi Boulders & Deccan Stones · 5 Days",
+        rating: "4.9 / 5",
       },
       {
-        id: "story-3",
+        id: "t-3",
         quote:
-          "Bundi and Shekhawati felt like stepping into an old watercolour book. Every haveli Nila Trails picked had stories older than my grandparents.",
-        author: "Ananya Iyer",
-        city: "Chennai",
-        tripTaken: "Udaipur & Painted Havelis",
-        month: "January Departure",
-        tone: "rose",
+          "Their WhatsApp concierge rerouted our Meghalaya waterfall day seamlessly when fog rolled in, finding us an unforgettable Khasi kitchen table in Sohra instead.",
+        author: "Meera Subramanian",
+        origin: "Chennai",
+        circuit: "Meghalaya Mist & Living Bridges · 6 Days",
+        rating: "5.0 / 5",
       },
-    ] as TravellerStory[],
+      {
+        id: "t-4",
+        quote:
+          "Transparent INR breakdown from day one, spotless Innova drivers, and genuinely peaceful courtyard stays across Fort Kochi and Varkala.",
+        author: "Kabir & Elena Kapoor",
+        origin: "New Delhi",
+        circuit: "Fort Kochi & Quiet Backwaters · 6 Days",
+        rating: "4.9 / 5",
+      },
+      {
+        id: "t-5",
+        quote:
+          "We travelled with two kids to Ladakh and felt deeply cared for — oxygen-equipped vehicle, unhurried Leh rest days, and warm hosts everywhere.",
+        author: "Dr. Nandini Kulkarni",
+        origin: "Pune",
+        circuit: "Ladakh Passes & Mirror Lakes · 7 Days",
+        rating: "5.0 / 5",
+      },
+    ] as TestimonialItem[],
+  },
+
+  pricingSection: {
+    heading: "Transparent planning & circuit tiers",
+    subline:
+      "Compare how you can travel with us — from custom route blueprints to full private concierge expeditions in INR.",
+    tiers: [
+      {
+        id: "blueprint",
+        name: "Route Blueprint",
+        subtitle: "For self-drive or independent rail travellers who want expert pacing.",
+        couplePriceInr: 14500,
+        groupPriceInr: 19500,
+        unitLabel: "flat planning fee",
+        features: [
+          "Custom day-by-day architectural route PDF",
+          "Vetted homestay & heritage booking shortlist",
+          "Drive-time, fuel stop & permit checklist",
+          "2 video planning calls before departure",
+        ],
+        ctaLabel: "Select Route Blueprint",
+      },
+      {
+        id: "curated-private",
+        name: "Curated Private Circuit",
+        subtitle: "Our signature turnkey Indian circuit with stays, vehicle & local walks.",
+        couplePriceInr: 44000,
+        groupPriceInr: 36500,
+        unitLabel: "per guest (5–7 days)",
+        highlighted: true,
+        features: [
+          "Boutique heritage & verified eco-homestays",
+          "Private Innova / 4x4 mountain SUV + vetted driver",
+          "All Inner Line Permits & entry logistics",
+          "24x7 Fort Kochi WhatsApp trip coordinator",
+        ],
+        ctaLabel: "Select Curated Circuit",
+      },
+      {
+        id: "full-expedition",
+        name: "Concierge Expedition",
+        subtitle: "Collector-grade stays, private historians, and seamless regional flights.",
+        couplePriceInr: 89000,
+        groupPriceInr: 74000,
+        unitLabel: "per guest (7–10 days)",
+        features: [
+          "Restored palaces, design lodges & private boats",
+          "Specialist historians, naturalists & culinary hosts",
+          "Airport VIP assistance & domestic flight coordination",
+          "Dedicated trip manager on call throughout India",
+        ],
+        ctaLabel: "Select Concierge Expedition",
+      },
+    ] as PricingTier[],
+  },
+
+  faqSection: {
+    heading: "Practical details & questions",
+    subline:
+      "Everything travellers commonly ask before locking dates, permits, or custom Indian routes.",
+    items: [
+      {
+        id: "faq-1",
+        question: "Do you handle Inner Line Permits for Spiti, Ladakh, and Meghalaya?",
+        answer:
+          "Yes. For all Curated Private and Concierge circuits, our team prepares and secures Restricted Area and Inner Line Permits in advance using digital ID copies so you never queue at regional offices.",
+      },
+      {
+        id: "faq-2",
+        question: "Are quoted INR prices final, or are GST and driver allowances added later?",
+        answer:
+          "Every quote is issued on a single transparent sheet showing stay tariffs, vehicle & driver bata, tolls, permits, and applicable 5% GST clearly itemised before you pay any booking advance.",
+      },
+      {
+        id: "faq-3",
+        question: "Can we customise an existing circuit for slow mornings or travelling with elders?",
+        answer:
+          "Every circuit can be softened or extended. We routinely add extra acclimatisation nights in Leh or Kalpa, swap long hikes for scenic drives, and choose ground-floor courtyard rooms.",
+      },
+      {
+        id: "faq-4",
+        question: "What is your cancellation and weather-rescheduling policy?",
+        answer:
+          "Cancellations made 30+ days before departure receive a 90% refund (or 100% credit valid for 18 months). If landslides or mountain weather close a pass mid-trip, our WhatsApp desk immediately reroutes stays at no planning fee.",
+      },
+      {
+        id: "faq-5",
+        question: "How far in advance should we book peak Himalayan or Kerala winter dates?",
+        answer:
+          "For October–February coastal & Rajasthan travel or June–September Ladakh/Spiti windows, booking 6 to 10 weeks ahead ensures our preferred small boutique homestays remain available.",
+      },
+    ] as FaqItem[],
   },
 
   enquirySection: {
-    kicker: "05 / CUSTOMISE YOUR TRIP",
-    title: "Tell us when you want to leave",
-    subtitle:
-      "Send a quick brief below and our Pune trip designers will reply within 24 hours with a custom route, homestay shortlist, and exact INR breakdown.",
-    budgetOptions: [
-      "₹30,000 – ₹45,000 / person",
-      "₹45,000 – ₹75,000 / person",
-      "₹75,000 – ₹1,20,000 / person",
-      "₹1,20,000+ (Private Luxury)",
+    heading: "Begin your custom route brief",
+    subline:
+      "Share your dates and preferred landscape below — or send the completed brief straight to our Fort Kochi WhatsApp desk.",
+    months: [
+      "January 2027",
+      "February 2027",
+      "March 2027",
+      "April 2027",
+      "May 2027",
+      "June 2027",
+      "September 2027",
+      "October 2027",
+      "November 2027",
+      "December 2027",
     ],
-    moodOptions: [
-      "Slow & Scenic",
-      "Heritage & Craft",
-      "Mountain Trails",
-      "Family Retreat",
-      "Honeymoon Quiet",
-    ],
-    monthOptions: [
-      "Next 30 Days",
-      "Jan – Feb",
-      "Mar – May",
-      "Jun – Sep",
-      "Oct – Dec",
-    ],
+    groupSizes: ["2 Travellers", "3–4 Travellers", "5–8 Small Group", "Solo Custom"],
+    studioLocation: {
+      title: "Fort Kochi Travel Studio",
+      address: "1/382 Bastion Street, Fort Kochi, Ernakulam, Kerala 682001",
+      hours: "Mon – Sat · 09:30 AM to 06:30 PM IST",
+      mapsEmbedUrl:
+        "https://www.google.com/maps?q=Fort+Kochi,+Kerala+682001&output=embed",
+      mapsDirectionsUrl:
+        "https://www.google.com/maps/search/?api=1&query=Fort+Kochi+Kerala+682001",
+    },
   },
 
-  contact: {
-    phoneDisplay: "+91 20 2615 4890",
-    whatsappNumber: "919822014890",
-    whatsappDefaultMessage:
-      "Hi Nila Trails! I would love help planning a bespoke Indian trip.",
-    email: "hello@nilatrails.example.in",
-    hours: "Mon – Sat · 10:00 AM – 7:30 PM IST",
-    addressLine1: "Bungalow 14, Lane 7, Koregaon Park",
-    addressLine2: "Pune, Maharashtra 411001, India",
-    mapEmbedUrl:
-      "https://www.google.com/maps?q=Koregaon+Park,+Pune,+Maharashtra+411001&output=embed",
-    mapDirectUrl:
-      "https://maps.google.com/?q=Koregaon+Park,+Pune,+Maharashtra+411001",
-    mapCaption: "Walk in for chai & paper maps at our Koregaon Park studio (by appointment).",
+  whatsapp: {
+    number: "919847000142",
+    defaultMessage:
+      "Namaste Vihaan Voyages, I would like help planning a custom Indian travel circuit.",
+    buttonLabel: "WhatsApp Desk",
   },
 
   footer: {
-    note: "Crafted for boutique travel agencies, mountain outfitters, and curated homestay collectives across India.",
-    copyright: "© 2026 Nila Trails (Demo Template). Replace details in site.config.ts.",
-    links: [
-      { label: "Destinations", href: "#destinations" },
-      { label: "Tour Packages", href: "#packages" },
-      { label: "Our Approach", href: "#approach" },
-      { label: "Traveller Notes", href: "#stories" },
-      { label: "Trip Enquiry", href: "#enquire" },
+    note: "Curated slow-travel itineraries across India, anchored from Fort Kochi.",
+    licenseNote:
+      "Sample travel studio content & bespoke MIT-licensed SVG landscape studies.",
+    socials: [
+      { label: "Instagram", href: "https://instagram.com" },
+      { label: "YouTube", href: "https://youtube.com" },
+      { label: "Journal", href: "#gallery" },
     ],
   },
 } as const;

@@ -19,14 +19,15 @@
   ],
   "slug": "travel-agency-pastel",
   "design_dna": {
-    "layout": "bento grid",
-    "typography": "Fraunces + Outfit + IBM Plex Mono",
-    "palette": "Pondicherry Limewash, Jaipur Rose Quartz, Kangra Eucalyptus Mist & Alphonso Sorbet (Morning Postcard Light Default: limewash #FAF7F2, sandstone #F2ECE4, cotton card #FFFFFF, slate ink #1E242B, monsoon pebble #5D6670, linen seam #E5DDD2, rose clay #E28A78, deep terracotta #B85442, rose blush #FBE7E2, kangra mint #DCECE4, spiti sky #DCEAF7, alphonso butter #F9EED2, nilgiri lavender #EAE3F6; Twilight Train Dark Mode: night indigo #13161B, sleeper slate #1B2028, dusk velvet #232934, warm moonlight #F4EFEA, silver mist #A8B0BA, dusk seam #323A47, luminous rose #F0A393, deep blush #3A2628, night eucalyptus #1F352E, starlit cobalt #1D3044, lantern cream #38301E, twilight lavender #2B243B)",
-    "signature_interaction": "sticky storytelling",
+    "layout": "editorial magazine",
+    "typography": "Bricolage Grotesque + DM Sans",
+    "palette": "Varkala Chalk & Monsoon Iris (Morning Chalk Light Default: chalk #F7F6F2, limestone #EEEDE7, pure gallery #FFFFFF, basalt ink #17181C, stone muted #5B5E68, hairline #E2E0D8, iris accent #5B5EA6, pastel iris wash #E4E5F7, pastel iris button #C8CAEF; Nocturne Horizon Dark Mode: deep basalt #0B0C0F, charcoal #13151A, slate card #191C23, chalk white #F2F1EC, mist grey #9EA3AE, night hairline #262A34, luminous pastel iris #BFC2F2, deep iris wash #212438)",
+    "signature_interaction": "scroll-linked reveal",
+    "reference_inspiration": "Awwwards Trawelt (layout, spacing, editorial grid cadence, and atmospheric mood only; original Indian travel copy, palette, typography, and SVG visuals)",
     "reason": [
-      "A bento grid layout turns Indian travel planning into tactile, colour-washed postcard tiles with varied 2x1 and 1x1 spans—avoiding repetitive equal-card grids and generic 50/50 split heroes.",
-      "Fraunces lends warm, storybook optical serif character to destination headlines, paired with Outfit for crisp itinerary and form clarity and IBM Plex Mono for route codes, elevations, durations, and tabular INR pricing.",
-      "Pondicherry Limewash, Jaipur Rose Quartz, Kangra Mist & Alphonso Sorbet delivers a fresh, sun-washed pastel Indian aesthetic across Morning Postcard light mode and Twilight Train dark mode while staying far away from dark-green-and-gold clichés."
+      "An editorial magazine layout inspired by Trawelt's spacious architectural cadence gives every section 96-128px desktop breathing room, full-bleed hero authority, and large rounded art frames without generic stat boxes.",
+      "Bricolage Grotesque + DM Sans strictly honours the 2-font rule (zero monospace labels) while pairing expressive neo-grotesk display titles with crisp 16-18px body copy and tabular-nums INR pricing.",
+      "Varkala Chalk & Monsoon Iris pairs calm stone neutrals with one unified pastel iris accent across both Morning Chalk light mode and Nocturne Horizon dark mode, avoiding multi-colour card clutter and dark-green-and-gold clichés."
     ]
   }
 }

@@ -1,18 +1,16 @@
-# Nila Trails — Pastel Travel Agency Website Template (Next.js + Tailwind CSS)
+# Vihaan Voyages — Pastel Travel Agency Next.js Template
 
-Launch a warm, modern Indian travel agency website in minutes without touching complex layout code. **Nila Trails** pairs a sun-washed **Pastel Bento Grid** layout with an interactive **Sticky Storytelling** tour itinerary explorer—built specifically for boutique Indian tour operators, trekking collectives, and bespoke holiday planners.
+Launch a refined, editorial website for your travel agency, boutique tour collective, or curated destination studio in minutes. Designed for Indian travel operators with INR tariffs, day-by-day circuit itineraries, an interactive lightbox gallery, and direct WhatsApp brief handoff.
 
-## Highlights
-- **Single-File Editing (`site.config.ts`)**: Update all destinations, tour packages, day-by-day itineraries, INR prices, colours, WhatsApp concierge number, and Google Maps embed from one clean TypeScript config file.
-- **Asymmetric Destination Bento Grid**: Filter destinations by Indian region (`Himalayas`, `Coast & Backwaters`, `Heritage & Desert`, `Northeast & Hills`) with interactive Quick Postcard Notes modal and 1-click enquiry pre-fill.
-- **Sticky Storytelling Package & Itinerary Explorer**: Pinned package summary (route waypoints, inclusions/exclusions/stay style tabs, INR fare, group size) paired with an expandable day-by-day itinerary timeline.
-- **Interactive Trip Enquiry + WhatsApp Handoff**: Captures traveller count, travel window, INR budget tier, and trip mood—then generates a structured reference and pre-filled WhatsApp brief.
-- **Morning Postcard (Light) & Twilight Train (Dark) Modes**: Smooth theme toggle respecting `prefers-color-scheme` and `localStorage`.
-- **8 Original Pastel SVG Postcard Illustrations Included**: Zero external stock photo licence headaches—swap in your own photos anytime in `public/images/`.
-- **Production-Ready Stack**: Next.js 15 (App Router), TypeScript, Tailwind CSS, Lucide Icons, SEO metadata + JSON-LD `TravelAgency` schema, mobile-first across 360px / 768px / 1280px.
+## Key Features
+- **Full 11-Section Landing Architecture:** Sticky blurred navbar, full-width atmospheric hero, trust strip, region-filtered circuits with mobile horizontal slider and day-by-day itinerary dialog, 4-step process grid, gallery with keyboard-accessible lightbox, testimonials slider, couple/group INR pricing comparison, accessible FAQ accordion, validated enquiry form + Google Maps embed, and footer.
+- **Morning Chalk & Nocturne Horizon Themes:** One-click light and dark mode switch with `localStorage` persistence and `prefers-color-scheme` support.
+- **Single Config Editing (`site.config.ts`):** Edit brand details, circuits, itineraries, INR pricing, FAQs, WhatsApp number, and Google Maps embed from one TypeScript file.
+- **Built-in WhatsApp Concierge Flow:** Pre-fills enquiry briefs into WhatsApp and includes a floating WhatsApp button that hides automatically over the footer.
+- **Commercial-Safe Assets:** Uses Google Fonts (`Bricolage Grotesque` & `DM Sans`), Lucide icons, Lenis smooth scroll, and 7 original MIT-licensed SVG travel artworks with zero third-party stock photo dependencies.
 
-## Included in the ZIP
-- `source-code/` — Full Next.js + TypeScript + Tailwind CSS project
-- `documentation/SETUP.md` — Install, customisation & Vercel/Netlify deployment guide
-- `documentation/gumroad-description.md` — Product listing copy
-- `README.md`, `ASSETS.md`, `CHANGELOG.md`, `LICENSE`
+## What's Included
+- Complete Next.js 15 (App Router) + TypeScript + Tailwind CSS source code
+- 7 original SVG travel landscape illustrations
+- `SETUP.md` customisation & Vercel/Netlify deployment guide
+- `ASSETS.md` full licence inventory & commercial buyer `LICENSE`

@@ -1,50 +1,64 @@
 "use client";
 
 import React, { useState } from "react";
-import { siteConfig } from "@/site.config";
-import { Header } from "@/components/Header";
-import { HeroBento } from "@/components/HeroBento";
-import { DestinationsBento } from "@/components/DestinationsBento";
-import { PackagesItinerary } from "@/components/PackagesItinerary";
-import { TravelStylesStrip } from "@/components/TravelStylesStrip";
-import { StoriesAndEnquiry } from "@/components/StoriesAndEnquiry";
-import { Footer } from "@/components/Footer";
-import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { Navbar } from "./Navbar";
+import { HeroSection } from "./HeroSection";
+import { TrustStrip } from "./TrustStrip";
+import { PackagesSection } from "./PackagesSection";
+import { ProcessSection } from "./ProcessSection";
+import { GalleryLightbox } from "./GalleryLightbox";
+import { TestimonialsSlider } from "./TestimonialsSlider";
+import { PricingSection } from "./PricingSection";
+import { FaqAccordion } from "./FaqAccordion";
+import { EnquiryAndMap } from "./EnquiryAndMap";
+import { Footer } from "./Footer";
+import { WhatsAppFloat } from "./WhatsAppFloat";
 
 export function HomeClient() {
-  const [selectedPackageId, setSelectedPackageId] = useState<string>(siteConfig.packages[0].id);
-  const [prefilledDestination, setPrefilledDestination] = useState<string>(
-    siteConfig.destinations[0].name
-  );
+  const [selectedCircuit, setSelectedCircuit] = useState("");
+  const [selectedTier, setSelectedTier] = useState("");
+
+  const scrollToEnquiry = () => {
+    const target = document.getElementById("enquire");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
     <div className="min-h-screen bg-bg text-ink">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-accent-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-ink"
       >
         Skip to content
       </a>
 
-      <Header />
+      <Navbar />
 
       <main id="main-content">
-        <HeroBento onSelectPackage={setSelectedPackageId} />
-
-        <DestinationsBento
-          onExplorePackage={setSelectedPackageId}
-          onEnquireDestination={setPrefilledDestination}
+        <HeroSection />
+        <TrustStrip />
+        <PackagesSection
+          onSelectCircuitForEnquiry={(title) => {
+            setSelectedCircuit(title);
+            scrollToEnquiry();
+          }}
         />
-
-        <PackagesItinerary
-          selectedPackageId={selectedPackageId}
-          onSelectPackage={setSelectedPackageId}
-          onEnquirePackage={setPrefilledDestination}
+        <ProcessSection />
+        <GalleryLightbox />
+        <TestimonialsSlider />
+        <PricingSection
+          onSelectTierForEnquiry={(tierName) => {
+            setSelectedTier(tierName);
+            scrollToEnquiry();
+          }}
         />
-
-        <TravelStylesStrip />
-
-        <StoriesAndEnquiry prefilledDestination={prefilledDestination} />
+        <FaqAccordion />
+        <EnquiryAndMap
+          prefilledCircuit={selectedCircuit}
+          prefilledTier={selectedTier}
+        />
       </main>
 
       <Footer />

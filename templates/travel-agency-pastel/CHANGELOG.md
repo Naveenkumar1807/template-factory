@@ -1,9 +1,6 @@
 # Changelog
 
 ## 1.0.0 — 2026-12-12
-- Initial release of **Nila Trails — Travel Agency (Pastel)** template (`travel-agency-pastel`).
-- Implemented asymmetric **Bento Grid** layout with **Sticky Storytelling** tour package & day-by-day itinerary explorer.
-- Added *Morning Postcard* (light) and *Twilight Train* (dark) themes controlled via `site.config.ts`.
-- Added interactive region-filtered destination postcards, quick postcard modal, trip enquiry form with WhatsApp brief pre-fill, floating WhatsApp concierge button, and Google Maps embed.
-- Bundled 8 original SVG pastel postcard illustrations in `source-code/public/images/` (MIT-licensed, safe for commercial resale).
-- Passed ESLint, TypeScript (`tsc --noEmit`), and Next.js production build checks.
+- Rebuilt `travel-agency-pastel` as **Vihaan Voyages** (`Fort Kochi, Kerala`) following the 11-section editorial landing blueprint and Trawelt-inspired architectural spacing/mood.
+- Adopted a 2-font Google pairing (`Bricolage Grotesque` + `DM Sans`) and a unified single-accent pastel palette (*Varkala Chalk & Monsoon Iris*) across Morning Chalk (light) and Nocturne Horizon (dark) themes.
+- Added Lenis smooth scrolling, scroll-linked section reveals, mobile circuit slider, day-by-day itinerary dialog, keyboard-accessible gallery lightbox, testimonials slider, couple/group INR pricing comparison, FAQ accordion, validated enquiry form with WhatsApp handoff, Google Maps embed, and footer-aware floating WhatsApp button.
